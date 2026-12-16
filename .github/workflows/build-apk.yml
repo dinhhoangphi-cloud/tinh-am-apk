@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       app_version:
-        description: 'Phiên bản APK (ví dụ: 1.0)'
+        description: 'Phiên bản APK (ví dụ: 1.1)'
         required: true
-        default: '1.0'
+        default: '1.1'
   push:
     tags:
       - 'v*'
@@ -52,18 +52,38 @@ jobs:
           node scripts/patch_android.js
           npx cap sync android
 
-      - name: 6. Biên dịch tệp TinhAm.apk
+      - name: 6. Biên dịch & Ký chữ ký cố định cho TinhAm.apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "-> Đã phát hiện chữ ký cố định! Đang biên dịch bản Release ký chuẩn..."
+            echo "$KEYSTORE_BASE64" | base64 -d > app/tinh-am-release.keystore
+            ./gradlew assembleRelease --no-daemon \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/tinh-am-release.keystore" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          else
+            echo "-> Chưa gắn Secret KEYSTORE_BASE64, tự động biên dịch bản Debug..."
+            ./gradlew assembleDebug --no-daemon
+          fi
 
       - name: 7. Chuẩn hóa tên tệp APK đầu ra
         id: pkg
         run: |
-          VER="${{ github.event.inputs.app_version || '1.0' }}"
+          VER="${{ github.event.inputs.app_version || '1.1' }}"
           APK_NAME="TinhAm-v${VER}.apk"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk "${APK_NAME}"
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
+          fi
           ls -lh "${APK_NAME}"
           echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
           echo "app_ver=${VER}" >> "$GITHUB_OUTPUT"
@@ -86,5 +106,5 @@ jobs:
           else
             gh release create "$TAG" "$APK" \
               --title "Tịnh Âm v${{ steps.pkg.outputs.app_ver }} (APK Android)" \
-              --notes "Bản cài đặt Android Offline 31 bài Niệm Phật & Chú (128kbps) + 20 bộ kinh nguyên văn + tải thêm 5 bài Tụng Kinh dài ngay trong App."
+              --notes "Bản cài đặt Android Full Màn Hình Edge-to-Edge, tỷ lệ chữ chuẩn iOS, vuốt chuyển tab, trang chào mở đầu & chữ ký cố định."
           fi
