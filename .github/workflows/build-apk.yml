@@ -1,0 +1,90 @@
+name: Build Tinh Am APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: 'Phiên bản APK (ví dụ: 1.0)'
+        required: true
+        default: '1.0'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Lấy mã nguồn Tịnh Âm
+        uses: actions/checkout@v4
+
+      - name: 2. Tải gói 31 bài Niệm Phật & Chú từ GitHub Release (audio-v1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p www/audio
+          gh release download audio-v1 -p "audio_31_bundled.zip" -D /tmp/tinh_am_audio --clobber
+          unzip -o -q /tmp/tinh_am_audio/audio_31_bundled.zip -d www/audio
+          rm -f /tmp/tinh_am_audio/audio_31_bundled.zip
+          COUNT=$(find www/audio -maxdepth 1 -name "*.mp3" | wc -l)
+          echo "Đã nạp thành công $COUNT tệp MP3 128kbps vào www/audio/"
+          test "$COUNT" -ge 31
+
+      - name: 3. Thiết lập Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 4. Thiết lập JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 5. Cài đặt Capacitor & khởi tạo dự án Android
+        run: |
+          npm install
+          npx cap add android
+          npx @capacitor/assets generate --android
+          node scripts/patch_android.js
+          npx cap sync android
+
+      - name: 6. Biên dịch tệp TinhAm.apk
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: 7. Chuẩn hóa tên tệp APK đầu ra
+        id: pkg
+        run: |
+          VER="${{ github.event.inputs.app_version || '1.0' }}"
+          APK_NAME="TinhAm-v${VER}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
+          ls -lh "${APK_NAME}"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "app_ver=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: 8. Đăng tải APK vào Workflow Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TinhAm-APK-v${{ steps.pkg.outputs.app_ver }}
+          path: ${{ steps.pkg.outputs.apk_name }}
+          retention-days: 30
+
+      - name: 9. Tự động gắn APK lên trang GitHub Releases để tải thẳng về điện thoại
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="app-v${{ steps.pkg.outputs.app_ver }}"
+          APK="${{ steps.pkg.outputs.apk_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "Tịnh Âm v${{ steps.pkg.outputs.app_ver }} (APK Android)" \
+              --notes "Bản cài đặt Android Offline 31 bài Niệm Phật & Chú (128kbps) + 20 bộ kinh nguyên văn + tải thêm 5 bài Tụng Kinh dài ngay trong App."
+          fi
