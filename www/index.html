@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f0c0a" />
+  <meta name="theme-color" content="#110d0b" />
   <title>Tịnh Âm — Máy Phát Kinh &amp; Tu Tập Phật Pháp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -577,6 +577,11 @@
         </div>
 
         <p class="dharma-source-note">Nguồn giáo lý chuẩn hóa theo bộ <em>Phật Học Phổ Thông</em> (HT. Thích Thiện Hoa), Kinh Tạng Nikāya / A-hàm (HT. Thích Minh Châu dịch) và tư liệu Phật học chính thống.</p>
+        <div class="creator-credit-card">
+          <span class="creator-credit-eyebrow">Phát tâm biên soạn &amp; phát triển</span>
+          <strong class="creator-credit-name">Đinh Hoàng Phi</strong>
+          <span class="creator-credit-dharma">Pháp danh: Tuệ Đăng Minh</span>
+        </div>
       </section>
 
       <!-- ==================== 4. PHẦN 4: CHUÔNG MÕ & CHUỖI 108 HẠT ==================== -->
@@ -903,6 +908,44 @@
       </div>
     </div>
 
+    <!-- ==================== TRANG CHÀO MỞ ĐẦU (TỰ VÀO SAU 3s HOẶC CHẠM ĐỂ VÀO NGAY) ==================== -->
+    <div class="intro-splash-overlay" id="intro-splash-overlay" role="button" tabindex="0" aria-label="Chạm để vào ứng dụng Tịnh Âm ngay">
+      <div class="intro-splash-inner">
+        <div class="intro-lotus-ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="54" stroke-dasharray="3 5" opacity="0.55" />
+            <path d="M60 22 C49 41 49 62 60 84 C71 62 71 41 60 22 Z" fill="rgba(228,186,88,0.22)" />
+            <path d="M60 84 C39 74 28 56 31 38 C45 44 54 60 60 84 Z" fill="rgba(228,186,88,0.12)" />
+            <path d="M60 84 C81 74 92 56 89 38 C75 44 66 60 60 84 Z" fill="rgba(228,186,88,0.12)" />
+            <path d="M60 87 C35 85 20 72 18 57 C33 57 47 68 60 87 Z" />
+            <path d="M60 87 C85 85 100 72 102 57 C87 57 73 68 60 87 Z" />
+            <path d="M36 96 C50 100 70 100 84 96" opacity="0.8" />
+          </svg>
+        </div>
+
+        <span class="intro-eyebrow">Nam Mô A Di Đà Phật</span>
+        <h2 class="intro-app-name">Tịnh Âm</h2>
+        <p class="intro-app-tagline">Máy Phát Kinh &amp; Tu Tập Phật Pháp</p>
+
+        <div class="intro-divider" aria-hidden="true">
+          <span></span>❖<span></span>
+        </div>
+
+        <div class="intro-creator-box">
+          <span class="intro-creator-role">Phát tâm biên soạn &amp; thực hiện</span>
+          <strong class="intro-creator-name">Đinh Hoàng Phi</strong>
+          <span class="intro-creator-dharma">Pháp danh: Tuệ Đăng Minh</span>
+        </div>
+
+        <div class="intro-footer-hint">
+          <div class="intro-progress-track" aria-hidden="true">
+            <div class="intro-progress-bar" id="intro-progress-bar"></div>
+          </div>
+          <small>Chạm bất kỳ đâu để vào ngay</small>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== LỚP KHÓA MÀN HÌNH ==================== -->
     <div class="lock-overlay hidden" id="lock-overlay">
       <div class="lock-box">
@@ -929,7 +972,8 @@
     (function () {
       const btnFs = document.getElementById('btn-fullscreen');
       if (!btnFs) return;
-      const canFs = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+      const isCapNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      const canFs = !isCapNative && Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
       if (!canFs) {
         btnFs.style.display = 'none';
         return;

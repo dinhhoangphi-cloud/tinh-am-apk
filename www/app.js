@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v3.8 Tích Hợp Tải Offline 5 Bài Kinh Dài Trong App & Tối Ưu Capacitor Android)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.0 Trang Chào Mở Đầu 3s (Chạm Vào Ngay) & Thông Tin Người Tạo)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -595,7 +595,7 @@
 
   const state = {
     theme: localStorage.getItem('tinh_am_theme') || 'dark',
-    fontSize: parseInt(localStorage.getItem('tinh_am_font_size') || '20', 10),
+    fontSize: parseInt(localStorage.getItem('tinh_am_font_size') || '18', 10),
     activeSutraId: validInitialSutra,
     activeChapterIdx: parseInt(localStorage.getItem('tinh_am_last_chapter') || '0', 10),
     viewingSutraId: null,
@@ -903,8 +903,13 @@
     const iconEl = document.getElementById('theme-icon');
     if (iconEl) iconEl.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0f0c0a' : '#f8f3e8');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#110d0b' : '#f8f3e8');
     localStorage.setItem('tinh_am_theme', theme);
+    try {
+      if (isNativeCapacitor() && window.Capacitor?.Plugins?.StatusBar) {
+        window.Capacitor.Plugins.StatusBar.setStyle({ style: theme === 'dark' ? 'DARK' : 'LIGHT' }).catch?.(() => {});
+      }
+    } catch (_e) {}
   }
 
   document.getElementById('btn-theme')?.addEventListener('click', () => {
@@ -914,22 +919,73 @@
   const navItems = document.querySelectorAll('.nav-item');
   const tabPanels = document.querySelectorAll('.tab-panel');
   const appMain = document.getElementById('app-main');
+  const TAB_ORDER = ['tab-kinh', 'tab-niem-kinh', 'tab-phap', 'tab-chuong-mo'];
+
+  function activateTab(targetId, withHaptic = true) {
+    if (!targetId || !TAB_ORDER.includes(targetId)) return;
+    const currentActive = document.querySelector('.tab-panel.active')?.id;
+    if (currentActive === targetId) return;
+
+    if (withHaptic) triggerHaptic(18);
+    navItems.forEach(n => n.classList.toggle('active', n.getAttribute('data-target') === targetId));
+    tabPanels.forEach(p => p.classList.toggle('active', p.id === targetId));
+    if (targetId !== 'tab-kinh') {
+      stopAutoScroll();
+      stopReaderMokugyo();
+      releaseWakeLock();
+    }
+    if (appMain) appMain.scrollTop = 0;
+  }
 
   navItems.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
-      navItems.forEach(n => n.classList.remove('active'));
-      tabPanels.forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(targetId)?.classList.add('active');
-      if (targetId !== 'tab-kinh') {
-        stopAutoScroll();
-        stopReaderMokugyo();
-        releaseWakeLock();
-      }
-      if (appMain) appMain.scrollTop = 0;
+      activateTab(targetId, true);
     });
   });
+
+  // Cử chỉ vuốt trái / phải trên màn hình để chuyển tab liền mạch
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  let swipeIgnore = false;
+
+  appMain?.addEventListener('touchstart', e => {
+    if (!e.touches || e.touches.length !== 1) {
+      swipeIgnore = true;
+      return;
+    }
+    const targetEl = e.target;
+    if (
+      targetEl.closest('input[type="range"], #btn-mala-bead, .via-year-panel, .inreader-vertical-drawer') ||
+      (lockOverlay && !lockOverlay.classList.contains('hidden')) ||
+      (keypadBackdrop && !keypadBackdrop.classList.contains('hidden')) ||
+      (sleepBackdrop && !sleepBackdrop.classList.contains('hidden')) ||
+      (malaSheetBackdrop && !malaSheetBackdrop.classList.contains('hidden'))
+    ) {
+      swipeIgnore = true;
+      return;
+    }
+    swipeIgnore = false;
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  appMain?.addEventListener('touchend', e => {
+    if (swipeIgnore || !e.changedTouches || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - swipeStartX;
+    const dy = e.changedTouches[0].clientY - swipeStartY;
+    if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      const activePanel = document.querySelector('.tab-panel.active');
+      const curIdx = TAB_ORDER.indexOf(activePanel ? activePanel.id : 'tab-kinh');
+      if (curIdx !== -1) {
+        if (dx < 0 && curIdx < TAB_ORDER.length - 1) {
+          activateTab(TAB_ORDER[curIdx + 1], true);
+        } else if (dx > 0 && curIdx > 0) {
+          activateTab(TAB_ORDER[curIdx - 1], true);
+        }
+      }
+    }
+  }, { passive: true });
 
   // ==================== BỘ NẠP ĐỘNG TỪNG QUYỂN (LAZY LOADER) ====================
   function loadScriptOnce(src) {
@@ -3382,6 +3438,33 @@
     }
   });
 
+  // ==================== TRANG CHÀO MỞ ĐẦU (TỰ ĐÓNG SAU 3.2s HOẶC CHẠM VÀO NGAY) ====================
+  const introSplashEl = document.getElementById('intro-splash-overlay');
+  if (introSplashEl) {
+    let introDismissed = false;
+    let introTimer = null;
+
+    const dismissIntroSplash = (fromTap = false) => {
+      if (introDismissed) return;
+      introDismissed = true;
+      if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+      if (fromTap) triggerHaptic(14);
+      introSplashEl.classList.add('fade-out');
+      setTimeout(() => {
+        introSplashEl.classList.add('hidden');
+      }, 440);
+    };
+
+    introTimer = setTimeout(() => dismissIntroSplash(false), 3200);
+    introSplashEl.addEventListener('click', () => dismissIntroSplash(true));
+    introSplashEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        dismissIntroSplash(true);
+      }
+    });
+  }
+
   // ==================== KHỞI TẠO ====================
   applyTheme(state.theme);
   applySutraFontSize(state.fontSize);
@@ -3403,7 +3486,8 @@
     const { App: CapApp, StatusBar } = window.Capacitor.Plugins;
     try {
       if (StatusBar) {
-        StatusBar.setBackgroundColor({ color: state.theme === 'dark' ? '#110d0b' : '#f8f3e8' }).catch?.(() => {});
+        StatusBar.setOverlaysWebView({ overlay: true }).catch?.(() => {});
+        StatusBar.setBackgroundColor({ color: '#00000000' }).catch?.(() => {});
         StatusBar.setStyle({ style: state.theme === 'dark' ? 'DARK' : 'LIGHT' }).catch?.(() => {});
       }
     } catch (_e) {}

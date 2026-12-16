@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.0 Hỗ Trợ Tải Bài Kinh Dài Offline Trong App Android (APK))
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.2 Trang Chào Mở Đầu 3s & Ghi Công Người Tạo (Tuệ Minh Đăng))
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -29,7 +29,7 @@
 
   --font-display: 'EB Garamond', 'Lora', Georgia, serif;
   --font-body: 'Lora', 'EB Garamond', Georgia, serif;
-  --sutra-font-size: 20px;
+  --sutra-font-size: 18px;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 12px;
@@ -67,13 +67,17 @@ html[data-theme="light"] {
 }
 
 html, body {
+  width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   font-family: var(--font-body);
   font-variant-numeric: lining-nums tabular-nums;
-  background-color: var(--bg-outer);
+  background-color: var(--bg-app);
   color: var(--text-primary);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
@@ -112,9 +116,12 @@ body {
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
 }
 
-@media (max-width: 519px) {
+@media (max-width: 768px) {
   .app-shell {
     max-width: 100%;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
     max-height: none;
     border: none;
     border-radius: 0;
@@ -122,7 +129,10 @@ body {
   }
 }
 
-@media (min-width: 520px) {
+@media (min-width: 769px) {
+  body {
+    background-color: var(--bg-outer);
+  }
   .app-shell {
     height: 94vh;
     border-radius: 36px;
@@ -1427,4 +1437,441 @@ html[data-theme="light"] .lotus-medallion.has-deity {
   content: ' ↓';
   font-size: 0.72em;
   opacity: 0.85;
+}
+
+/* ==================== TINH CHỈNH TỶ LỆ CHỮ THANH THOÁT CHUẨN iOS & FULL MÀN HÌNH (v3.1) ==================== */
+.app-header {
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+}
+.lotus-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.lotus-emblem svg {
+  width: 22px;
+  height: 22px;
+}
+.app-title {
+  font-size: 1.32rem;
+  letter-spacing: 0.2px;
+}
+.app-subtitle {
+  font-size: 0.72rem;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 225px;
+}
+.icon-btn {
+  width: 36px;
+  height: 36px;
+}
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.app-main {
+  padding: 12px 16px 28px;
+  touch-action: pan-y;
+}
+
+/* Tiêu đề Tàng Kinh Các thanh thoát */
+.zen-banner {
+  padding: 2px 0 10px;
+}
+.zen-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 1.8px;
+}
+.zen-title {
+  font-size: 1.48rem;
+  margin: 2px 0;
+}
+.zen-desc {
+  font-size: 0.78rem;
+}
+
+.sutra-search-wrap {
+  margin-bottom: 10px;
+}
+.sutra-search-input {
+  padding: 8.5px 14px 8.5px 36px;
+  font-size: 0.84rem;
+}
+.pill-wrap-grid {
+  gap: 6px;
+  padding-bottom: 12px;
+}
+.pill-btn {
+  padding: 5px 11px;
+  font-size: 0.76rem;
+}
+
+/* Thẻ Thời khóa đang tụng gọn gàng 1 hàng */
+.resume-sanctuary {
+  padding: 12px 14px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+.badge-gold {
+  font-size: 0.68rem;
+  padding: 2px 9px;
+  letter-spacing: 0.6px;
+}
+.resume-info h3 {
+  font-size: 1.02rem;
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.resume-info p {
+  font-size: 0.74rem;
+  margin-top: 2px;
+}
+.btn-gold-pill {
+  padding: 8px 15px;
+  font-size: 0.8rem;
+}
+
+/* Danh sách kinh thanh thoát, giảm rối chữ */
+.sutra-row, .toc-chapter-row {
+  padding: 11px 4px;
+  gap: 11px;
+}
+.sutra-index, .toc-chap-num {
+  font-size: 1.08rem;
+  width: 28px;
+}
+.sutra-row-text h3, .toc-chap-info h4 {
+  font-size: 1.02rem;
+  line-height: 1.28;
+}
+.sutra-row-text p {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sutra-status-tags {
+  margin-top: 4px;
+  gap: 5px;
+}
+.sutra-tag {
+  font-size: 0.67rem;
+  padding: 1px 8px;
+}
+
+/* Tab Niệm Kinh cân đối */
+.lotus-art-stage {
+  width: 216px;
+  height: 216px;
+  margin: 2px 0 14px;
+}
+.lotus-medallion {
+  width: 184px;
+  height: 184px;
+}
+.track-category {
+  font-size: 0.74rem;
+}
+.track-name {
+  font-size: 1.26rem;
+  line-height: 1.25;
+}
+.track-sub {
+  font-size: 0.78rem;
+}
+.ctrl-round {
+  width: 46px;
+  height: 46px;
+}
+.ctrl-play {
+  width: 64px;
+  height: 64px;
+}
+.util-btn {
+  padding: 9px 8px;
+  font-size: 0.78rem;
+}
+
+/* Tab Pháp gọn gàng */
+.dharma-quote-card {
+  padding: 14px 15px;
+  margin-bottom: 14px;
+}
+.dharma-quote-card blockquote {
+  font-size: 1.12rem;
+  line-height: 1.48;
+  margin: 10px 0 6px;
+}
+.dharma-quote-card cite {
+  font-size: 0.76rem;
+}
+.section-heading {
+  font-size: 1.26rem;
+}
+.section-desc {
+  font-size: 0.78rem;
+}
+.diagram-tab-btn {
+  font-size: 0.82rem;
+  padding: 7px 6px;
+}
+.wheel-detail-header h3 {
+  font-size: 1.04rem;
+}
+.wheel-detail-card p {
+  font-size: 0.82rem;
+  line-height: 1.58;
+}
+.dharma-accordion summary {
+  padding: 12px 14px;
+}
+.dharma-accordion summary h3 {
+  font-size: 0.98rem;
+}
+.dharma-accordion summary p {
+  font-size: 0.75rem;
+}
+.dharma-detail {
+  font-size: 0.84rem;
+  line-height: 1.62;
+}
+
+/* Thanh điều hướng dưới cùng ôm sát đáy tràn viền */
+.bottom-nav {
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.nav-item {
+  gap: 3px;
+  padding: 5px 4px;
+}
+.nav-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.nav-text {
+  font-size: 0.72rem;
+}
+
+/* Ngăn kéo chọn số mở FULL MÀN HÌNH 100% không lỡ cỡ */
+#keypad-sheet-backdrop.sheet-backdrop {
+  align-items: stretch;
+  background: var(--bg-app);
+  backdrop-filter: none;
+}
+#keypad-bottom-sheet.bottom-sheet {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border-top: none;
+  border-radius: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: none;
+}
+#keypad-bottom-sheet .sheet-handle-bar {
+  display: none;
+}
+#keypad-bottom-sheet .sheet-header {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+#keypad-bottom-sheet .sheet-header h3 {
+  font-size: 1.28rem;
+}
+#keypad-bottom-sheet .sheet-header p {
+  font-size: 0.76rem;
+}
+#keypad-bottom-sheet .keypad-grid {
+  gap: 8px;
+  margin-bottom: 14px;
+}
+#keypad-bottom-sheet .key-num {
+  padding: 9px 5px;
+}
+#keypad-bottom-sheet .key-num strong {
+  font-size: 1.22rem;
+}
+#keypad-bottom-sheet .key-num span {
+  font-size: 0.71rem;
+}
+#keypad-bottom-sheet .track-row {
+  padding: 10px 12px;
+}
+#keypad-bottom-sheet .track-row-info h4 {
+  font-size: 0.94rem;
+}
+
+/* ==================== TRANG CHÀO MỞ ĐẦU (INTRO SPLASH) & GHI CÔNG NGƯỜI TẠO (v3.2) ==================== */
+.intro-splash-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 120;
+  background: radial-gradient(circle at 50% 34%, rgba(228, 186, 88, 0.14) 0%, #16110d 46%, #0d0a08 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  cursor: pointer;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+html[data-theme="light"] .intro-splash-overlay {
+  background: radial-gradient(circle at 50% 34%, rgba(181, 126, 22, 0.15) 0%, #f8f3e8 52%, #efe6d4 100%);
+}
+.intro-splash-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-splash-inner {
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeCalm 0.5s ease;
+}
+.intro-lotus-ring {
+  color: var(--gold-primary);
+  margin-bottom: 14px;
+  filter: drop-shadow(0 8px 22px rgba(228, 186, 88, 0.25));
+}
+.intro-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold-primary);
+  opacity: 0.9;
+}
+.intro-app-name {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.15;
+  margin: 6px 0 4px;
+  letter-spacing: 0.6px;
+}
+.intro-app-tagline {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.intro-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--gold-primary);
+  font-size: 0.85rem;
+  margin: 20px 0;
+  width: 100%;
+}
+.intro-divider span {
+  flex: 1;
+  max-width: 64px;
+  height: 1px;
+  background: var(--border-glass);
+}
+.intro-creator-box {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.intro-creator-role {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--text-muted);
+}
+.intro-creator-name {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.3px;
+}
+.intro-creator-dharma {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--gold-primary);
+}
+.intro-footer-hint {
+  margin-top: 26px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.intro-progress-track {
+  width: 148px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+.intro-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber-brown), var(--gold-primary), var(--gold-bright));
+  animation: introFillBar 3.2s linear forwards;
+}
+@keyframes introFillBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.intro-footer-hint small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  letter-spacing: 0.2px;
+}
+
+/* Thẻ ghi công người tạo ở chân Tab Pháp */
+.creator-credit-card {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.creator-credit-eyebrow {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+.creator-credit-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+.creator-credit-dharma {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-secondary);
 }
