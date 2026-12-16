@@ -1,6 +1,6 @@
 {
   "name": "tinh-am-may-phat-kinh",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Tịnh Âm — Máy Phát Kinh & Tu Tập Phật Pháp (Android Offline)",
   "private": true,
   "scripts": {
@@ -12,8 +12,7 @@
     "@capacitor/app": "^6.0.1",
     "@capacitor/core": "^6.1.2",
     "@capacitor/filesystem": "^6.0.1",
-    "@capacitor/splash-screen": "^6.0.2",
-    "@capacitor/status-bar": "^6.0.1"
+    "@capacitor/splash-screen": "^6.0.2"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",

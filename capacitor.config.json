@@ -11,14 +11,9 @@
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 900,
+      "launchShowDuration": 600,
       "backgroundColor": "#110d0b",
       "showSpinner": false
-    },
-    "StatusBar": {
-      "overlaysWebView": true,
-      "style": "DARK",
-      "backgroundColor": "#00000000"
     }
   }
 }

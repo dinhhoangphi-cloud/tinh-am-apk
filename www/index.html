@@ -613,18 +613,20 @@
           </div>
 
           <div class="mala-stats">
-            <div class="stat-box">
+            <button type="button" class="stat-box editable" data-open-mala-edit="cur" title="Chạm để chỉnh sửa số niệm">
               <span class="stat-val" id="mala-current">0</span>
               <span class="stat-lbl">Hạt hiện tại (/108)</span>
-            </div>
-            <div class="stat-box">
+            </button>
+            <button type="button" class="stat-box editable" data-open-mala-edit="rounds" title="Chạm để chỉnh sửa số biến">
+              <span class="stat-edit-badge" aria-hidden="true">✎</span>
               <span class="stat-val" id="mala-rounds">0</span>
               <span class="stat-lbl">Số biến (Chuỗi)</span>
-            </div>
-            <div class="stat-box">
+            </button>
+            <button type="button" class="stat-box editable" data-open-mala-edit="total" title="Chạm để chỉnh sửa tổng danh hiệu">
+              <span class="stat-edit-badge" aria-hidden="true">✎</span>
               <span class="stat-val" id="mala-total">0</span>
               <span class="stat-lbl">Tổng danh hiệu này</span>
-            </div>
+            </button>
           </div>
 
           <div class="mala-wheel-stage" id="btn-mala-bead" role="button" tabindex="0" aria-label="Chạm hoặc vuốt để lần hạt tràng">
@@ -660,7 +662,14 @@
                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                 <path d="M3 3v5h5" />
               </svg>
-              <span>Đặt lại vòng này</span>
+              <span>Đặt lại vòng</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-open-mala-edit">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              <span>Chỉnh số</span>
             </button>
             <button type="button" class="util-btn" id="btn-open-mala-mantra-2">
               <span>Đổi vị Phật ▾</span>
@@ -908,7 +917,70 @@
       </div>
     </div>
 
-    <!-- ==================== TRANG CHÀO MỞ ĐẦU (TỰ VÀO SAU 3s HOẶC CHẠM ĐỂ VÀO NGAY) ==================== -->
+    <!-- ==================== NGĂN KÉO CHỈNH SỬA SỐ BIẾN & TỔNG DANH HIỆU ==================== -->
+    <div class="sheet-backdrop hidden" id="mala-edit-backdrop">
+      <div class="bottom-sheet" id="mala-edit-sheet" role="dialog" aria-label="Chỉnh sửa số niệm">
+        <div class="sheet-handle-bar" id="btn-close-mala-edit">
+          <span class="sheet-pill"></span>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <h3>Chỉnh Sửa Số Niệm</h3>
+            <p id="mala-edit-mantra-name">Nam Mô A Di Đà Phật</p>
+          </div>
+          <button type="button" class="icon-btn-sm" id="btn-close-mala-edit-x" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="sheet-scroll-body">
+          <div class="mala-edit-card">
+            <div class="mala-edit-row">
+              <div class="mala-edit-label">
+                <strong>Hạt hiện tại</strong>
+                <small>Từ 0 đến 107 hạt trong vòng đang lần</small>
+              </div>
+              <div class="mala-edit-stepper">
+                <button type="button" class="stepper-btn" id="btn-edit-cur-dec" aria-label="Giảm hạt hiện tại">−</button>
+                <input type="number" id="input-edit-mala-cur" class="mala-edit-input" min="0" max="107" inputmode="numeric" value="0" aria-label="Số hạt hiện tại" />
+                <button type="button" class="stepper-btn" id="btn-edit-cur-inc" aria-label="Tăng hạt hiện tại">+</button>
+              </div>
+            </div>
+
+            <div class="mala-edit-row">
+              <div class="mala-edit-label">
+                <strong>Số biến (Chuỗi 108)</strong>
+                <small>Số chuỗi đã niệm trọn 108 hạt</small>
+              </div>
+              <div class="mala-edit-stepper">
+                <button type="button" class="stepper-btn" id="btn-edit-rounds-dec" aria-label="Giảm số biến">−</button>
+                <input type="number" id="input-edit-mala-rounds" class="mala-edit-input" min="0" max="999999" inputmode="numeric" value="0" aria-label="Số biến chuỗi" />
+                <button type="button" class="stepper-btn" id="btn-edit-rounds-inc" aria-label="Tăng số biến">+</button>
+              </div>
+            </div>
+
+            <div class="mala-edit-row">
+              <div class="mala-edit-label">
+                <strong>Tổng danh hiệu này</strong>
+                <small>Tổng số hạt đã niệm của danh hiệu này</small>
+              </div>
+              <div class="mala-edit-stepper">
+                <button type="button" class="stepper-btn" id="btn-edit-total-dec" aria-label="Giảm tổng số hạt">−</button>
+                <input type="number" id="input-edit-mala-total" class="mala-edit-input" min="0" max="99999999" inputmode="numeric" value="0" aria-label="Tổng số hạt danh hiệu này" />
+                <button type="button" class="stepper-btn" id="btn-edit-total-inc" aria-label="Tăng tổng số hạt">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mala-edit-helpers">
+            <button type="button" class="mala-helper-btn" id="btn-sync-mala-total">Tự tính Tổng = Biến × 108 + Hạt</button>
+            <button type="button" class="mala-helper-btn danger" id="btn-zero-mala-all">Đặt tất cả về 0</button>
+          </div>
+
+          <button type="button" class="btn-gold-pill btn-apply-sleep" id="btn-save-mala-edit">Lưu Thay Đổi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TRANG CHÀO MỞ ĐẦU (TỰ VÀO SAU 5.5s HOẶC CHẠM ĐỂ VÀO NGAY) ==================== -->
     <div class="intro-splash-overlay" id="intro-splash-overlay" role="button" tabindex="0" aria-label="Chạm để vào ứng dụng Tịnh Âm ngay">
       <div class="intro-splash-inner">
         <div class="intro-lotus-ring" aria-hidden="true">

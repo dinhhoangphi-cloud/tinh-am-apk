@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.0 Trang Chào Mở Đầu 3s (Chạm Vào Ngay) & Thông Tin Người Tạo)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.1 Trang Chào 5.5s Phủ Kín, Native Edge-to-Edge, Tự Cập Nhật Lịch Âm & Chỉnh Số Niệm)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -906,8 +906,8 @@
     if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#110d0b' : '#f8f3e8');
     localStorage.setItem('tinh_am_theme', theme);
     try {
-      if (isNativeCapacitor() && window.Capacitor?.Plugins?.StatusBar) {
-        window.Capacitor.Plugins.StatusBar.setStyle({ style: theme === 'dark' ? 'DARK' : 'LIGHT' }).catch?.(() => {});
+      if (window.TinhAmNative && typeof window.TinhAmNative.setSystemBars === 'function') {
+        window.TinhAmNative.setSystemBars(theme === 'dark');
       }
     } catch (_e) {}
   }
@@ -960,7 +960,8 @@
       (lockOverlay && !lockOverlay.classList.contains('hidden')) ||
       (keypadBackdrop && !keypadBackdrop.classList.contains('hidden')) ||
       (sleepBackdrop && !sleepBackdrop.classList.contains('hidden')) ||
-      (malaSheetBackdrop && !malaSheetBackdrop.classList.contains('hidden'))
+      (malaSheetBackdrop && !malaSheetBackdrop.classList.contains('hidden')) ||
+      (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden'))
     ) {
       swipeIgnore = true;
       return;
@@ -2693,20 +2694,24 @@
     const thapTraiSet = new Set([1, 8, 14, 15, 18, 23, 24, 28, 29, 30]);
     const isThapTrai = thapTraiSet.has(todayLunar.day) || (todayLunar.day === 27 && VN_LUNAR.fromJd(todayJd + 3, 7).day === 1);
 
+    const CAN_LIST = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+    const CHI_LIST = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+    const canChiYear = `${CAN_LIST[todayLunar.year % 10]} ${CHI_LIST[todayLunar.year % 12]}`;
+
     let todayStatus = 'Ngày thường · Bình an';
     let headerTag = 'Thanh tịnh mỗi ngày';
     if (todayLunar.day === 1) {
       todayStatus = 'Mùng Một · Trai Giới';
-      headerTag = 'Mùng Một · Trai Giới & Sám Hối';
+      headerTag = 'Mùng Một · Trai Giới';
     } else if (todayLunar.day === 15) {
       todayStatus = 'Ngày Rằm · Trai Giới';
-      headerTag = 'Ngày Rằm · Trai Giới & Niệm Phật';
+      headerTag = 'Ngày Rằm · Trai Giới';
     } else if (isLastDayOfMonth) {
-      todayStatus = 'Cuối tháng · Tứ / Thập Trai';
-      headerTag = 'Ngày Trai Giới cuối tháng';
+      todayStatus = 'Cuối tháng · Trai Giới';
+      headerTag = 'Trai Giới cuối tháng';
     } else if (isThapTrai) {
       todayStatus = 'Ngày Thập Trai';
-      headerTag = 'Ngày Thập Trai · Ăn chay niệm Phật';
+      headerTag = 'Ngày Thập Trai (Ăn chay)';
     }
 
     // Quét 366 ngày tới để tìm kỳ Mùng 1 / Rằm kế tiếp & 16 ngày Vía sắp tới
@@ -2761,8 +2766,9 @@
     }
 
     const lunarStrShort = `${pad2(todayLunar.day)}/${pad2(todayLunar.month)}${todayLunar.leap ? 'N' : ''} ÂL`;
+    const lunarFullHeader = `Ngày ${pad2(todayLunar.day)}/${pad2(todayLunar.month)}${todayLunar.leap ? ' Nhuận' : ''} ÂL (${canChiYear}) · ${headerTag}`;
     const headerSubEl = document.getElementById('lunar-status');
-    if (headerSubEl) headerSubEl.textContent = `${lunarStrShort} · ${headerTag}`;
+    if (headerSubEl) headerSubEl.textContent = lunarFullHeader;
 
     const elTodayLunar = document.getElementById('cal-today-lunar');
     const elTodayStatus = document.getElementById('cal-today-status');
@@ -2810,6 +2816,29 @@
       `).join('');
     }
   }
+
+  let lastSolarDateKey = '';
+  function getTodaySolarKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+
+  function refreshDailyLunarIfNeeded(force = false) {
+    const todayKey = getTodaySolarKey();
+    if (!force && todayKey === lastSolarDateKey) return;
+    lastSolarDateKey = todayKey;
+    const now = new Date();
+    const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    state.quoteIdx = doy % DAILY_QUOTES.length;
+    renderLunarAndFastingCalendar();
+    renderDailyQuote();
+  }
+
+  // Tự động kiểm tra sang ngày mới mỗi phút & khi người dùng mở lại ứng dụng
+  setInterval(() => refreshDailyLunarIfNeeded(false), 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshDailyLunarIfNeeded(false);
+  });
 
   const btnToggleVia = document.getElementById('btn-toggle-via-list');
   const viaYearPanel = document.getElementById('via-year-panel');
@@ -3354,6 +3383,103 @@
   malaTouchArea?.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); countMalaBead(); } });
   document.getElementById('btn-mala-reset')?.addEventListener('click', () => { state.malaCurrent = 0; state.malaTotalSteps = 0; updateMalaUI(); triggerHaptic(15); });
 
+  // Chỉnh sửa Hạt hiện tại, Số biến (Chuỗi) & Tổng danh hiệu này (xử lý khi lỡ bấm nhầm)
+  const malaEditBackdrop = document.getElementById('mala-edit-backdrop');
+  const malaEditMantraNameEl = document.getElementById('mala-edit-mantra-name');
+  const inputEditCur = document.getElementById('input-edit-mala-cur');
+  const inputEditRounds = document.getElementById('input-edit-mala-rounds');
+  const inputEditTotal = document.getElementById('input-edit-mala-total');
+
+  function clampInt(val, min, max) {
+    const n = parseInt(String(val ?? '0'), 10);
+    if (!Number.isFinite(n)) return min;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function openMalaEditSheet(focusField = '') {
+    const activeMantra = getActiveMalaMantra();
+    if (malaEditMantraNameEl && activeMantra) {
+      malaEditMantraNameEl.textContent = activeMantra.title;
+    }
+    if (inputEditCur) inputEditCur.value = String(state.malaCurrent);
+    if (inputEditRounds) inputEditRounds.value = String(state.malaRounds);
+    if (inputEditTotal) inputEditTotal.value = String(state.malaTotal);
+    malaEditBackdrop?.classList.remove('hidden');
+    triggerHaptic(14);
+    if (focusField === 'rounds') inputEditRounds?.focus();
+    else if (focusField === 'total') inputEditTotal?.focus();
+    else if (focusField === 'cur') inputEditCur?.focus();
+  }
+
+  function closeMalaEditSheet() {
+    malaEditBackdrop?.classList.add('hidden');
+  }
+
+  document.getElementById('btn-open-mala-edit')?.addEventListener('click', () => openMalaEditSheet('total'));
+  document.querySelectorAll('[data-open-mala-edit]').forEach(el => {
+    el.addEventListener('click', () => openMalaEditSheet(el.getAttribute('data-open-mala-edit') || ''));
+  });
+  document.getElementById('btn-close-mala-edit')?.addEventListener('click', closeMalaEditSheet);
+  document.getElementById('btn-close-mala-edit-x')?.addEventListener('click', closeMalaEditSheet);
+  malaEditBackdrop?.addEventListener('click', e => { if (e.target === malaEditBackdrop) closeMalaEditSheet(); });
+
+  document.getElementById('btn-edit-cur-dec')?.addEventListener('click', () => {
+    if (!inputEditCur) return;
+    inputEditCur.value = String(clampInt(Number(inputEditCur.value) - 1, 0, 107));
+    triggerHaptic(10);
+  });
+  document.getElementById('btn-edit-cur-inc')?.addEventListener('click', () => {
+    if (!inputEditCur) return;
+    inputEditCur.value = String(clampInt(Number(inputEditCur.value) + 1, 0, 107));
+    triggerHaptic(10);
+  });
+  document.getElementById('btn-edit-rounds-dec')?.addEventListener('click', () => {
+    if (!inputEditRounds) return;
+    inputEditRounds.value = String(clampInt(Number(inputEditRounds.value) - 1, 0, 999999));
+    triggerHaptic(10);
+  });
+  document.getElementById('btn-edit-rounds-inc')?.addEventListener('click', () => {
+    if (!inputEditRounds) return;
+    inputEditRounds.value = String(clampInt(Number(inputEditRounds.value) + 1, 0, 999999));
+    triggerHaptic(10);
+  });
+  document.getElementById('btn-edit-total-dec')?.addEventListener('click', () => {
+    if (!inputEditTotal) return;
+    inputEditTotal.value = String(clampInt(Number(inputEditTotal.value) - 1, 0, 99999999));
+    triggerHaptic(10);
+  });
+  document.getElementById('btn-edit-total-inc')?.addEventListener('click', () => {
+    if (!inputEditTotal) return;
+    inputEditTotal.value = String(clampInt(Number(inputEditTotal.value) + 1, 0, 99999999));
+    triggerHaptic(10);
+  });
+
+  document.getElementById('btn-sync-mala-total')?.addEventListener('click', () => {
+    const curVal = clampInt(inputEditCur?.value, 0, 107);
+    const rndVal = clampInt(inputEditRounds?.value, 0, 999999);
+    if (inputEditCur) inputEditCur.value = String(curVal);
+    if (inputEditRounds) inputEditRounds.value = String(rndVal);
+    if (inputEditTotal) inputEditTotal.value = String(rndVal * 108 + curVal);
+    triggerHaptic(14);
+  });
+
+  document.getElementById('btn-zero-mala-all')?.addEventListener('click', () => {
+    if (inputEditCur) inputEditCur.value = '0';
+    if (inputEditRounds) inputEditRounds.value = '0';
+    if (inputEditTotal) inputEditTotal.value = '0';
+    triggerHaptic(14);
+  });
+
+  document.getElementById('btn-save-mala-edit')?.addEventListener('click', () => {
+    state.malaCurrent = clampInt(inputEditCur?.value, 0, 107);
+    state.malaTotalSteps = state.malaCurrent;
+    state.malaRounds = clampInt(inputEditRounds?.value, 0, 999999);
+    state.malaTotal = clampInt(inputEditTotal?.value, 0, 99999999);
+    updateMalaUI();
+    triggerHaptic(22);
+    closeMalaEditSheet();
+  });
+
   function triggerRipple(rippleId) {
     const el = document.getElementById(rippleId);
     if (!el) return;
@@ -3455,7 +3581,7 @@
       }, 440);
     };
 
-    introTimer = setTimeout(() => dismissIntroSplash(false), 3200);
+    introTimer = setTimeout(() => dismissIntroSplash(false), 5500);
     introSplashEl.addEventListener('click', () => dismissIntroSplash(true));
     introSplashEl.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -3472,8 +3598,7 @@
   updateResumeCard();
   updatePlayerUI();
   updateSleepDisplay();
-  renderDailyQuote();
-  renderLunarAndFastingCalendar();
+  refreshDailyLunarIfNeeded(true);
   buildActiveDharmaDiagram();
   buildMala108Beads();
   updateMalaUI();
@@ -3481,21 +3606,29 @@
   updateBpmText();
   initOfflineAudioStore();
 
-  // ==================== TỐI ƯU NATIVE ANDROID (CAPACITOR) ====================
-  if (isNativeCapacitor() && window.Capacitor && window.Capacitor.Plugins) {
-    const { App: CapApp, StatusBar } = window.Capacitor.Plugins;
-    try {
-      if (StatusBar) {
-        StatusBar.setOverlaysWebView({ overlay: true }).catch?.(() => {});
-        StatusBar.setBackgroundColor({ color: '#00000000' }).catch?.(() => {});
-        StatusBar.setStyle({ style: state.theme === 'dark' ? 'DARK' : 'LIGHT' }).catch?.(() => {});
-      }
-    } catch (_e) {}
+  // ==================== TỐI ƯU NATIVE ANDROID (CAPACITOR + EDGE-TO-EDGE) ====================
+  try {
+    if (window.TinhAmNative) {
+      window.TinhAmNative.setSystemBars?.(state.theme === 'dark');
+      window.TinhAmNative.requestSafeArea?.();
+      setTimeout(() => window.TinhAmNative?.requestSafeArea?.(), 260);
+    }
+  } catch (_e) {}
 
+  if (isNativeCapacitor() && window.Capacitor && window.Capacitor.Plugins) {
+    const { App: CapApp } = window.Capacitor.Plugins;
     try {
       if (CapApp && typeof CapApp.addListener === 'function') {
+        CapApp.addListener('appStateChange', ({ isActive }) => {
+          if (isActive) {
+            refreshDailyLunarIfNeeded(false);
+            window.TinhAmNative?.setSystemBars?.(state.theme === 'dark');
+            window.TinhAmNative?.requestSafeArea?.();
+          }
+        });
         CapApp.addListener('backButton', () => {
           if (lockOverlay && !lockOverlay.classList.contains('hidden')) return;
+          if (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden')) { closeMalaEditSheet(); return; }
           if (keypadBackdrop && !keypadBackdrop.classList.contains('hidden')) { closeKeypadSheet(); return; }
           if (sleepBackdrop && !sleepBackdrop.classList.contains('hidden')) { closeSleepSheet(); return; }
           if (malaSheetBackdrop && !malaSheetBackdrop.classList.contains('hidden')) { closeMalaSheet(); return; }
