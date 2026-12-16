@@ -64,6 +64,9 @@
             <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
           </svg>
         </button>
+        <button type="button" class="icon-btn icon-btn-text" id="btn-app-fontsize" title="Điều chỉnh cỡ chữ toàn ứng dụng" aria-label="Điều chỉnh cỡ chữ toàn ứng dụng">
+          <span class="aa-glyph" aria-hidden="true">Aa</span>
+        </button>
         <button type="button" class="icon-btn" id="btn-theme" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối">
           <span class="theme-icon" id="theme-icon">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -584,7 +587,146 @@
         </div>
       </section>
 
-      <!-- ==================== 4. PHẦN 4: CHUÔNG MÕ & CHUỖI 108 HẠT ==================== -->
+      <!-- ==================== 4. PHẦN 4: LỊCH ÂM & ĐỔI NGÀY ==================== -->
+      <section class="tab-panel" id="tab-lich" aria-label="Lịch Âm Dương Phật Giáo">
+        <!-- 1. Khối Lịch Tháng Âm - Dương -->
+        <div class="lich-card lich-month-card">
+          <div class="lich-month-header">
+            <button type="button" class="lich-nav-btn" id="btn-lich-prev-month" aria-label="Tháng trước">‹</button>
+            <div class="lich-month-title-wrap">
+              <h2 class="lich-month-title" id="lich-month-title">Tháng 12 · 2026</h2>
+              <p class="lich-month-lunar-sub" id="lich-month-lunar-sub">Tháng 10 – 11 ÂL · Năm Bính Ngọ</p>
+            </div>
+            <button type="button" class="lich-nav-btn" id="btn-lich-next-month" aria-label="Tháng sau">›</button>
+            <button type="button" class="lich-today-pill" id="btn-lich-today">Hôm nay</button>
+          </div>
+
+          <div class="lich-weekdays" aria-hidden="true">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="sun">CN</span>
+          </div>
+
+          <div class="lich-days-grid" id="lich-days-grid"></div>
+
+          <div class="lich-legend">
+            <span><i class="dot-hd"></i> Hoàng Đạo</span>
+            <span><i class="dot-hac"></i> Hắc Đạo</span>
+            <span><i class="dot-via"></i> Trai Giới / Vía Phật</span>
+          </div>
+        </div>
+
+        <!-- 2. Thẻ Chi Tiết Ngày Đang Chọn (Dương · Âm · Cung Can Chi · Tốt Xấu · Lời Phật · Thơ Thiền) -->
+        <div class="lich-card lich-detail-card" id="lich-detail-card">
+          <div class="lich-detail-hero">
+            <div class="lich-detail-badges">
+              <span class="lich-quality-badge" id="lich-day-quality-badge">✦ Ngày Hoàng Đạo</span>
+              <span class="lich-cung-pill" id="lich-day-cung-pill">Cung Tư Mệnh</span>
+            </div>
+            <h3 class="lich-detail-lunar-big" id="lich-detail-lunar-big">Ngày 09 Tháng 11 Âm Lịch</h3>
+            <p class="lich-detail-solar-sub" id="lich-detail-solar-sub">Thứ Năm, ngày 17 tháng 12 năm 2026 (Dương lịch)</p>
+            <div class="lich-special-banner hidden" id="lich-special-banner"></div>
+          </div>
+
+          <!-- Bảng Can Chi · Ngũ Hành · Trực · Tiết Khí -->
+          <div class="lich-meta-grid">
+            <div class="lich-meta-box">
+              <span class="lich-meta-lbl">Ngày Can Chi</span>
+              <strong class="lich-meta-val" id="lich-meta-day-cc">Ất Sửu</strong>
+              <small class="lich-meta-sub" id="lich-meta-nap-am">Hải Trung Kim</small>
+            </div>
+            <div class="lich-meta-box">
+              <span class="lich-meta-lbl">Tháng · Năm ÂL</span>
+              <strong class="lich-meta-val" id="lich-meta-my-cc">Tháng Canh Tý</strong>
+              <small class="lich-meta-sub" id="lich-meta-year-cc">Năm Bính Ngọ</small>
+            </div>
+            <div class="lich-meta-box">
+              <span class="lich-meta-lbl">Cung Ngày</span>
+              <strong class="lich-meta-val" id="lich-meta-cung-name">Tư Mệnh</strong>
+              <small class="lich-meta-sub" id="lich-meta-cung-type">Hoàng Đạo · Cát lợi</small>
+            </div>
+            <div class="lich-meta-box">
+              <span class="lich-meta-lbl">Trực &amp; Tiết Khí</span>
+              <strong class="lich-meta-val" id="lich-meta-truc">Trực Bình</strong>
+              <small class="lich-meta-sub" id="lich-meta-tiet-khi">Tiết Đại Tuyết</small>
+            </div>
+          </div>
+
+          <!-- Giờ Hoàng Đạo -->
+          <div class="lich-sub-block">
+            <h4 class="lich-sub-heading">Giờ Hoàng Đạo Trong Ngày</h4>
+            <div class="lich-hours-wrap" id="lich-good-hours"></div>
+          </div>
+
+          <!-- Đánh giá Ngày Tốt / Xấu & Hướng dẫn thực tiễn -->
+          <div class="lich-sub-block lich-guidance-box">
+            <p class="lich-guidance-line" id="lich-cung-desc"></p>
+            <p class="lich-guidance-line" id="lich-truc-good"></p>
+            <p class="lich-guidance-line muted" id="lich-truc-avoid"></p>
+          </div>
+
+          <!-- 1 Câu Lời Phật Dạy Trong Kinh cho ngày này -->
+          <div class="lich-wisdom-box">
+            <div class="lich-wisdom-top">
+              <span class="badge-gold">Lời Phật Dạy Trong Kinh</span>
+              <button type="button" class="quote-copy-btn" id="btn-copy-lich-buddha">Sao chép</button>
+            </div>
+            <blockquote class="lich-wisdom-quote" id="lich-buddha-quote"></blockquote>
+            <cite class="lich-wisdom-cite" id="lich-buddha-source"></cite>
+          </div>
+
+          <!-- 1 Bài Thơ Thiền / Lời Hay Ý Đẹp Của Chư Vị Thiền Sư cho ngày này -->
+          <div class="lich-wisdom-box zen-poem-box">
+            <div class="lich-wisdom-top">
+              <span class="badge-gold">Thiền Ngôn &amp; Thơ Chư Tổ</span>
+              <button type="button" class="quote-copy-btn" id="btn-copy-lich-poem">Sao chép</button>
+            </div>
+            <div class="lich-poem-body" id="lich-zen-poem"></div>
+            <cite class="lich-wisdom-cite" id="lich-zen-author"></cite>
+          </div>
+        </div>
+
+        <!-- 3. Công Cụ Đổi Ngày Âm ↔ Dương (Offline 100% · 1900–2100) -->
+        <div class="lich-card lich-converter-card">
+          <div class="lich-conv-header">
+            <h3>Đổi Ngày Âm ↔ Dương</h3>
+            <p>Tra cứu nhanh ngày lễ, ngày giỗ, ngày sinh từ năm 1900 – 2100</p>
+          </div>
+
+          <div class="lich-conv-tabs" id="lich-conv-mode-tabs">
+            <button type="button" class="lich-conv-tab active" data-conv-mode="s2l">Dương → Âm</button>
+            <button type="button" class="lich-conv-tab" data-conv-mode="l2s">Âm → Dương</button>
+          </div>
+
+          <div class="lich-conv-inputs">
+            <div class="lich-conv-field">
+              <label for="conv-day">Ngày</label>
+              <select id="conv-day" aria-label="Chọn ngày"></select>
+            </div>
+            <div class="lich-conv-field">
+              <label for="conv-month">Tháng</label>
+              <select id="conv-month" aria-label="Chọn tháng"></select>
+            </div>
+            <div class="lich-conv-field">
+              <label for="conv-year">Năm</label>
+              <input type="number" id="conv-year" min="1900" max="2100" inputmode="numeric" value="2026" aria-label="Nhập năm" />
+            </div>
+          </div>
+
+          <label class="lich-leap-check hidden" id="conv-leap-wrap">
+            <input type="checkbox" id="conv-is-leap" />
+            <span id="conv-leap-label">Tháng nhuận (nếu có)</span>
+          </label>
+
+          <button type="button" class="btn-gold-pill lich-conv-submit" id="btn-run-date-conv">Chuyển Đổi Ngày</button>
+
+          <div class="lich-conv-result hidden" id="lich-conv-result">
+            <div class="lich-conv-res-main" id="lich-conv-res-main"></div>
+            <p class="lich-conv-res-meta" id="lich-conv-res-meta"></p>
+            <button type="button" class="lich-jump-btn" id="btn-conv-jump-cal">Xem chi tiết &amp; lời Phật dạy ngày này ↑</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. PHẦN 5: CHUÔNG MÕ & CHUỖI 108 HẠT ==================== -->
       <section class="tab-panel" id="tab-chuong-mo" aria-label="Chuông mõ và tràng hạt">
         <div class="segmented-control">
           <button type="button" class="seg-btn active" data-tool="mala">
@@ -733,7 +875,7 @@
 
     </main>
 
-    <!-- ==================== THANH ĐIỀU HƯỚNG 4 TAB ==================== -->
+    <!-- ==================== THANH ĐIỀU HƯỚNG 5 TAB ==================== -->
     <nav class="bottom-nav" aria-label="Điều hướng chính">
       <button type="button" class="nav-item active" data-target="tab-kinh">
         <span class="nav-icon" aria-hidden="true">
@@ -766,6 +908,17 @@
           </svg>
         </span>
         <span class="nav-text">Pháp</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-lich">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="17" rx="2.5" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+            <circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="nav-text">Lịch Âm</span>
       </button>
 
       <button type="button" class="nav-item" data-target="tab-chuong-mo">
@@ -976,6 +1129,52 @@
           </div>
 
           <button type="button" class="btn-gold-pill btn-apply-sleep" id="btn-save-mala-edit">Lưu Thay Đổi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NGĂN KÉO ĐIỀU CHỈNH CỠ CHỮ TOÀN ỨNG DỤNG ==================== -->
+    <div class="sheet-backdrop hidden" id="fontsize-sheet-backdrop">
+      <div class="bottom-sheet" id="fontsize-bottom-sheet" role="dialog" aria-label="Điều chỉnh cỡ chữ toàn ứng dụng">
+        <div class="sheet-handle-bar" id="btn-close-fontsize">
+          <span class="sheet-pill"></span>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <h3>Cỡ Chữ Toàn Ứng Dụng</h3>
+            <p>Tùy chỉnh kích thước hiển thị dễ đọc và cân đối cho mọi màn hình</p>
+          </div>
+          <button type="button" class="icon-btn-sm" id="btn-close-fontsize-x" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="sheet-scroll-body">
+          <div class="fontsize-preview-card">
+            <span class="badge-gold">Xem trước trực tiếp</span>
+            <h4>Nam Mô A Di Đà Phật</h4>
+            <p>Tâm an lạc bước theo sau như bóng không rời hình. Tỷ lệ chữ cân đối giúp đọc kinh và tra lịch nhẹ mắt mỗi ngày.</p>
+          </div>
+
+          <div class="fontsize-presets" id="app-fontsize-presets">
+            <button type="button" class="fs-preset-btn" data-fs="14"><strong>Nhỏ</strong><small>Gọn gàng</small></button>
+            <button type="button" class="fs-preset-btn" data-fs="15.8"><strong>Vừa</strong><small>Chuẩn Om Mani</small></button>
+            <button type="button" class="fs-preset-btn" data-fs="17.5"><strong>Lớn</strong><small>Dễ nhìn</small></button>
+            <button type="button" class="fs-preset-btn" data-fs="19.5"><strong>Rất lớn</strong><small>Rõ nét</small></button>
+          </div>
+
+          <div class="fontsize-slider-box">
+            <div class="fontsize-slider-top">
+              <span>Tinh chỉnh chi tiết</span>
+              <strong id="app-fontsize-val">15.8 px (Chuẩn)</strong>
+            </div>
+            <div class="fontsize-slider-row">
+              <button type="button" class="stepper-btn" id="btn-app-fs-dec" aria-label="Giảm cỡ chữ">A−</button>
+              <input type="range" id="app-fontsize-range" min="13.5" max="21" step="0.5" value="15.8" aria-label="Thanh kéo cỡ chữ toàn ứng dụng" />
+              <button type="button" class="stepper-btn" id="btn-app-fs-inc" aria-label="Tăng cỡ chữ">A+</button>
+            </div>
+          </div>
+
+          <button type="button" class="mala-helper-btn" id="btn-app-fs-reset" style="width:100%; margin-bottom:10px;">Khôi phục cỡ chữ chuẩn (15.8 px)</button>
+          <button type="button" class="btn-gold-pill btn-apply-sleep" id="btn-done-fontsize">Xong</button>
         </div>
       </div>
     </div>

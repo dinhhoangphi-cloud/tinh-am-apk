@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.1 Trang Chào 5.5s Phủ Kín, Native Edge-to-Edge, Tự Cập Nhật Lịch Âm & Chỉnh Số Niệm)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.2 Tùy Chỉnh Cỡ Chữ Toàn App (Chuẩn Om Mani) & Tab Lịch Âm Dương Phật Giáo)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -86,6 +86,56 @@
     { text: '“Không gì mang lại bất hạnh lớn bằng tâm không được tu tập; không gì mang lại hạnh phúc lớn bằng tâm được khéo tu tập và phòng hộ.”', source: '— Kinh Tăng Chi Bộ (Chương Một Pháp)' },
     { text: '“Khéo thay bố thí Pháp, thắng mọi thứ bố thí; vị Pháp thắng mọi vị; niềm vui trong Chánh pháp thắng mọi niềm vui.”', source: '— Kinh Pháp Cú, Phẩm Tham Ái (Kệ 354)' },
     { text: '“Nguyện cho tất cả chúng sanh không oan trái, không sân hận, không khổ thân, không khổ tâm, luôn giữ gìn mình được an vui.”', source: '— Kinh Từ Bi (Karaṇīya Metta Sutta)' }
+  ];
+
+
+  // 45 Bài Thơ Thiền & Lời Khai Thị Của Chư Vị Tổ Sư, Thiền Sư Phật Giáo
+  const ZEN_POEMS_AND_SAYINGS = [
+    { type: 'poem', lines: ['Ở đời vui đạo hãy tùy duyên,', 'Đói đến thì ăn, mệt ngủ liền.', 'Trong nhà có báu thôi tìm kiếm,', 'Đối cảnh vô tâm chớ hỏi thiền.'], author: '— Phật Hoàng Trần Nhân Tông (Cư Trần Lạc Đạo Phú)' },
+    { type: 'poem', lines: ['Xuân đi trăm hoa rụng,', 'Xuân đến trăm hoa cười.', 'Trước mắt việc đi mãi,', 'Trên đầu già đến rồi.', 'Chớ bảo xuân tàn hoa rụng hết,', 'Đêm qua sân trước một cành mai.'], author: '— Thiền sư Mãn Giác (Cáo Tật Thị Chúng)' },
+    { type: 'poem', lines: ['Thân như bóng chớp có rồi không,', 'Cây cối xuân tươi, thu não nùng.', 'Mặc cuộc thịnh suy đừng sợ hãi,', 'Kìa kìa ngọn cỏ giọt sương đông.'], author: '— Thiền sư Vạn Hạnh (Thị Đệ Tử)' },
+    { type: 'poem', lines: ['Bồ-đề vốn không cây,', 'Gương sáng cũng chẳng đài.', 'Xưa nay không một vật,', 'Nào chỗ dính trần ai?'], author: '— Lục Tổ Huệ Năng (Pháp Bảo Đàn Kinh)' },
+    { type: 'poem', lines: ['Mây trắng bay ngang núi,', 'Suối trong chảy xuống khe.', 'Đạo ngay trong bước nhỏ,', 'Cần gì hỏi đi về?'], author: '— Kệ Thiền Cổ Đức' },
+    { type: 'poem', lines: ['Trăm năm trong cõi vô thường,', 'Biết buông một chút, nhẹ đường thảnh thơi.', 'Giữ lòng trong sáng giữa đời,', 'Sóng xô chẳng động, hoa cười nắng mai.'], author: '— Thiền Ngôn Tịnh Tâm' },
+    { type: 'prose', text: '“Hạnh phúc không nằm ở nơi ta sẽ đến trong tương lai, mà có mặt ngay trong từng hơi thở vào, hơi thở ra và từng bước chân chánh niệm của giây phút hiện tại.”', author: '— Thiền sư Thích Nhất Hạnh' },
+    { type: 'prose', text: '“Biết vọng không theo là tu. Mỗi khi vọng tưởng dấy lên, chỉ cần nhận ra nó là hư vọng rồi mỉm cười buông xuống, tâm tự khắc sáng trong.”', author: '— Hòa thượng Thích Thanh Từ' },
+    { type: 'poem', lines: ['Lòng trần dứt sạch không vương bận,', 'Một tiếng chuông ngân rộn cõi thiền.', 'Gió mát trăng thanh đâu phải kiếm,', 'Tâm bình thế giới tự bình yên.'], author: '— Kệ Thiền Tĩnh Lặng' },
+    { type: 'prose', text: '“Dù bận rộn đến đâu, mỗi ngày hãy dành mười lăm phút lắng lòng niệm Phật hoặc nhìn lại hơi thở — ấy là tư lương quý báu nhất giữ cho tâm không đánh mất mình.”', author: '— Tổ Ấn Quang (Ấn Quang Đại Sư Văn Sao)' },
+    { type: 'poem', lines: ['Trúc biếc hoa vàng đâu chẳng phải,', 'Chân như hiện hữu khắp mười phương.', 'Nhìn hoa thấy rõ hoa không trụ,', 'Nghe gió lòng thanh nhẹ vấn vương.'], author: '— Ý Thiền Vô Môn Quan' },
+    { type: 'poem', lines: ['Xuân có trăm hoa, thu có trăng,', 'Hạ có gió mát, đông có tuyết.', 'Nếu chẳng việc thừa bận lòng người,', 'Chính là mùa đẹp nhất nhân gian.'], author: '— Thiền sư Vô Môn Huệ Khai' },
+    { type: 'prose', text: '“Sống một đời thiểu dục tri túc: ít ham muốn thì tâm tự do, biết đủ thì thân thường an lạc. Sự giàu có đích thực là lòng không còn thiếu thốn.”', author: '— Đại sư Hoằng Nhất (Lý Thúc Đồng)' },
+    { type: 'poem', lines: ['Đói ăn khát uống lẽ thường thôi,', 'Sáng ngắm mây bay, tối ngắm trời.', 'Chẳng luận hơn thua cùng thế sự,', 'Giữ tâm thanh tịnh giữa dòng đời.'], author: '— Cảm tác theo tinh thần Thiền sư Tuệ Trung Thượng Sĩ' },
+    { type: 'prose', text: '“Làm điều lành chớ mong người biết, gặp chuyện nghịch chớ vội oán trời; nhân quả rành rành như bóng theo hình, cứ bền tâm mà đi.”', author: '— Đại sư Liên Trì (Trúc Song Tùy Bút)' },
+    { type: 'poem', lines: ['Đêm thanh trăng sáng chiếu bên thềm,', 'Hơi thở đi về nhẹ dịu êm.', 'Quá khứ qua rồi không giữ lại,', 'Tương lai chưa đến chẳng ưu phiền.'], author: '— Kệ Quán Niệm Hiện Tại' },
+    { type: 'prose', text: '“Một ngày không làm thì một ngày không ăn — tu hành không tách rời lao động và bổn phận hằng ngày, mà chính là đem chánh niệm vào từng việc tay làm.”', author: '— Thiền sư Bách Trượng Hoài Hải' },
+    { type: 'poem', lines: ['Thuyền từ lặng lẽ vượt sông mê,', 'Một niệm quay đầu thấy bến quê.', 'Sóng gió ngoài kia dầu dậy sóng,', 'Lòng sen bất nhiễm vẫn hương về.'], author: '— Kệ Tịnh Độ Tông' },
+    { type: 'prose', text: '“Thấy lỗi mình là bậc trí, chỉ thấy lỗi người là mê lầm. Sửa được một tật xấu nơi thân tâm mình còn quý hơn tranh thắng ngàn lời với thế gian.”', author: '— Lục Tổ Huệ Năng' },
+    { type: 'poem', lines: ['Núi xanh vốn chẳng đổi thay,', 'Mây trắng tự đến, tự bay ngang trời.', 'Tâm ta như núi giữa đời,', 'Vui buồn như áng mây trôi thoáng qua.'], author: '— Thiền Ngôn Phương Đông' },
+    { type: 'prose', text: '“Niệm Phật cốt ở tâm chí thành và câu niệm rõ ràng: miệng niệm rành rẽ, tai nghe phân minh, tâm ghi từng chữ, lâu ngày tự nhiên nhiếp phục được tán loạn.”', author: '— Tổ Ấn Quang' },
+    { type: 'poem', lines: ['Đường tu chẳng ở chốn non cao,', 'Ngay giữa gia đình, giữa ngọt ngào.', 'Một lời ái ngữ xoa dịu khổ,', 'Một niệm bao dung sáng tựa sao.'], author: '— Thiền Trong Đời Thường' },
+    { type: 'prose', text: '“Khi cơn giận dấy lên, đừng vội nói cũng đừng vội làm; hãy quay về hít thở sâu ba hơi và quán sát ngọn lửa ấy đang tự thiêu đốt chính mình trước tiên.”', author: '— Thiền sư Thích Nhất Hạnh' },
+    { type: 'poem', lines: ['Hạt sương đọng lá sớm mai,', 'Lung linh phản chiếu cả đài nắng lên.', 'Đời người tuy ngắn tựa tên,', 'Sống sâu từng phút hóa nên vĩnh hằng.'], author: '— Kệ Vô Thường' },
+    { type: 'prose', text: '“Đạo Phật không phải là tôn giáo của sự cầu xin, mà là con đường của sự hiểu biết và thương yêu — hiểu càng sâu thì thương càng rộng.”', author: '— Hòa thượng Thích Thiện Hoa' },
+    { type: 'poem', lines: ['Sông dài chảy mãi chẳng quay đầu,', 'Người trí nhìn đời chẳng lụy sầu.', 'Lấy giới làm thuyền, định làm lái,', 'Bờ kia giải thoát há còn đâu.'], author: '— Kệ Giới Định Tuệ' },
+    { type: 'prose', text: '“Chỉ cần làm chủ được chính mình ngay tại chỗ đang đứng, thì nơi nào ta đứng cũng đều là đạo tràng chân thật.”', author: '— Thiền sư Lâm Tế Nghĩa Huyền' },
+    { type: 'poem', lines: ['Trà nóng hương thơm quyện sớm mai,', 'Chén đầy hay vơi chẳng phân hai.', 'Uống trà chỉ biết đang uống trà,', 'Phút ấy an nhiên vượt tháng ngày.'], author: '— Ý Thiền Triệu Châu (Khiết Trà Khứ)' },
+    { type: 'prose', text: '“Đừng đợi đến lúc rảnh rỗi mới tu, cũng đừng đợi đến lúc hết phiền não mới sống an vui; chính trong lúc bận rộn và khó khăn là lúc công phu chánh niệm thiết thực nhất.”', author: '— Hòa thượng Thích Thanh Từ' },
+    { type: 'poem', lines: ['Một đóa sen vàng nở giữa bùn,', 'Chẳng chê bùn đục, chẳng phô hương.', 'Người tu giữa chốn nhân gian khổ,', 'Mượn cảnh rèn tâm tỏ đạo trường.'], author: '— Kệ Hoa Sen' },
+    { type: 'prose', text: '“Muốn gia đình hòa thuận, trước hết mỗi người bớt đi một câu trách móc và thêm vào một phút lắng nghe bằng tâm từ ái.”', author: '— Lời Khuyên Hành Trì Tại Gia' },
+    { type: 'poem', lines: ['Gió thổi qua rừng trúc,', 'Gió qua, trúc chẳng lưu.', 'Chim bay qua mặt nước,', 'Chim đi, nước chẳng sầu.'], author: '— Thái Căn Đàm (Hồng Ứng Minh)' },
+    { type: 'prose', text: '“Học Phật là học nhìn lại chính mình; nhìn lại chính mình là quên đi cái ngã chấp hẹp hòi; quên đi ngã chấp là hòa điệu với vạn vật.”', author: '— Thiền sư Đạo Nguyên (Dōgen)' },
+    { type: 'poem', lines: ['Sáng thỉnh chuông ngân tỉnh giấc nồng,', 'Chiều lần hạt chuỗi lắng tơ lòng.', 'Mỗi ngày gieo một mầm nhân thiện,', 'Phước huệ âm thầm tự trổ bông.'], author: '— Kệ Công Phu Nhật Dụng' },
+    { type: 'prose', text: '“Đức nhẫn nhục không phải là yếu đuối cam chịu, mà là sức mạnh nội tâm vững chãi giúp ta không bị lời nói hay hoàn cảnh bên ngoài điều khiển.”', author: '— Hòa thượng Thích Minh Châu' },
+    { type: 'poem', lines: ['Đèn trí tuệ thắp giữa đêm trường,', 'Xua tan sương khói chốn vô thường.', 'Mỗi bước đi qua đều tỉnh thức,', 'Cỏ hoa bên lối cũng tỏa hương.'], author: '— Kệ Trí Tuệ' },
+    { type: 'prose', text: '“Có ba việc không thể xem nhẹ: một niệm thiện nhỏ có thể mở ra vận lành, một lời nói dịu dàng có thể cứu một tâm hồn, và một phút tĩnh tâm có thể đổi cả một ngày.”', author: '— Đại sư Hoằng Nhất' },
+    { type: 'poem', lines: ['Trăng in đáy nước nước không động,', 'Nước chảy trăng còn mãi sáng trong.', 'Tâm giữ định tĩnh giữa muôn sự,', 'Dẫu đổi thay nhiều chẳng ngại ngùng.'], author: '— Thiền sư Vĩnh Gia Huyền Giác (Chứng Đạo Ca)' },
+    { type: 'prose', text: '“Hãy biết ơn cả những người thuận duyên giúp đỡ ta và những nghịch cảnh thử thách ta — thuận duyên nuôi lớn lòng từ, nghịch duyên rèn luyện sức nhẫn.”', author: '— Đại sư Ngẫu Ích' },
+    { type: 'poem', lines: ['Non cao nước biếc vốn không lời,', 'Chỉ kẻ lặng tâm mới thấu thôi.', 'Buông bớt lo toan nghe tiếng gió,', 'Thấy cả mùa xuân ở trong người.'], author: '— Kệ An Nhiên' },
+    { type: 'prose', text: '“Khi ta bớt đòi hỏi người khác phải giống ý mình, lòng tự nhiên rộng mở như bầu trời — mây đen có kéo đến rồi cũng lặng lẽ tan đi.”', author: '— Thiền sư Ajahn Chah' },
+    { type: 'poem', lines: ['Chuông khuya thong thả điểm canh tàn,', 'Gột sạch bụi trần, nhẹ thế gian.', 'Một niệm quay về nương Tam Bảo,', 'Bình minh bừng sáng cõi tâm an.'], author: '— Thiền sư Huyền Quang (Cảm tác)' },
+    { type: 'prose', text: '“Cúng dường lớn nhất không phải mâm cao cỗ đầy, mà là giữ gìn năm giới thanh tịnh, hiếu thảo với cha mẹ và sống chân thật không hại chúng sanh.”', author: '— Lời Dạy Chư Tôn Đức' },
+    { type: 'poem', lines: ['Tay nắm chặt thì trong tay chẳng có,', 'Tay mở ra là cả cõi trời cao.', 'Biết buông xả những điều không giữ được,', 'Lòng nhẹ tênh như cánh hạc bay vào.'], author: '— Kệ Buông Xả' },
+    { type: 'prose', text: '“Mỗi sáng thức dậy là một ngày mới tinh khôi: hãy mỉm cười tri ân vì mình còn đủ sức khỏe để sống tử tế, làm việc chân chính và nuôi dưỡng tâm lành.”', author: '— Thiền sư Thích Nhất Hạnh' }
   ];
 
   const DEFAULT_MALA_MANTRAS = [
@@ -546,7 +596,62 @@
     function solarToLunar(dd, mm, yy, tz = 7) {
       return fromJd(jdFromDate(dd, mm, yy), tz);
     }
-    return { jdFromDate, jdToDate, fromJd, solarToLunar };
+    function getSunLongitudeDeg(dayNumber, tz = 7) {
+      return (sunLongitude(dayNumber + 0.5 - tz / 24) * 180) / PI;
+    }
+    function getLeapMonthOfYear(lunarYear, tz = 7) {
+      const a11Prev = getLunarMonth11(lunarYear - 1, tz);
+      const b11Cur = getLunarMonth11(lunarYear, tz);
+      if (b11Cur - a11Prev > 365) {
+        const leapOff = getLeapMonthOffset(a11Prev, tz);
+        let lm = leapOff - 2;
+        if (lm <= 0) lm += 12;
+        if (lm >= 1 && lm <= 10) return lm;
+      }
+      const b11Next = getLunarMonth11(lunarYear + 1, tz);
+      if (b11Next - b11Cur > 365) {
+        const leapOff = getLeapMonthOffset(b11Cur, tz);
+        let lm = leapOff - 2;
+        if (lm <= 0) lm += 12;
+        if (lm >= 11 && lm <= 12) return lm;
+      }
+      return 0;
+    }
+    function lunarToSolar(lunarDay, lunarMonth, lunarYear, lunarLeap = false, tz = 7) {
+      let a11, b11;
+      if (lunarMonth < 11) {
+        a11 = getLunarMonth11(lunarYear - 1, tz);
+        b11 = getLunarMonth11(lunarYear, tz);
+      } else {
+        a11 = getLunarMonth11(lunarYear, tz);
+        b11 = getLunarMonth11(lunarYear + 1, tz);
+      }
+      const k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+      let off = lunarMonth - 11;
+      if (off < 0) off += 12;
+      if (b11 - a11 > 365) {
+        const leapOff = getLeapMonthOffset(a11, tz);
+        let leapMonth = leapOff - 2;
+        if (leapMonth <= 0) leapMonth += 12;
+        if (lunarLeap && lunarMonth !== leapMonth) {
+          return { error: `Năm ${lunarYear} Âm lịch không có tháng ${lunarMonth} nhuận.` };
+        }
+        if (lunarLeap || off >= leapOff) {
+          off += 1;
+        }
+      } else if (lunarLeap) {
+        return { error: `Năm ${lunarYear} Âm lịch là năm thường, không có tháng nhuận.` };
+      }
+      const monthStart = getNewMoonDay(k + off, tz);
+      const nextMonthStart = getNewMoonDay(k + off + 1, tz);
+      const monthDays = nextMonthStart - monthStart;
+      if (lunarDay < 1 || lunarDay > monthDays) {
+        return { error: `Tháng ${lunarMonth}${lunarLeap ? ' Nhuận' : ''} năm ${lunarYear} ÂL chỉ có ${monthDays} ngày.` };
+      }
+      const jd = monthStart + lunarDay - 1;
+      return { ...jdToDate(jd), jd, monthDays };
+    }
+    return { jdFromDate, jdToDate, fromJd, solarToLunar, lunarToSolar, getLeapMonthOfYear, getSunLongitudeDeg };
   })();
 
   // Nạp dữ liệu Tràng Hạt 108 theo từng danh hiệu (có di trú dữ liệu cũ sang a-di-da-6)
@@ -595,7 +700,13 @@
 
   const state = {
     theme: localStorage.getItem('tinh_am_theme') || 'dark',
-    fontSize: parseInt(localStorage.getItem('tinh_am_font_size') || '18', 10),
+    uiFontPx: Math.min(21, Math.max(13.5, parseFloat(localStorage.getItem('tinh_am_ui_font_px') || '15.8'))),
+    lichViewYear: new Date().getFullYear(),
+    lichViewMonth: new Date().getMonth() + 1,
+    lichSelectedSolar: { day: new Date().getDate(), month: new Date().getMonth() + 1, year: new Date().getFullYear() },
+    convMode: 's2l',
+    lastConvJumpSolar: null,
+    fontSize: parseInt(localStorage.getItem('tinh_am_font_size') || '19', 10),
     activeSutraId: validInitialSutra,
     activeChapterIdx: parseInt(localStorage.getItem('tinh_am_last_chapter') || '0', 10),
     viewingSutraId: null,
@@ -919,7 +1030,7 @@
   const navItems = document.querySelectorAll('.nav-item');
   const tabPanels = document.querySelectorAll('.tab-panel');
   const appMain = document.getElementById('app-main');
-  const TAB_ORDER = ['tab-kinh', 'tab-niem-kinh', 'tab-phap', 'tab-chuong-mo'];
+  const TAB_ORDER = ['tab-kinh', 'tab-niem-kinh', 'tab-phap', 'tab-lich', 'tab-chuong-mo'];
 
   function activateTab(targetId, withHaptic = true) {
     if (!targetId || !TAB_ORDER.includes(targetId)) return;
@@ -956,12 +1067,13 @@
     }
     const targetEl = e.target;
     if (
-      targetEl.closest('input[type="range"], #btn-mala-bead, .via-year-panel, .inreader-vertical-drawer') ||
+      targetEl.closest('input[type="range"], select, input, #btn-mala-bead, .via-year-panel, .inreader-vertical-drawer') ||
       (lockOverlay && !lockOverlay.classList.contains('hidden')) ||
       (keypadBackdrop && !keypadBackdrop.classList.contains('hidden')) ||
       (sleepBackdrop && !sleepBackdrop.classList.contains('hidden')) ||
       (malaSheetBackdrop && !malaSheetBackdrop.classList.contains('hidden')) ||
-      (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden'))
+      (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden')) ||
+      (fontsizeBackdrop && !fontsizeBackdrop.classList.contains('hidden'))
     ) {
       swipeIgnore = true;
       return;
@@ -2832,6 +2944,12 @@
     state.quoteIdx = doy % DAILY_QUOTES.length;
     renderLunarAndFastingCalendar();
     renderDailyQuote();
+    const dNow = new Date();
+    state.lichViewYear = dNow.getFullYear();
+    state.lichViewMonth = dNow.getMonth() + 1;
+    state.lichSelectedSolar = { day: dNow.getDate(), month: dNow.getMonth() + 1, year: dNow.getFullYear() };
+    renderLichMonthGrid();
+    renderLichSelectedDetail(dNow.getDate(), dNow.getMonth() + 1, dNow.getFullYear());
   }
 
   // Tự động kiểm tra sang ngày mới mỗi phút & khi người dùng mở lại ứng dụng
@@ -3564,6 +3682,601 @@
     }
   });
 
+
+  // ==================== ĐIỀU CHỈNH CỠ CHỮ TOÀN ỨNG DỤNG (CHUẨN OM MANI) ====================
+  const fontsizeBackdrop = document.getElementById('fontsize-sheet-backdrop');
+  const appFsRange = document.getElementById('app-fontsize-range');
+  const appFsValEl = document.getElementById('app-fontsize-val');
+
+  function getFontSizeLabel(px) {
+    if (px <= 14.5) return `${px} px (Nhỏ)`;
+    if (px <= 16.5) return `${px} px (Chuẩn)`;
+    if (px <= 18.5) return `${px} px (Lớn)`;
+    return `${px} px (Rất lớn)`;
+  }
+
+  function applyAppFontSize(px, save = true) {
+    const safePx = Math.round(Math.min(21, Math.max(13.5, Number(px) || 15.8)) * 10) / 10;
+    state.uiFontPx = safePx;
+    document.documentElement.style.fontSize = `${safePx}px`;
+    if (save) localStorage.setItem('tinh_am_ui_font_px', String(safePx));
+    if (appFsRange) appFsRange.value = String(safePx);
+    if (appFsValEl) appFsValEl.textContent = getFontSizeLabel(safePx);
+    document.querySelectorAll('#app-fontsize-presets .fs-preset-btn').forEach(btn => {
+      const target = parseFloat(btn.getAttribute('data-fs') || '0');
+      btn.classList.toggle('active', Math.abs(target - safePx) < 0.35);
+    });
+  }
+
+  function openFontsizeSheet() {
+    applyAppFontSize(state.uiFontPx, false);
+    fontsizeBackdrop?.classList.remove('hidden');
+    triggerHaptic(14);
+  }
+  function closeFontsizeSheet() {
+    fontsizeBackdrop?.classList.add('hidden');
+  }
+
+  document.getElementById('btn-app-fontsize')?.addEventListener('click', openFontsizeSheet);
+  document.getElementById('btn-close-fontsize')?.addEventListener('click', closeFontsizeSheet);
+  document.getElementById('btn-close-fontsize-x')?.addEventListener('click', closeFontsizeSheet);
+  document.getElementById('btn-done-fontsize')?.addEventListener('click', () => {
+    triggerHaptic(15);
+    closeFontsizeSheet();
+  });
+  fontsizeBackdrop?.addEventListener('click', e => { if (e.target === fontsizeBackdrop) closeFontsizeSheet(); });
+
+  document.querySelectorAll('#app-fontsize-presets .fs-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = parseFloat(btn.getAttribute('data-fs') || '15.8');
+      triggerHaptic(14);
+      applyAppFontSize(target, true);
+    });
+  });
+
+  appFsRange?.addEventListener('input', () => {
+    applyAppFontSize(parseFloat(appFsRange.value), true);
+  });
+  document.getElementById('btn-app-fs-dec')?.addEventListener('click', () => {
+    triggerHaptic(10);
+    applyAppFontSize(state.uiFontPx - 0.5, true);
+  });
+  document.getElementById('btn-app-fs-inc')?.addEventListener('click', () => {
+    triggerHaptic(10);
+    applyAppFontSize(state.uiFontPx + 0.5, true);
+  });
+  document.getElementById('btn-app-fs-reset')?.addEventListener('click', () => {
+    triggerHaptic(15);
+    applyAppFontSize(15.8, true);
+  });
+
+  // ==================== PHẦN 4 (MỚI): TAB LỊCH ÂM · CUNG CAN CHI · TỐT XẤU · ĐỔI NGÀY ====================
+  const CAN_NAMES = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+  const CHI_NAMES = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  const CHI_HOURS = ['23–1h', '1–3h', '3–5h', '5–7h', '7–9h', '9–11h', '11–13h', '13–15h', '15–17h', '17–19h', '19–21h', '21–23h'];
+  const WEEKDAY_VN = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+  const NAP_AM_30 = [
+    'Hải Trung Kim', 'Lư Trung Hỏa', 'Đại Lâm Mộc', 'Lộ Bàng Thổ', 'Kiếm Phong Kim',
+    'Sơn Đầu Hỏa', 'Giản Hạ Thủy', 'Thành Đầu Thổ', 'Bạch Lạp Kim', 'Dương Liễu Mộc',
+    'Tuyền Trung Thủy', 'Ốc Thượng Thổ', 'Tích Lịch Hỏa', 'Tùng Bách Mộc', 'Trường Lưu Thủy',
+    'Sa Trung Kim', 'Sơn Hạ Hỏa', 'Bình Địa Mộc', 'Bích Thượng Thổ', 'Kim Bạch Kim',
+    'Phúc Đăng Hỏa', 'Thiên Hà Thủy', 'Đại Trạch Thổ', 'Thoa Xuyến Kim', 'Tang Đố Mộc',
+    'Đại Khê Thủy', 'Sa Trung Thổ', 'Thiên Thượng Hỏa', 'Thạch Lựu Mộc', 'Đại Hải Thủy'
+  ];
+
+  const TIET_KHI_24 = [
+    'Xuân Phân', 'Thanh Minh', 'Cốc Vũ', 'Lập Hạ', 'Tiểu Mãn', 'Mang Chủng',
+    'Hạ Chí', 'Tiểu Thử', 'Đại Thử', 'Lập Thu', 'Xử Thử', 'Bạch Lộ',
+    'Thu Phân', 'Hàn Lộ', 'Sương Giáng', 'Lập Đông', 'Tiểu Tuyết', 'Đại Tuyết',
+    'Đông Chí', 'Tiểu Hàn', 'Đại Hàn', 'Lập Xuân', 'Vũ Thủy', 'Kinh Trập'
+  ];
+
+  // 12 Cung Thần Sát (Hoàng Đạo / Hắc Đạo chuẩn cổ truyền Việt Nam)
+  const CUNG_12 = [
+    { name: 'Thanh Long', good: true, desc: 'Cung Thanh Long (Hoàng Đạo): Khí lành thanh thông, thuận lợi cho khởi đầu công việc thiện lành, học tập, lễ bái và gặp gỡ.' },
+    { name: 'Minh Đường', good: true, desc: 'Cung Minh Đường (Hoàng Đạo): Quang minh sáng sủa, thích hợp bàn bạc công việc, ký kết, cầu học và hành thiện.' },
+    { name: 'Thiên Hình', good: false, desc: 'Cung Thiên Hình (Hắc Đạo): Nên giữ tâm bình tĩnh, thận trọng lời nói và tránh tranh cãi nóng nảy.' },
+    { name: 'Chu Tước', good: false, desc: 'Cung Chu Tước (Hắc Đạo): Dễ phát sinh thị phi khẩu nghiệp; thích hợp giữ im lặng chánh niệm, tĩnh tâm đọc kinh.' },
+    { name: 'Kim Quỹ', good: true, desc: 'Cung Kim Quỹ (Hoàng Đạo): Tốt cho việc sắp xếp tài chính, chăm lo gia đình, lễ cưới hỏi và làm việc phước thiện.' },
+    { name: 'Bảo Quang', good: true, desc: 'Cung Bảo Quang (Hoàng Đạo): Còn gọi Kim Đường, khí hòa cát lợi, thuận tiện cho việc thăm hỏi, khai mở kế hoạch mới.' },
+    { name: 'Bạch Hổ', good: false, desc: 'Cung Bạch Hổ (Hắc Đạo): Cần cẩn trọng khi đi lại và giữ sức khỏe; thích hợp làm việc quen thuộc, tránh hấp tấp.' },
+    { name: 'Ngọc Đường', good: true, desc: 'Cung Ngọc Đường (Hoàng Đạo): Hanh thông ôn hòa, tốt cho học hành, sửa sang nhà cửa, công phu tu tập và đoàn tụ.' },
+    { name: 'Thiên Lao', good: false, desc: 'Cung Thiên Lao (Hắc Đạo): Công việc dễ chậm trễ; nên kiên nhẫn rà soát kỹ giấy tờ và tránh quyết định vội vàng.' },
+    { name: 'Nguyên Vũ', good: false, desc: 'Cung Nguyên Vũ (Hắc Đạo): Cần cẩn thận giữ gìn tài sản, minh bạch giao dịch; rất hợp để tự quán chiếu và tu tập.' },
+    { name: 'Tư Mệnh', good: true, desc: 'Cung Tư Mệnh (Hoàng Đạo): Cát tường vững chãi, rất tốt cho việc cúng dường, cầu an, bắt đầu thói quen tốt và giao dịch.' },
+    { name: 'Câu Trần', good: false, desc: 'Cung Câu Trần (Hắc Đạo): Tránh ôm đồm nhiều việc lớn cùng lúc; giữ nhịp sống chậm rãi, thong dong sẽ hóa giải trở ngại.' }
+  ];
+
+  // 12 Trực (Kiến Trừ Thập Nhị Khách — diễn giải thực tiễn, không mê tín)
+  const TRUC_12 = [
+    { name: 'Kiến', good: 'Khởi đầu việc nhỏ, học hỏi điều mới, xuất hành, thăm hỏi người thân.', avoid: 'Không nên nóng vội quyết định các việc quá lớn khi chưa chuẩn bị kỹ.' },
+    { name: 'Trừ', good: 'Dọn dẹp nhà cửa, buông bỏ thói quen xấu, sám hối, chăm sóc sức khỏe.', avoid: 'Hạn chế bắt đầu dự án dài hạn hoặc vay mượn thiếu kế hoạch.' },
+    { name: 'Mãn', good: 'Cúng dường, lễ bái, sum họp gia đình, hoàn thiện công việc đang dở.', avoid: 'Tránh chủ quan, kiêu mạn hay chi tiêu quá tay.' },
+    { name: 'Bình', good: 'Sửa sang đồ đạc, duy trì nếp sống điều độ, hòa giải bất đồng.', avoid: 'Không nên khởi sự tranh chấp hay thay đổi đột ngột.' },
+    { name: 'Định', good: 'Bàn bạc chuyện gia đình, kết giao thiện hữu, lập kế hoạch lâu dài.', avoid: 'Tránh kiện tụng, tranh cãi hoặc xê dịch khi chưa chắc chắn.' },
+    { name: 'Chấp', good: 'Giữ vững nếp công phu, hoàn thành cam kết, chăm sóc cây cối & nhà cửa.', avoid: 'Hạn chế đổi chỗ ở hoặc mở rộng chi tiêu rủi ro.' },
+    { name: 'Phá', good: 'Thanh lọc đồ cũ không dùng, sửa chữa hư hỏng, chữa bệnh, tự tỉnh sửa mình.', avoid: 'Tránh ký kết hợp đồng quan trọng hoặc làm lễ cưới hỏi.' },
+    { name: 'Nguy', good: 'Tĩnh tâm tụng kinh, lễ Phật cầu an, rà soát an toàn và phòng ngừa rủi ro.', avoid: 'Tránh mạo hiểm, đi xa gấp gáp hoặc đầu tư thiếu chắc chắn.' },
+    { name: 'Thành', good: 'Khai trương, ký kết, học hành, cưới hỏi, kết thúc tốt đẹp các dự định.', avoid: 'Tránh tranh chấp khẩu nghiệp làm tổn phước lành.' },
+    { name: 'Thu', good: 'Thu hoạch thành quả, tổng kết sổ sách, học tập, tích lũy thiện nghiệp.', avoid: 'Hạn chế khởi công đại sự mới nếu chưa đủ nhân duyên.' },
+    { name: 'Khai', good: 'Mở đầu kế hoạch mới, xuất hành, cầu học, gặp gỡ đối tác và làm từ thiện.', avoid: 'Tránh thái độ khép kín hoặc cố chấp làm lỡ cơ hội tốt.' },
+    { name: 'Bế', good: 'Nghỉ ngơi dưỡng sức, thu xếp gọn gàng việc cũ, thiền định và đọc sách.', avoid: 'Tránh khai trương hoặc khởi đầu các giao dịch lớn.' }
+  ];
+
+  // 6 Giờ Hoàng Đạo theo Chi ngày (dayChiIdx % 6)
+  const GOOD_HOURS_BY_CHI = [
+    [0, 1, 3, 6, 8, 9],   // Tý, Ngọ
+    [2, 3, 5, 8, 10, 11], // Sửu, Mùi
+    [0, 1, 4, 5, 7, 10],  // Dần, Thân
+    [0, 2, 3, 6, 7, 9],   // Mão, Dậu
+    [2, 4, 5, 8, 9, 11],  // Thìn, Tuất
+    [1, 4, 6, 7, 10, 11]  // Tỵ, Hợi
+  ];
+
+  function getVietnameseDayDetails(dd, mm, yy) {
+    const jd = VN_LUNAR.jdFromDate(dd, mm, yy);
+    const lunar = VN_LUNAR.fromJd(jd, 7);
+    const nextLunar = VN_LUNAR.fromJd(jd + 1, 7);
+    const isMonthEnd = nextLunar.day === 1;
+    const weekdayIdx = (jd + 1) % 7; // 0 = Chủ Nhật, 1 = Thứ Hai ... 6 = Thứ Bảy
+
+    const yearCanIdx = ((lunar.year + 6) % 10 + 10) % 10;
+    const yearChiIdx = ((lunar.year + 8) % 12 + 12) % 12;
+    const monthCanIdx = (yearCanIdx * 2 + lunar.month + 1) % 10;
+    const monthChiIdx = (lunar.month + 1) % 12;
+    const dayCanIdx = ((jd + 9) % 10 + 10) % 10;
+    const dayChiIdx = ((jd + 1) % 12 + 12) % 12;
+
+    const sexIdx = ((dayCanIdx * 6 - dayChiIdx * 5) % 60 + 60) % 60;
+    const napAm = NAP_AM_30[Math.floor(sexIdx / 2)];
+
+    const startThanhLongChi = (((lunar.month - 1) % 6) * 2) % 12;
+    const cungIdx = (dayChiIdx - startThanhLongChi + 12) % 12;
+    const cung = CUNG_12[cungIdx];
+
+    const trucIdx = (dayChiIdx - monthChiIdx + 12) % 12;
+    const truc = TRUC_12[trucIdx];
+
+    const sunDeg = VN_LUNAR.getSunLongitudeDeg(jd, 7);
+    const tietKhi = TIET_KHI_24[Math.floor(sunDeg / 15) % 24];
+
+    const goodHours = GOOD_HOURS_BY_CHI[dayChiIdx % 6].map(chiIdx => ({
+      chi: CHI_NAMES[chiIdx],
+      range: CHI_HOURS[chiIdx]
+    }));
+
+    // Kiểm tra ngày Trai giới & ngày Vía Phật
+    const thapTraiSet = new Set([1, 8, 14, 15, 18, 23, 24, 28, 29, 30]);
+    const lucTraiSet = new Set([8, 14, 15, 23, 29, 30]);
+    const isThapTrai = thapTraiSet.has(lunar.day) || (lunar.day === 27 && VN_LUNAR.fromJd(jd + 3, 7).day === 1);
+    const isLucTrai = lucTraiSet.has(lunar.day) || (lunar.day === 28 && VN_LUNAR.fromJd(jd + 2, 7).day === 1);
+    const isNhiTrai = lunar.day === 1 || lunar.day === 15;
+
+    let fastingLabel = '';
+    if (lunar.day === 1) fastingLabel = 'Mùng Một · Nhị / Tứ / Thập Trai (Ăn chay)';
+    else if (lunar.day === 15) fastingLabel = 'Ngày Rằm · Nhị / Tứ / Lục / Thập Trai (Ăn chay)';
+    else if (isMonthEnd) fastingLabel = 'Cuối tháng · Tứ / Lục / Thập Trai (Ăn chay)';
+    else if (isLucTrai) fastingLabel = 'Ngày Lục Trai & Thập Trai (Ăn chay)';
+    else if (isThapTrai) fastingLabel = 'Ngày Thập Trai (Ăn chay)';
+
+    let viaInfo = null;
+    if (!lunar.leap) {
+      viaInfo = BUDDHIST_VIA_DAYS.find(v =>
+        (lunar.month === v.m && lunar.day === v.d) ||
+        Boolean(v.lastDayFallback && lunar.month === v.m && lunar.day === 29 && isMonthEnd)
+      ) || null;
+    }
+
+    const qIdx = ((jd % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length;
+    const pIdx = (((jd * 7 + 3) % ZEN_POEMS_AND_SAYINGS.length) + ZEN_POEMS_AND_SAYINGS.length) % ZEN_POEMS_AND_SAYINGS.length;
+
+    return {
+      jd,
+      solar: { day: dd, month: mm, year: yy, weekday: WEEKDAY_VN[weekdayIdx], weekdayIdx },
+      lunar: { ...lunar, isMonthEnd },
+      yearCanChi: `${CAN_NAMES[yearCanIdx]} ${CHI_NAMES[yearChiIdx]}`,
+      monthCanChi: `${CAN_NAMES[monthCanIdx]} ${CHI_NAMES[monthChiIdx]}`,
+      dayCanChi: `${CAN_NAMES[dayCanIdx]} ${CHI_NAMES[dayChiIdx]}`,
+      napAm,
+      cung,
+      truc,
+      tietKhi,
+      goodHours,
+      isSpecialLunar: isNhiTrai || Boolean(viaInfo),
+      isFasting: Boolean(fastingLabel),
+      fastingLabel,
+      viaInfo,
+      buddhaQuote: DAILY_QUOTES[qIdx],
+      zenPoem: ZEN_POEMS_AND_SAYINGS[pIdx]
+    };
+  }
+
+  let currentLichDetail = null;
+
+  function renderLichSelectedDetail(dd, mm, yy) {
+    const info = getVietnameseDayDetails(dd, mm, yy);
+    currentLichDetail = info;
+
+    const qualBadge = document.getElementById('lich-day-quality-badge');
+    const cungPill = document.getElementById('lich-day-cung-pill');
+    const lunarBig = document.getElementById('lich-detail-lunar-big');
+    const solarSub = document.getElementById('lich-detail-solar-sub');
+    const specBanner = document.getElementById('lich-special-banner');
+
+    if (qualBadge) {
+      qualBadge.textContent = info.cung.good ? '✦ Ngày Hoàng Đạo (Tốt)' : '○ Ngày Hắc Đạo (Thận trọng)';
+      qualBadge.classList.toggle('hac-dao', !info.cung.good);
+    }
+    if (cungPill) cungPill.textContent = `Cung ${info.cung.name}`;
+    if (lunarBig) {
+      lunarBig.textContent = `Ngày ${pad2(info.lunar.day)} Tháng ${pad2(info.lunar.month)}${info.lunar.leap ? ' Nhuận' : ''} Âm Lịch`;
+    }
+    if (solarSub) {
+      solarSub.textContent = `${info.solar.weekday}, ngày ${pad2(dd)} tháng ${pad2(mm)} năm ${yy} (Dương lịch)`;
+    }
+
+    if (specBanner) {
+      const notes = [];
+      if (info.viaInfo) notes.push(`✦ ${info.viaInfo.name}`);
+      if (info.fastingLabel) notes.push(`❋ ${info.fastingLabel}`);
+      if (notes.length) {
+        specBanner.innerHTML = notes.map(n => `<div>${escapeHtml(n)}</div>`).join('');
+        specBanner.classList.remove('hidden');
+      } else {
+        specBanner.classList.add('hidden');
+      }
+    }
+
+    const elDayCc = document.getElementById('lich-meta-day-cc');
+    const elNapAm = document.getElementById('lich-meta-nap-am');
+    const elMyCc = document.getElementById('lich-meta-my-cc');
+    const elYearCc = document.getElementById('lich-meta-year-cc');
+    const elCungName = document.getElementById('lich-meta-cung-name');
+    const elCungType = document.getElementById('lich-meta-cung-type');
+    const elTruc = document.getElementById('lich-meta-truc');
+    const elTietKhi = document.getElementById('lich-meta-tiet-khi');
+
+    if (elDayCc) elDayCc.textContent = `Ngày ${info.dayCanChi}`;
+    if (elNapAm) elNapAm.textContent = info.napAm;
+    if (elMyCc) elMyCc.textContent = `Tháng ${info.monthCanChi}`;
+    if (elYearCc) elYearCc.textContent = `Năm ${info.yearCanChi}`;
+    if (elCungName) elCungName.textContent = info.cung.name;
+    if (elCungType) elCungType.textContent = info.cung.good ? 'Hoàng Đạo · Cát lợi' : 'Hắc Đạo · Nên giữ tĩnh';
+    if (elTruc) elTruc.textContent = `Trực ${info.truc.name}`;
+    if (elTietKhi) elTietKhi.textContent = `Tiết ${info.tietKhi}`;
+
+    const hoursWrap = document.getElementById('lich-good-hours');
+    if (hoursWrap) {
+      hoursWrap.innerHTML = info.goodHours.map(h =>
+        `<span class="lich-hour-chip"><strong>${h.chi}</strong> (${h.range})</span>`
+      ).join('');
+    }
+
+    const elCungDesc = document.getElementById('lich-cung-desc');
+    const elTrucGood = document.getElementById('lich-truc-good');
+    const elTrucAvoid = document.getElementById('lich-truc-avoid');
+    if (elCungDesc) elCungDesc.innerHTML = `<strong>Cung ngày:</strong> ${escapeHtml(info.cung.desc)}`;
+    if (elTrucGood) elTrucGood.innerHTML = `<strong>Nên làm (Trực ${escapeHtml(info.truc.name)}):</strong> ${escapeHtml(info.truc.good)}`;
+    if (elTrucAvoid) elTrucAvoid.innerHTML = `<strong>Nên tránh / Lưu ý:</strong> ${escapeHtml(info.truc.avoid)}`;
+
+    const elBq = document.getElementById('lich-buddha-quote');
+    const elBs = document.getElementById('lich-buddha-source');
+    if (elBq && info.buddhaQuote) elBq.textContent = info.buddhaQuote.text;
+    if (elBs && info.buddhaQuote) elBs.textContent = info.buddhaQuote.source;
+
+    const elPoem = document.getElementById('lich-zen-poem');
+    const elAuthor = document.getElementById('lich-zen-author');
+    if (elPoem && info.zenPoem) {
+      if (info.zenPoem.type === 'poem') {
+        elPoem.className = 'lich-poem-body is-poem';
+        elPoem.innerHTML = info.zenPoem.lines.map(l => `<span>${escapeHtml(l)}</span>`).join('');
+      } else {
+        elPoem.className = 'lich-poem-body is-prose';
+        elPoem.textContent = info.zenPoem.text;
+      }
+    }
+    if (elAuthor && info.zenPoem) elAuthor.textContent = info.zenPoem.author;
+  }
+
+  function renderLichMonthGrid() {
+    const gridEl = document.getElementById('lich-days-grid');
+    const titleEl = document.getElementById('lich-month-title');
+    const subEl = document.getElementById('lich-month-lunar-sub');
+    if (!gridEl) return;
+
+    const y = state.lichViewYear;
+    const m = state.lichViewMonth;
+    if (titleEl) titleEl.textContent = `Tháng ${pad2(m)} · ${y}`;
+
+    const firstDayOfMonth = new Date(y, m - 1, 1);
+    const daysInMonth = new Date(y, m, 0).getDate();
+    const firstDowMon = (firstDayOfMonth.getDay() + 6) % 7; // 0 = T2 .. 6 = CN
+
+    const lunStart = VN_LUNAR.solarToLunar(1, m, y, 7);
+    const lunEnd = VN_LUNAR.solarToLunar(daysInMonth, m, y, 7);
+    const yearCanIdx = ((lunEnd.year + 6) % 10 + 10) % 10;
+    const yearChiIdx = ((lunEnd.year + 8) % 12 + 12) % 12;
+    if (subEl) {
+      const mRange = lunStart.month === lunEnd.month
+        ? `Tháng ${lunStart.month}${lunStart.leap ? ' Nhuận' : ''} ÂL`
+        : `Tháng ${lunStart.month} – ${lunEnd.month} ÂL`;
+      subEl.textContent = `${mRange} · Năm ${CAN_NAMES[yearCanIdx]} ${CHI_NAMES[yearChiIdx]}`;
+    }
+
+    const now = new Date();
+    const todayD = now.getDate(), todayM = now.getMonth() + 1, todayY = now.getFullYear();
+    const sel = state.lichSelectedSolar;
+
+    const totalCells = Math.ceil((firstDowMon + daysInMonth) / 7) * 7;
+    const prevMonthDays = new Date(y, m - 1, 0).getDate();
+    const cellsHtml = [];
+
+    for (let i = 0; i < totalCells; i++) {
+      let cDay, cMonth = m, cYear = y, isOther = false;
+      if (i < firstDowMon) {
+        cDay = prevMonthDays - firstDowMon + i + 1;
+        cMonth = m - 1;
+        if (cMonth < 1) { cMonth = 12; cYear = y - 1; }
+        isOther = true;
+      } else if (i >= firstDowMon + daysInMonth) {
+        cDay = i - (firstDowMon + daysInMonth) + 1;
+        cMonth = m + 1;
+        if (cMonth > 12) { cMonth = 1; cYear = y + 1; }
+        isOther = true;
+      } else {
+        cDay = i - firstDowMon + 1;
+      }
+
+      const dInfo = getVietnameseDayDetails(cDay, cMonth, cYear);
+      const isToday = (cDay === todayD && cMonth === todayM && cYear === todayY);
+      const isSelected = (cDay === sel.day && cMonth === sel.month && cYear === sel.year);
+      const isSun = (i % 7 === 6);
+      const lunarLabel = dInfo.lunar.day === 1
+        ? `1/${dInfo.lunar.month}${dInfo.lunar.leap ? 'N' : ''}`
+        : String(dInfo.lunar.day);
+
+      const classes = ['lich-day-cell'];
+      if (isOther) classes.push('other-month');
+      if (isSun) classes.push('is-sun');
+      if (isToday) classes.push('is-today');
+      if (isSelected) classes.push('is-selected');
+      if (dInfo.isSpecialLunar) classes.push('is-special-lunar');
+
+      const dotHtml = [
+        `<i class="${dInfo.cung.good ? 'hd' : 'hac'}"></i>`,
+        (dInfo.viaInfo || dInfo.lunar.day === 1 || dInfo.lunar.day === 15) ? '<i class="via"></i>' : ''
+      ].join('');
+
+      cellsHtml.push(`
+        <button type="button" class="${classes.join(' ')}" data-sd="${cDay}" data-sm="${cMonth}" data-sy="${cYear}">
+          <span class="lich-d-solar">${cDay}</span>
+          <span class="lich-d-lunar">${lunarLabel}</span>
+          <span class="lich-d-dots">${dotHtml}</span>
+        </button>
+      `);
+    }
+
+    gridEl.innerHTML = cellsHtml.join('');
+    gridEl.querySelectorAll('.lich-day-cell').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = parseInt(btn.getAttribute('data-sd'), 10);
+        const mo = parseInt(btn.getAttribute('data-sm'), 10);
+        const yr = parseInt(btn.getAttribute('data-sy'), 10);
+        state.lichSelectedSolar = { day: d, month: mo, year: yr };
+        state.lichViewYear = yr;
+        state.lichViewMonth = mo;
+        triggerHaptic(14);
+        renderLichMonthGrid();
+        renderLichSelectedDetail(d, mo, yr);
+      });
+    });
+  }
+
+  document.getElementById('btn-lich-prev-month')?.addEventListener('click', () => {
+    state.lichViewMonth -= 1;
+    if (state.lichViewMonth < 1) { state.lichViewMonth = 12; state.lichViewYear = Math.max(1900, state.lichViewYear - 1); }
+    triggerHaptic(12);
+    renderLichMonthGrid();
+  });
+
+  document.getElementById('btn-lich-next-month')?.addEventListener('click', () => {
+    state.lichViewMonth += 1;
+    if (state.lichViewMonth > 12) { state.lichViewMonth = 1; state.lichViewYear = Math.min(2100, state.lichViewYear + 1); }
+    triggerHaptic(12);
+    renderLichMonthGrid();
+  });
+
+  document.getElementById('btn-lich-today')?.addEventListener('click', () => {
+    const now = new Date();
+    const d = now.getDate(), mo = now.getMonth() + 1, yr = now.getFullYear();
+    state.lichViewYear = yr;
+    state.lichViewMonth = mo;
+    state.lichSelectedSolar = { day: d, month: mo, year: yr };
+    triggerHaptic(15);
+    renderLichMonthGrid();
+    renderLichSelectedDetail(d, mo, yr);
+  });
+
+  async function copyTextWithFeedback(text, btnEl) {
+    if (!text || !btnEl) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      triggerHaptic(14);
+      btnEl.textContent = 'Đã chép ✓';
+      btnEl.classList.add('copied');
+      setTimeout(() => {
+        btnEl.textContent = 'Sao chép';
+        btnEl.classList.remove('copied');
+      }, 1700);
+    } catch (_e) {}
+  }
+
+  document.getElementById('btn-copy-lich-buddha')?.addEventListener('click', e => {
+    if (!currentLichDetail || !currentLichDetail.buddhaQuote) return;
+    const bq = currentLichDetail.buddhaQuote;
+    copyTextWithFeedback(`${bq.text}\n${bq.source}\n(Tịnh Âm)`, e.currentTarget);
+  });
+
+  document.getElementById('btn-copy-lich-poem')?.addEventListener('click', e => {
+    if (!currentLichDetail || !currentLichDetail.zenPoem) return;
+    const zp = currentLichDetail.zenPoem;
+    const body = zp.type === 'poem' ? zp.lines.join('\n') : zp.text;
+    copyTextWithFeedback(`${body}\n${zp.author}\n(Tịnh Âm)`, e.currentTarget);
+  });
+
+  // --- CÔNG CỤ ĐỔI NGÀY ÂM <-> DƯƠNG ---
+  const convDayEl = document.getElementById('conv-day');
+  const convMonthEl = document.getElementById('conv-month');
+  const convYearEl = document.getElementById('conv-year');
+  const convLeapWrap = document.getElementById('conv-leap-wrap');
+  const convIsLeapEl = document.getElementById('conv-is-leap');
+  const convLeapLabelEl = document.getElementById('conv-leap-label');
+  const convResultBox = document.getElementById('lich-conv-result');
+  const convResMainEl = document.getElementById('lich-conv-res-main');
+  const convResMetaEl = document.getElementById('lich-conv-res-meta');
+  const btnConvJump = document.getElementById('btn-conv-jump-cal');
+
+  function populateConvSelectors() {
+    if (convDayEl && !convDayEl.options.length) {
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d);
+        opt.textContent = pad2(d);
+        convDayEl.appendChild(opt);
+      }
+    }
+    if (convMonthEl && !convMonthEl.options.length) {
+      for (let m = 1; m <= 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = String(m);
+        opt.textContent = `Tháng ${pad2(m)}`;
+        convMonthEl.appendChild(opt);
+      }
+    }
+    const now = new Date();
+    if (convDayEl) convDayEl.value = String(now.getDate());
+    if (convMonthEl) convMonthEl.value = String(now.getMonth() + 1);
+    if (convYearEl) convYearEl.value = String(now.getFullYear());
+    updateConvLeapHint();
+  }
+
+  function updateConvLeapHint() {
+    if (!convLeapWrap || !convYearEl) return;
+    const isL2S = state.convMode === 'l2s';
+    convLeapWrap.classList.toggle('hidden', !isL2S);
+    if (!isL2S) return;
+    const yr = clampInt(convYearEl.value, 1900, 2100);
+    const leapM = VN_LUNAR.getLeapMonthOfYear(yr, 7);
+    if (convLeapLabelEl) {
+      if (leapM > 0) {
+        convLeapLabelEl.textContent = `Tháng nhuận (Năm ${yr} ÂL nhuận Tháng ${pad2(leapM)})`;
+      } else {
+        convLeapLabelEl.textContent = `Tháng nhuận (Năm ${yr} ÂL không có tháng nhuận)`;
+      }
+    }
+    if (convIsLeapEl && leapM === 0) convIsLeapEl.checked = false;
+  }
+
+  document.querySelectorAll('#lich-conv-mode-tabs .lich-conv-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-conv-mode') || 's2l';
+      state.convMode = mode;
+      document.querySelectorAll('#lich-conv-mode-tabs .lich-conv-tab').forEach(b => b.classList.toggle('active', b === btn));
+      triggerHaptic(12);
+      if (mode === 'l2s') {
+        const now = new Date();
+        const lun = VN_LUNAR.solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear(), 7);
+        if (convDayEl) convDayEl.value = String(lun.day);
+        if (convMonthEl) convMonthEl.value = String(lun.month);
+        if (convYearEl) convYearEl.value = String(lun.year);
+        if (convIsLeapEl) convIsLeapEl.checked = Boolean(lun.leap);
+      } else {
+        const now = new Date();
+        if (convDayEl) convDayEl.value = String(now.getDate());
+        if (convMonthEl) convMonthEl.value = String(now.getMonth() + 1);
+        if (convYearEl) convYearEl.value = String(now.getFullYear());
+      }
+      updateConvLeapHint();
+      convResultBox?.classList.add('hidden');
+    });
+  });
+
+  convYearEl?.addEventListener('input', updateConvLeapHint);
+
+  function runDateConversion() {
+    const d = clampInt(convDayEl?.value, 1, 31);
+    const m = clampInt(convMonthEl?.value, 1, 12);
+    const y = clampInt(convYearEl?.value, 1900, 2100);
+    if (convYearEl) convYearEl.value = String(y);
+    triggerHaptic(16);
+
+    if (state.convMode === 's2l') {
+      const maxSolarD = new Date(y, m, 0).getDate();
+      if (d > maxSolarD) {
+        if (convResMainEl) convResMainEl.textContent = `Tháng ${pad2(m)}/${y} Dương lịch chỉ có ${maxSolarD} ngày.`;
+        if (convResMetaEl) convResMetaEl.textContent = 'Vui lòng chọn lại ngày hợp lệ.';
+        btnConvJump?.classList.add('hidden');
+        convResultBox?.classList.remove('hidden');
+        return;
+      }
+      const info = getVietnameseDayDetails(d, m, y);
+      state.lastConvJumpSolar = { day: d, month: m, year: y };
+      if (convResMainEl) {
+        convResMainEl.textContent = `Âm lịch: Ngày ${pad2(info.lunar.day)}/${pad2(info.lunar.month)}${info.lunar.leap ? ' Nhuận' : ''}/${info.lunar.year} (${info.yearCanChi})`;
+      }
+      if (convResMetaEl) {
+        convResMetaEl.textContent = `${info.solar.weekday} · Ngày ${info.dayCanChi} (${info.napAm}) · Cung ${info.cung.name} (${info.cung.good ? 'Hoàng Đạo' : 'Hắc Đạo'})`;
+      }
+      btnConvJump?.classList.remove('hidden');
+      convResultBox?.classList.remove('hidden');
+    } else {
+      const isLeap = Boolean(convIsLeapEl?.checked);
+      const res = VN_LUNAR.lunarToSolar(d, m, y, isLeap, 7);
+      if (!res || res.error) {
+        if (convResMainEl) convResMainEl.textContent = (res && res.error) || 'Không tìm thấy ngày Âm lịch tương ứng.';
+        if (convResMetaEl) convResMetaEl.textContent = 'Vui lòng kiểm tra lại ngày, tháng hoặc tùy chọn tháng nhuận.';
+        btnConvJump?.classList.add('hidden');
+        convResultBox?.classList.remove('hidden');
+        return;
+      }
+      const info = getVietnameseDayDetails(res.day, res.month, res.year);
+      state.lastConvJumpSolar = { day: res.day, month: res.month, year: res.year };
+      if (convResMainEl) {
+        convResMainEl.textContent = `Dương lịch: ${info.solar.weekday}, ${pad2(res.day)}/${pad2(res.month)}/${res.year}`;
+      }
+      if (convResMetaEl) {
+        convResMetaEl.textContent = `Ngày ${info.dayCanChi} (${info.napAm}) · Tháng ${info.monthCanChi} · Cung ${info.cung.name} (${info.cung.good ? 'Hoàng Đạo' : 'Hắc Đạo'})`;
+      }
+      btnConvJump?.classList.remove('hidden');
+      convResultBox?.classList.remove('hidden');
+    }
+  }
+
+  document.getElementById('btn-run-date-conv')?.addEventListener('click', runDateConversion);
+  btnConvJump?.addEventListener('click', () => {
+    if (!state.lastConvJumpSolar) return;
+    const { day, month, year } = state.lastConvJumpSolar;
+    state.lichViewYear = year;
+    state.lichViewMonth = month;
+    state.lichSelectedSolar = { day, month, year };
+    triggerHaptic(16);
+    renderLichMonthGrid();
+    renderLichSelectedDetail(day, month, year);
+    document.getElementById('lich-detail-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   // ==================== TRANG CHÀO MỞ ĐẦU (TỰ ĐÓNG SAU 3.2s HOẶC CHẠM VÀO NGAY) ====================
   const introSplashEl = document.getElementById('intro-splash-overlay');
   if (introSplashEl) {
@@ -3593,7 +4306,11 @@
 
   // ==================== KHỞI TẠO ====================
   applyTheme(state.theme);
+  applyAppFontSize(state.uiFontPx, false);
   applySutraFontSize(state.fontSize);
+  populateConvSelectors();
+  renderLichMonthGrid();
+  renderLichSelectedDetail(state.lichSelectedSolar.day, state.lichSelectedSolar.month, state.lichSelectedSolar.year);
   renderSutraList();
   updateResumeCard();
   updatePlayerUI();
@@ -3628,6 +4345,7 @@
         });
         CapApp.addListener('backButton', () => {
           if (lockOverlay && !lockOverlay.classList.contains('hidden')) return;
+          if (fontsizeBackdrop && !fontsizeBackdrop.classList.contains('hidden')) { closeFontsizeSheet(); return; }
           if (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden')) { closeMalaEditSheet(); return; }
           if (keypadBackdrop && !keypadBackdrop.classList.contains('hidden')) { closeKeypadSheet(); return; }
           if (sleepBackdrop && !sleepBackdrop.classList.contains('hidden')) { closeSleepSheet(); return; }

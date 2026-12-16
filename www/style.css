@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.3 Edge-to-Edge Native Safe-Area, Trang Chào Phủ Kín 5.5s, Tab Pháp Chuẩn iOS & Chỉnh Số Niệm)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.4 Tùy Chỉnh Cỡ Chữ Toàn App (Chuẩn Om Mani) & Tab Lịch Âm Dương Phật Giáo)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -29,7 +29,7 @@
 
   --font-display: 'EB Garamond', 'Lora', Georgia, serif;
   --font-body: 'Lora', 'EB Garamond', Georgia, serif;
-  --sutra-font-size: 18px;
+  --sutra-font-size: 19px;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 12px;
@@ -68,7 +68,16 @@ html[data-theme="light"] {
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 15.8px;
+}
+
+body {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -78,8 +87,8 @@ html, body {
   font-variant-numeric: lining-nums tabular-nums;
   background-color: var(--bg-app);
   color: var(--text-primary);
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.52;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
@@ -2227,4 +2236,705 @@ html[data-theme="light"] .intro-splash-overlay {
   border-color: var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
+}
+
+/* ==================== v3.4: CỠ CHỮ TOÀN APP (CHUẨN OM MANI) & TAB LỊCH ÂM DƯƠNG ==================== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.icon-btn-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.3px;
+}
+.aa-glyph {
+  line-height: 1;
+  display: inline-block;
+}
+
+/* Thanh điều hướng 5 tab cân đối, không rớt dòng */
+.bottom-nav {
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(8px + var(--safe-bottom));
+}
+.bottom-nav .nav-item {
+  gap: 2.5px;
+  padding: 5px 2px;
+  border-radius: 12px;
+}
+.bottom-nav .nav-icon {
+  height: 22px;
+}
+.bottom-nav .nav-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.bottom-nav .nav-text {
+  font-size: 0.67rem;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -0.1px;
+}
+
+/* Ngăn kéo Cỡ Chữ Toàn Ứng Dụng */
+.fontsize-preview-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border-glass);
+  margin-bottom: 14px;
+}
+.fontsize-preview-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin: 8px 0 4px;
+  line-height: 1.25;
+}
+.fontsize-preview-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.fontsize-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.fs-preset-btn {
+  padding: 10px 4px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.14s ease, border-color 0.2s, background 0.2s;
+}
+.fs-preset-btn strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.fs-preset-btn small {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+.fs-preset-btn.active {
+  background: var(--gold-dim);
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-gold);
+}
+.fs-preset-btn.active strong {
+  color: var(--gold-bright);
+}
+.fs-preset-btn:active {
+  transform: scale(0.94);
+}
+.fontsize-slider-box {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+}
+.fontsize-slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+.fontsize-slider-top strong {
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+.fontsize-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fontsize-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--gold-primary);
+  cursor: pointer;
+}
+.fontsize-slider-row .stepper-btn {
+  font-size: 0.86rem;
+  width: 36px;
+  height: 36px;
+}
+
+/* ==================== TAB LỊCH ÂM DƯƠNG PHẬT GIÁO ==================== */
+.lich-card {
+  padding: 15px 14px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
+.lich-month-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.lich-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-elevated);
+  color: var(--gold-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background 0.2s;
+}
+.lich-nav-btn:active {
+  transform: scale(0.9);
+  background: var(--gold-dim);
+}
+.lich-month-title-wrap {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.lich-month-title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.18;
+}
+.lich-month-lunar-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+.lich-today-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: var(--gold-dim);
+  color: var(--gold-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lich-today-pill:active {
+  transform: scale(0.94);
+}
+
+.lich-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.lich-weekdays span {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 2px 0;
+}
+.lich-weekdays span.sun {
+  color: var(--gold-primary);
+}
+
+.lich-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.lich-day-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 4px 2px 5px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.13s ease, background 0.18s, border-color 0.18s;
+}
+html[data-theme="light"] .lich-day-cell {
+  background: rgba(122, 75, 30, 0.03);
+}
+.lich-day-cell:active {
+  transform: scale(0.92);
+}
+.lich-day-cell.other-month {
+  opacity: 0.3;
+}
+.lich-day-cell.is-sun .lich-d-solar {
+  color: var(--gold-primary);
+}
+.lich-day-cell.is-today {
+  border-color: var(--gold-primary);
+  background: var(--gold-dim);
+}
+.lich-day-cell.is-selected {
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold-primary));
+  border-color: var(--gold-bright);
+  box-shadow: var(--shadow-gold);
+}
+.lich-day-cell.is-selected .lich-d-solar,
+.lich-day-cell.is-selected .lich-d-lunar {
+  color: #1c1309 !important;
+  font-weight: 700;
+}
+.lich-d-solar {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+.lich-d-lunar {
+  font-size: 0.63rem;
+  line-height: 1.1;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.lich-day-cell.is-special-lunar .lich-d-lunar {
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+.lich-d-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 2px;
+  height: 5px;
+}
+.lich-d-dots i {
+  display: inline-block;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+}
+.lich-d-dots i.hd {
+  background: var(--gold-primary);
+}
+.lich-d-dots i.hac {
+  background: var(--text-muted);
+  opacity: 0.45;
+}
+.lich-d-dots i.via {
+  background: var(--gold-bright);
+  box-shadow: 0 0 4px var(--gold-glow);
+}
+.lich-day-cell.is-selected .lich-d-dots i {
+  background: #1c1309;
+  box-shadow: none;
+  opacity: 0.78;
+}
+
+.lich-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+.lich-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lich-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.lich-legend i.dot-hd { background: var(--gold-primary); }
+.lich-legend i.dot-hac { background: var(--text-muted); opacity: 0.55; }
+.lich-legend i.dot-via { background: var(--gold-bright); box-shadow: 0 0 6px var(--gold-glow); }
+
+/* Thẻ Chi Tiết Ngày Đang Chọn */
+.lich-detail-hero {
+  text-align: center;
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.lich-detail-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.lich-quality-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-bright);
+}
+.lich-quality-badge.hac-dao {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+.lich-cung-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-glass);
+  color: var(--gold-primary);
+}
+.lich-detail-lunar-big {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.24;
+}
+.lich-detail-solar-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.lich-special-banner {
+  margin-top: 9px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--gold-dim);
+  border: 1px solid var(--border-glass);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+html[data-theme="light"] .lich-special-banner {
+  color: #6b4506;
+}
+
+.lich-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 13px;
+}
+.lich-meta-box {
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lich-meta-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+.lich-meta-val {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  line-height: 1.24;
+}
+.lich-meta-sub {
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.lich-sub-block {
+  margin-bottom: 13px;
+}
+.lich-sub-heading {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: 7px;
+  letter-spacing: 0.2px;
+}
+.lich-hours-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lich-hour-chip {
+  padding: 4.5px 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-glass);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.lich-hour-chip strong {
+  color: var(--gold-primary);
+}
+
+.lich-guidance-box {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lich-guidance-line {
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--text-primary);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.lich-guidance-line.muted {
+  color: var(--text-secondary);
+}
+.lich-guidance-line strong {
+  color: var(--gold-primary);
+}
+
+/* Hộp Lời Phật Dạy & Thơ Thiền trên mỗi ngày */
+.lich-wisdom-box {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border-glass);
+  margin-bottom: 11px;
+}
+.lich-wisdom-box:last-child {
+  margin-bottom: 0;
+}
+.lich-wisdom-box.zen-poem-box {
+  background: linear-gradient(145deg, rgba(228, 186, 88, 0.08), var(--bg-surface));
+}
+.lich-wisdom-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.lich-wisdom-quote {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-style: italic;
+  line-height: 1.58;
+  color: var(--text-primary);
+  text-align: justify;
+  text-justify: inter-word;
+  margin-bottom: 7px;
+}
+.lich-poem-body {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  line-height: 1.66;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.lich-poem-body.is-poem {
+  text-align: center;
+  font-style: italic;
+}
+.lich-poem-body.is-poem span {
+  display: block;
+}
+.lich-poem-body.is-prose {
+  text-align: justify;
+  text-justify: inter-word;
+  font-style: italic;
+}
+.lich-wisdom-cite {
+  display: block;
+  text-align: right;
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--gold-primary);
+}
+
+/* Công Cụ Đổi Ngày Âm <-> Dương */
+.lich-conv-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.lich-conv-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+.lich-conv-header p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.lich-conv-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+}
+.lich-conv-tab {
+  padding: 7px 8px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lich-conv-tab.active {
+  background: var(--gold-dim);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px var(--border-glass);
+}
+.lich-conv-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lich-conv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lich-conv-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+.lich-conv-field select,
+.lich-conv-field input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+.lich-conv-field select:focus,
+.lich-conv-field input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 2px var(--gold-dim);
+}
+.lich-leap-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.lich-leap-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold-primary);
+}
+.lich-conv-submit {
+  width: 100%;
+  padding: 10px 16px;
+}
+.lich-conv-result {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-primary);
+  text-align: center;
+}
+.lich-conv-res-main {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.3;
+}
+html[data-theme="light"] .lich-conv-res-main {
+  color: #6b4506;
+}
+.lich-conv-res-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.48;
+}
+.lich-jump-btn {
+  margin-top: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-primary);
+  background: var(--bg-surface-solid);
+  color: var(--gold-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lich-jump-btn:active {
+  transform: scale(0.95);
 }
