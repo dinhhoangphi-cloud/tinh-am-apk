@@ -1,0 +1,27 @@
+name: Tao Chu Ky Co Dinh (Chay 1 Lan)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gen-keystore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Sinh Keystore mang ten Dinh Hoang Phi (Tue Dang Minh)
+        run: |
+          keytool -genkeypair -v -keystore tinh-am-release.keystore \
+            -alias tinham_key -keyalg RSA -keysize 2048 -validity 36500 \
+            -storepass TinhAm2026# -keypass TinhAm2026# \
+            -dname "CN=Dinh Hoang Phi (Tue Dang Minh), O=Tinh Am, L=Ho Chi Minh, C=VN"
+          base64 -w 0 tinh-am-release.keystore > keystore_base64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChuKyCoDinh_TinhAm
+          path: |
+            tinh-am-release.keystore
+            keystore_base64.txt
+          retention-days: 7
