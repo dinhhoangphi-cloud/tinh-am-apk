@@ -1,0 +1,19 @@
+{
+  "name": "Tịnh Âm — Máy Phát Kinh & Tu Tập Phật Pháp",
+  "short_name": "Tịnh Âm",
+  "description": "20 bộ kinh tụng niệm chuẩn, 24 bài Niệm Phật & Chú Tiếng Phạn MP3 128kbps, Chuông Mõ & Tràng Hạt 108",
+  "start_url": "./mobile.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#110d0b",
+  "theme_color": "#110d0b",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23110d0b'/%3E%3Ccircle cx='96' cy='96' r='74' fill='none' stroke='%23e4ba58' stroke-width='3' opacity='0.5'/%3E%3Cpath d='M96 36C79 64 78 96 96 130C114 96 113 64 96 36Z' fill='%23e4ba58' fill-opacity='0.28' stroke='%23fae094' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M96 130C64 110 46 82 50 54C71 64 85 90 96 130Z' fill='none' stroke='%23e4ba58' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M96 130C128 110 146 82 142 54C121 64 107 90 96 130Z' fill='none' stroke='%23e4ba58' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M52 152C76 159 116 159 140 152' fill='none' stroke='%23e4ba58' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+const fs = require('fs');
+const path = require('path');
+
+// 1. Bổ sung quyền chạy nền, tải file & giữ âm thanh khi khóa màn hình vào AndroidManifest.xml
+const manifestPath = path.join('android', 'app', 'src', 'main', 'AndroidManifest.xml');
+if (fs.existsSync(manifestPath)) {
+  let xml = fs.readFileSync(manifestPath, 'utf8');
+  const perms = [
+    'android.permission.INTERNET',
+    'android.permission.ACCESS_NETWORK_STATE',
+    'android.permission.WAKE_LOCK',
+    'android.permission.FOREGROUND_SERVICE',
+    'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+  ];
+  for (const p of perms) {
+    if (!xml.includes(p)) {
+      xml = xml.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
+    }
+  }
+  if (!xml.includes('android:usesCleartextTraffic')) {
+    xml = xml.replace('<application', '<application android:usesCleartextTraffic="true"');
+  }
+  fs.writeFileSync(manifestPath, xml, 'utf8');
+  console.log('-> Da cap nhat AndroidManifest.xml');
+}
+
+// 2. Nâng cấp MainActivity.java: giữ WebView phát kinh & đếm hẹn giờ mượt khi khóa màn hình
+const mainActPath = path.join('android', 'app', 'src', 'main', 'java', 'vn', 'tinham', 'mayphatkinh', 'MainActivity.java');
+if (fs.existsSync(mainActPath)) {
+  const javaCode = `package vn.tinham.mayphatkinh;
+
+import android.os.Bundle;
+import android.webkit.WebSettings;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            WebSettings settings = this.bridge.getWebView().getSettings();
+            settings.setMediaPlaybackRequiresUserGesture(false);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        // Giữ âm thanh niệm kinh & bộ đếm hẹn giờ hoạt động liên tục khi tắt màn hình
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            this.bridge.getWebView().onResume();
+            this.bridge.getWebView().resumeTimers();
+        }
+    }
+}
+`;
+  fs.writeFileSync(mainActPath, javaCode, 'utf8');
+  console.log('-> Da nang cap MainActivity.java (phat kinh nen khi khoa man hinh)');
+}
+
+// 3. Cấu hình build.gradle không nén lại MP3 (build nhanh gấp 5 lần & phát tức thì không tốn RAM)
+const gradlePath = path.join('android', 'app', 'build.gradle');
+if (fs.existsSync(gradlePath)) {
+  let gradle = fs.readFileSync(gradlePath, 'utf8');
+  if (!gradle.includes("noCompress 'mp3'")) {
+    if (gradle.includes('aaptOptions {')) {
+      gradle = gradle.replace('aaptOptions {', "aaptOptions {\n        noCompress 'mp3'");
+    } else {
+      gradle = gradle.replace('android {', "android {\n    aaptOptions {\n        noCompress 'mp3'\n    }");
+    }
+  }
+  fs.writeFileSync(gradlePath, gradle, 'utf8');
+  console.log('-> Da toi uu build.gradle (noCompress mp3)');
+}
+
+// 4. Chuẩn hóa tên ứng dụng tiếng Việt "Tịnh Âm"
+const stringsPath = path.join('android', 'app', 'src', 'main', 'res', 'values', 'strings.xml');
+if (fs.existsSync(stringsPath)) {
+  let st = fs.readFileSync(stringsPath, 'utf8');
+  st = st.replace(/<string name="app_name">.*?<\/string>/, '<string name="app_name">Tịnh Âm</string>');
+  st = st.replace(/<string name="title_activity_main">.*?<\/string>/, '<string name="title_activity_main">Tịnh Âm</string>');
+  fs.writeFileSync(stringsPath, st, 'utf8');
+  console.log('-> Da chuan hoa ten ung dung "Tinh Am"');
+}

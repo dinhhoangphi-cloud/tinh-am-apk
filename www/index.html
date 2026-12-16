@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0c0a" />
+  <title>Tịnh Âm — Máy Phát Kinh &amp; Tu Tập Phật Pháp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tịnh Âm" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Tối ưu riêng cho Cốc Cốc & trình duyệt di động: tràn viền 100%, không khung viền desktop */
+    html, body {
+      background-color: var(--bg-app);
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="lotus-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 7C19.5 15 19 23.5 24 33C29 23.5 28.5 15 24 7Z" fill="rgba(228,186,88,0.16)" />
+            <path d="M24 33C15.5 27.5 10.5 20 11.5 12.5C17 15 21 22 24 33Z" />
+            <path d="M24 33C32.5 27.5 37.5 20 36.5 12.5C31 15 27 22 24 33Z" />
+            <path d="M24 35C13.5 34 6.5 28.5 5.5 22C11.5 22 18 26.5 24 35Z" />
+            <path d="M24 35C34.5 34 41.5 28.5 42.5 22C36.5 22 30 26.5 24 35Z" />
+            <path d="M13 39.5C19 41.2 29 41.2 35 39.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">Tịnh Âm</h1>
+          <p class="app-subtitle" id="lunar-status">Kinh điển tụng niệm chuẩn · Thanh tịnh mỗi ngày</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-fullscreen" title="Toàn màn hình như App" aria-label="Bật hoặc tắt chế độ toàn màn hình">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối">
+          <span class="theme-icon" id="theme-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main" id="app-main">
+
+      <!-- ==================== 1. PHẦN 1: KINH (TÀNG KINH CÁC) ==================== -->
+      <section class="tab-panel active" id="tab-kinh" aria-label="Kinh chữ">
+        <div id="sutra-library-view">
+          <div class="zen-banner">
+            <span class="zen-eyebrow">Tàng Kinh Các</span>
+            <h2 class="zen-title">Kinh Điển Tụng Niệm</h2>
+            <p class="zen-desc" id="sutra-count-desc">20 bộ kinh tụng niệm chuẩn · Đọc Offline 100%</p>
+          </div>
+
+          <div class="sutra-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input type="search" id="sutra-search-input" class="sutra-search-input" placeholder="Tìm tên kinh, dịch giả hoặc pháp môn..." aria-label="Tìm kiếm kinh điển" />
+          </div>
+
+          <div class="pill-wrap-grid" id="sutra-filters">
+            <button type="button" class="pill-btn active" data-cat="all">Tất cả</button>
+            <button type="button" class="pill-btn" data-cat="tinh-do">Tịnh Độ</button>
+            <button type="button" class="pill-btn" data-cat="bo-tat">Bồ Tát Hạnh</button>
+            <button type="button" class="pill-btn" data-cat="tri-tue">Trí Tuệ</button>
+            <button type="button" class="pill-btn" data-cat="nguyen-thuy">Nguyên Thủy</button>
+            <button type="button" class="pill-btn" data-cat="nghi-thuc">Nghi Thức</button>
+          </div>
+
+          <div class="lazy-loading-banner hidden" id="lazy-loading-banner">
+            <span class="loading-spinner"></span>
+            <span id="lazy-loading-text">Đang thỉnh nguyên văn quyển kinh...</span>
+          </div>
+
+          <div class="resume-sanctuary" id="resume-reading-card">
+            <div class="resume-info">
+              <span class="badge-gold">Thời khóa đang tụng</span>
+              <h3 id="resume-title">Bát Nhã Ba La Mật Đa Tâm Kinh</h3>
+              <p id="resume-meta">Bấm để mở trang kinh và tụng tiếp</p>
+            </div>
+            <button type="button" class="btn-gold-pill" id="btn-resume-sutra">Tụng tiếp</button>
+          </div>
+
+          <div class="sutra-list-clean" id="sutra-list"></div>
+        </div>
+
+        <!-- Màn hình Mục lục các Phẩm / Phần xếp dọc -->
+        <div id="sutra-toc-view" class="hidden">
+          <div class="reader-floating-bar">
+            <button type="button" class="btn-back" id="btn-toc-back">‹ Tàng Kinh</button>
+            <span class="toc-count-badge" id="toc-total-chapters">0 Phẩm</span>
+          </div>
+
+          <div class="toc-hero">
+            <div class="sutra-ornament">❖</div>
+            <h2 class="toc-sutra-title" id="toc-sutra-title">Tên Kinh</h2>
+            <p class="toc-sutra-meta" id="toc-sutra-meta">Chạm vào từng phẩm để tụng đọc</p>
+            <p class="toc-sutra-credit" id="toc-sutra-credit"></p>
+          </div>
+
+          <div class="sutra-notice-bar hidden" id="toc-draft-notice">
+            Đang hiển thị bản tóm lược tích hợp sẵn. Chạy tệp <code>tai_kinh_chuan.py</code> để nạp 100% nguyên văn đầy đủ vào thư mục <code>sutras/</code>.
+          </div>
+
+          <div class="toc-vertical-list" id="toc-vertical-list"></div>
+        </div>
+
+        <!-- Trình đọc kinh không viền — 4 lớp định dạng tinh khiết -->
+        <div id="sutra-reader-view" class="hidden">
+          <div class="reader-sticky-wrap">
+            <div class="reader-floating-bar">
+              <button type="button" class="btn-back" id="btn-close-reader">‹ Mục lục</button>
+              <div class="reader-controls">
+                <button type="button" class="ctrl-chip hidden" id="btn-toggle-inreader-toc" title="Danh sách phẩm">☰</button>
+                <button type="button" class="ctrl-chip" id="btn-font-dec" title="Giảm cỡ chữ">A-</button>
+                <button type="button" class="ctrl-chip" id="btn-font-inc" title="Tăng cỡ chữ">A+</button>
+                <button type="button" class="ctrl-chip" id="btn-auto-scroll" title="Tự động cuộn">Cuộn</button>
+                <button type="button" class="ctrl-chip" id="btn-reader-mokugyo" title="Bật / tắt mõ giữ nhịp">Mõ</button>
+                <button type="button" class="ctrl-chip" id="btn-reader-bell" title="Thỉnh chuông (tự tạm ngưng mõ để ngân chuông)">Chuông</button>
+              </div>
+            </div>
+            <div class="reading-progress-track" aria-hidden="true">
+              <div class="reading-progress-fill" id="reading-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="inreader-vertical-drawer hidden" id="inreader-toc-drawer">
+            <div class="drawer-title-row">
+              <span>Chọn Phẩm / Phần</span>
+              <button type="button" class="btn-close-mini" id="btn-close-inreader-toc">✕</button>
+            </div>
+            <div class="inreader-toc-list" id="inreader-toc-list"></div>
+          </div>
+
+          <div class="reader-scroll-bar hidden" id="scroll-speed-panel">
+            <label for="scroll-speed-range">Tốc độ cuộn:</label>
+            <input type="range" id="scroll-speed-range" min="1" max="5" value="2" />
+            <span class="scroll-speed-val" id="scroll-speed-val">Vừa</span>
+          </div>
+
+          <div class="reader-mokugyo-bar hidden" id="reader-mokugyo-panel">
+            <label for="reader-bpm-range">Nhịp mõ:</label>
+            <input type="range" id="reader-bpm-range" min="30" max="120" value="60" aria-label="Tốc độ mõ trong trình đọc kinh" />
+            <span class="mokugyo-speed-val" id="reader-bpm-val">60 nhịp/p</span>
+          </div>
+
+          <article class="sutra-borderless-page" id="sutra-paper">
+            <div class="sutra-ornament">❖</div>
+            <p class="sutra-chapter-progress hidden" id="reader-chapter-progress"></p>
+            <h2 class="sutra-paper-title" id="reader-sutra-title">Tên Kinh</h2>
+            <p class="sutra-chapter-subtitle hidden" id="reader-chapter-subtitle"></p>
+            <p class="sutra-credit-line hidden" id="reader-credit-line"></p>
+            <div class="sutra-paper-divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <svg viewBox="0 0 36 24" width="24" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 3C15 8 15 13 18 19C21 13 21 8 18 3Z" fill="rgba(228,186,88,0.22)" />
+                <path d="M18 19C12 16 9 11 10 6C13.5 8 16 12 18 19Z" />
+                <path d="M18 19C24 16 27 11 26 6C22.5 8 20 12 18 19Z" />
+              </svg>
+              <span class="divider-line"></span>
+            </div>
+            <div class="sutra-paper-text" id="reader-sutra-content"></div>
+
+            <div class="chapter-bottom-nav hidden" id="chapter-bottom-nav">
+              <button type="button" class="btn-chap-nav" id="btn-prev-chapter">‹ Phẩm trước</button>
+              <button type="button" class="btn-chap-nav primary" id="btn-next-chapter">Phẩm sau ›</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 2. PHẦN 2: NIỆM KINH ==================== -->
+      <section class="tab-panel" id="tab-niem-kinh" aria-label="Máy phát kinh">
+        <div class="sanctuary-player">
+          <div class="player-top-meta">
+            <span class="status-pill offline-badge" id="audio-source-badge">
+              <span class="gold-dot"></span> <span id="audio-source-label">MP3 128kbps · Offline</span>
+            </span>
+            <button type="button" class="status-pill keypad-trigger-btn" id="btn-open-keypad">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="5" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="19" cy="5" r="2" />
+                <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+                <circle cx="5" cy="19" r="2" /><circle cx="12" cy="19" r="2" /><circle cx="19" cy="19" r="2" />
+              </svg>
+              <span>Chọn số (<span id="mini-track-code">01</span>)</span>
+            </button>
+          </div>
+
+          <div class="lotus-art-stage" id="lotus-art-stage">
+            <div class="aura-ring aura-outer"></div>
+            <div class="aura-ring aura-inner"></div>
+            <div class="lotus-medallion" id="lotus-medallion">
+              <div class="medallion-art-clip">
+                <svg viewBox="0 0 220 220" width="194" height="194" class="lotus-artwork" id="lotus-artwork-svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="lotusGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f6d57e" stop-opacity="0.34" />
+                    <stop offset="65%" stop-color="#b88328" stop-opacity="0.10" />
+                    <stop offset="100%" stop-color="#7c5216" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="petalGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fbe29c" stop-opacity="0.94" />
+                    <stop offset="55%" stop-color="#d9a53b" stop-opacity="0.68" />
+                    <stop offset="100%" stop-color="#7c5216" stop-opacity="0.38" />
+                  </linearGradient>
+                  <linearGradient id="petalBronze" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#d8a454" stop-opacity="0.78" />
+                    <stop offset="60%" stop-color="#8b5722" stop-opacity="0.52" />
+                    <stop offset="100%" stop-color="#3b2009" stop-opacity="0.32" />
+                  </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="102" fill="url(#lotusGlow)" />
+                <circle cx="110" cy="110" r="88" fill="none" stroke="url(#petalGold)" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.65" />
+                <path d="M110 154 C62 152 34 128 32 98 C58 98 84 118 110 154 Z" fill="url(#petalBronze)" stroke="#e6be6a" stroke-width="0.95" />
+                <path d="M110 154 C158 152 186 128 188 98 C162 98 136 118 110 154 Z" fill="url(#petalBronze)" stroke="#e6be6a" stroke-width="0.95" />
+                <path d="M110 150 C72 132 54 100 58 68 C82 78 98 108 110 150 Z" fill="url(#petalGold)" stroke="#f3d282" stroke-width="1.1" />
+                <path d="M110 150 C148 132 166 100 162 68 C138 78 122 108 110 150 Z" fill="url(#petalGold)" stroke="#f3d282" stroke-width="1.1" />
+                <path d="M110 42 C91 74 90 112 110 150 C130 112 129 74 110 42 Z" fill="url(#petalGold)" stroke="#fff0c2" stroke-width="1.3" />
+                <ellipse cx="110" cy="164" rx="52" ry="7" fill="none" stroke="#e6be6a" stroke-width="1" opacity="0.7" />
+                <ellipse cx="110" cy="173" rx="34" ry="4.5" fill="none" stroke="#e6be6a" stroke-width="0.8" opacity="0.45" />
+              </svg>
+                <img class="deity-artwork hidden" id="deity-artwork-img" alt="Tôn tượng Phật" decoding="async" />
+              </div>
+              <div class="medallion-number" id="current-track-num">01</div>
+            </div>
+          </div>
+
+          <div class="sanctuary-track-info">
+            <span class="track-category" id="current-track-cat">Niệm Danh Hiệu Phật</span>
+            <h2 class="track-name" id="current-track-title">Nam Mô A Di Đà Phật (6 Chữ · Thầy Thích Trí Thoát)</h2>
+            <p class="track-sub" id="current-track-artist">TT. Thích Trí Thoát · Điệu niệm chậm rãi lặp 24/24</p>
+            <p class="audio-status-note hidden" id="audio-status-note"></p>
+          </div>
+
+          <div class="player-download-card hidden" id="player-download-card">
+            <p id="player-dl-desc">Bài tụng kinh trọn bộ chưa tải về máy — tải 1 lần để nghe Offline mãi mãi</p>
+            <div class="player-dl-progress-track hidden" id="player-dl-progress-track">
+              <div class="player-dl-progress-fill" id="player-dl-progress-fill"></div>
+            </div>
+            <button type="button" class="btn-gold-pill" id="btn-download-current-track">↓ Tải về nghe Offline</button>
+          </div>
+
+          <div class="progress-wrap">
+            <input type="range" id="audio-progress" min="0" max="100" step="0.1" value="0" aria-label="Tiến trình bài tụng" />
+            <div class="time-row">
+              <span id="time-current">00:00</span>
+              <span id="sleep-timer-display">Hẹn giờ: Tắt</span>
+              <span id="time-total">15:00</span>
+            </div>
+          </div>
+
+          <div class="main-controls">
+            <button type="button" class="ctrl-round" id="btn-prev" title="Bài trước" aria-label="Bài trước">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+              </svg>
+            </button>
+            <button type="button" class="ctrl-play" id="btn-play-pause" title="Phát / Tạm dừng" aria-label="Phát hoặc Tạm dừng">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5z" />
+              </svg>
+            </button>
+            <button type="button" class="ctrl-round" id="btn-next" title="Bài tiếp theo" aria-label="Bài tiếp theo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="utility-controls-4">
+            <button type="button" class="util-btn active" id="btn-loop-mode">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                <path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span id="loop-mode-text">Lặp 1 bài</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-sleep-timer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M9 2h6" />
+              </svg>
+              <span id="sleep-btn-label">Hẹn giờ</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-open-keypad-2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
+                <circle cx="4" cy="6" r="1" fill="currentColor" /><circle cx="4" cy="12" r="1" fill="currentColor" /><circle cx="4" cy="18" r="1" fill="currentColor" />
+              </svg>
+              <span>Danh sách</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-screen-lock">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <span>Khóa</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PHẦN 3: PHÁP ==================== -->
+      <section class="tab-panel" id="tab-phap" aria-label="Pháp tu Phật">
+        <!-- 1. Lời Phật Dạy Mỗi Ngày (60 câu kinh điển chuẩn + Sao chép) -->
+        <div class="dharma-quote-card">
+          <div class="quote-card-top">
+            <span class="badge-gold">Lời Phật Dạy Mỗi Ngày</span>
+            <div class="quote-actions">
+              <button type="button" class="quote-copy-btn" id="btn-copy-quote" title="Sao chép lời Phật dạy">Sao chép</button>
+              <button type="button" class="quote-next-btn" id="btn-next-quote" title="Xem câu kệ khác">Câu khác ↻</button>
+            </div>
+          </div>
+          <blockquote id="daily-quote-text">
+            “Ý dẫn đầu các pháp, ý làm chủ, ý tạo. Nếu với ý thanh tịnh, nói lên hay hành động, an lạc bước theo sau, như bóng không rời hình.”
+          </blockquote>
+          <cite id="daily-quote-source">— Kinh Pháp Cú, Phẩm Song Yếu</cite>
+        </div>
+
+        <!-- 2. Lịch Âm · Ngày Trai Giới & Vía Phật Tự Động (Offline 100%) -->
+        <div class="lunar-calendar-wrap">
+          <div class="calendar-strip" id="lunar-calendar-strip">
+            <div class="cal-item highlight">
+              <span class="cal-day" id="cal-today-lunar">--/-- ÂL</span>
+              <span class="cal-label" id="cal-today-status">Hôm nay Âm lịch</span>
+              <span class="cal-sub" id="cal-today-solar">--/--</span>
+            </div>
+            <div class="cal-item">
+              <span class="cal-day" id="cal-next-fast-day">15 ÂL</span>
+              <span class="cal-label" id="cal-next-fast-label">Ngày Rằm · Trai Giới</span>
+              <span class="cal-sub" id="cal-next-fast-rem">Đang tính...</span>
+            </div>
+            <div class="cal-item">
+              <span class="cal-day" id="cal-next-via-day">17/11 ÂL</span>
+              <span class="cal-label" id="cal-next-via-label">Vía Phật A Di Đà</span>
+              <span class="cal-sub" id="cal-next-via-rem">Đang tính...</span>
+            </div>
+          </div>
+          <button type="button" class="btn-via-toggle" id="btn-toggle-via-list">
+            <span>Xem lịch 16 ngày Vía Phật &amp; Bồ Tát trong năm ▾</span>
+          </button>
+          <div class="via-year-panel hidden" id="via-year-panel"></div>
+        </div>
+
+        <!-- 3. Sơ Đồ Giáo Lý Tương Tác (4 Sơ Đồ Cốt Lõi: Tứ Diệu Đế · Bát Chánh Đạo · Ngũ Uẩn · 12 Nhân Duyên) -->
+        <div class="dharmachakra-section">
+          <div class="diagram-tab-bar" id="dharma-diagram-tabs" role="tablist" aria-label="Chọn sơ đồ giáo lý">
+            <button type="button" class="diagram-tab-btn active" data-diagram="tu-dieu-de" role="tab" aria-selected="true">Tứ Diệu Đế</button>
+            <button type="button" class="diagram-tab-btn" data-diagram="bat-chanh-dao" role="tab" aria-selected="false">Bát Chánh Đạo</button>
+            <button type="button" class="diagram-tab-btn" data-diagram="ngu-uan" role="tab" aria-selected="false">Ngũ Uẩn</button>
+            <button type="button" class="diagram-tab-btn" data-diagram="thap-nhi" role="tab" aria-selected="false">12 Nhân Duyên</button>
+          </div>
+
+          <div class="section-intro center">
+            <h2 class="section-heading" id="diagram-heading">Tứ Diệu Đế · Gốc Rễ Đạo Phật</h2>
+            <p class="section-desc" id="diagram-desc">Chạm vào từng cánh sen để thấu rõ 4 sự thật cao quý</p>
+          </div>
+
+          <div class="wheel-stage">
+            <svg viewBox="0 0 280 280" width="268" height="268" id="dharma-wheel-svg" class="dharma-wheel-svg" aria-label="Sơ đồ giáo lý tương tác">
+              <defs>
+                <radialGradient id="wheelHubGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fbe39d" />
+                  <stop offset="100%" stop-color="#b8831f" />
+                </radialGradient>
+                <radialGradient id="diagramAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e4ba58" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#e4ba58" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <g id="wheel-spokes-group"></g>
+            </svg>
+          </div>
+
+          <div class="wheel-detail-card" id="wheel-detail-card">
+            <div class="wheel-detail-header">
+              <span class="badge-gold" id="spoke-step-badge">Đế 1 / 4</span>
+              <h3 id="spoke-title">Khổ Đế (Sự thật về khổ — Quả thế gian)</h3>
+            </div>
+            <p id="spoke-desc">Chân lý thứ nhất chỉ rõ bản chất bất toàn, vô thường của đời sống trong sanh tử luân hồi (Tam khổ và Bát khổ).</p>
+            <p class="spoke-extra-line hidden" id="spoke-extra"></p>
+            <div class="spoke-practice-box" id="spoke-practice">
+              <strong>Thực hành đời sống:</strong> Quán sát tính vô thường, bất toàn nơi thân tâm ngũ uẩn để sanh tâm tỉnh giác và phát khởi chí nguyện tu học.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Cẩm Nang Giáo Lý & Hành Trì Chính Thống (6 Chủ Đề Chuẩn Mực) -->
+        <div class="dharma-cards" id="dharma-list">
+          <details class="dharma-accordion" open>
+            <summary>
+              <span class="dharma-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18M5 8h14" />
+                  <path d="M5 8l-2.5 5.5a3 3 0 0 0 5 0L5 8Z" />
+                  <path d="M19 8l-2.5 5.5a3 3 0 0 0 5 0L19 8Z" />
+                  <path d="M8 21h8" />
+                </svg>
+              </span>
+              <div>
+                <h3>Luật Nhân Quả &amp; Nghiệp Báo</h3>
+                <p>Nhân · Duyên · Quả — Ba tính chất &amp; Tam thế báo ứng</p>
+              </div>
+            </summary>
+            <div class="dharma-detail">
+              <p>Theo <strong>Phật Học Phổ Thông (HT. Thích Thiện Hoa)</strong> và Kinh Tạng, <strong>Nhân Quả</strong> (nói đủ là <strong>Nhân – Duyên – Quả</strong>) là định luật vận hành phổ quát của vũ trụ và nhân sinh: <strong>Nhân</strong> là nguyên nhân chính (như hạt giống); <strong>Duyên</strong> là các điều kiện phụ trợ (như đất, nước, ánh sáng, công chăm sóc); <strong>Quả</strong> là kết quả thành tựu khi nhân hội đủ duyên. Một nhân đơn lẻ không tự sanh quả nếu thiếu duyên.</p>
+              <ul class="dharma-list-clean">
+                <li><strong>Nhân nào quả nấy &amp; tự làm tự chịu:</strong> Gieo nhân thiện chiêu cảm quả an vui, gieo nhân bất thiện chiêu cảm quả khổ đau; nghiệp do thân – khẩu – ý có tác ý (<em>Cetanā</em>) tạo nên, không ai có thể ban phước, giáng họa hay chịu thay cho ai.</li>
+                <li><strong>Nhân quả tương tục:</strong> Trong nhân đã hàm chứa quả và quả lại làm nhân cho đời sau nối tiếp không dứt. Nghiệp chia thành <em>Biệt nghiệp</em> (nghiệp riêng từng cá nhân) và <em>Cộng nghiệp</em> (nghiệp chung của gia đình, cộng đồng).</li>
+                <li><strong>Thông suốt ba đời (Tam thế báo ứng):</strong> Gồm <strong>Hiện báo</strong> (tạo nhân đời này, trả quả ngay đời này), <strong>Sanh báo</strong> (tạo nhân đời này, trả quả ở đời kế tiếp) và <strong>Hậu báo</strong> (tạo nhân đời này, trải qua nhiều đời sau mới đủ duyên trổ quả).</li>
+                <li><strong>Chuyển hóa nghiệp báo bằng Chánh pháp:</strong> Đạo Phật không chủ trương định mệnh cố định (túc mệnh luận). Nghiệp bất thiện đã gieo không tự mất, nhưng người biết sám hối, giữ giới, đoạn ác tu thiện sẽ tạo thêm thiện duyên và thiện nghiệp mạnh mẽ để làm quả xấu giảm nhẹ hoặc khó đủ duyên trổ quả (như nắm muối bỏ vào sông lớn vị mặn tự tan loãng — <em>Kinh Hạt Muối, Tăng Chi Bộ</em>).</li>
+              </ul>
+              <div class="dharma-verse-box">“Nghiệp đã tạo không mất, khi nhân duyên hội đủ, quả báo tự mình lãnh thọ.” (<em>Kinh Đại Bảo Tích</em>)<br/>“Bồ-tát sợ nhân, chúng sanh sợ quả.”</div>
+            </div>
+          </details>
+
+          <details class="dharma-accordion">
+            <summary>
+              <span class="dharma-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3C10.2 5.5 10.2 7.8 12 9.5C13.8 7.8 13.8 5.5 12 3Z" fill="rgba(228,186,88,0.28)" />
+                  <path d="M6 13h12l-1.5 5h-9L6 13Z" />
+                  <path d="M8 21h8" />
+                </svg>
+              </span>
+              <div>
+                <h3>Nghi Thức Công Phu Sáng / Tối Tại Gia</h3>
+                <p>Trình tự 6 bước chuẩn mực kèm các bài kệ tụng</p>
+              </div>
+            </summary>
+            <div class="dharma-detail">
+              <p><strong>1. Tịnh tâm &amp; Nguyện hương:</strong> Rửa tay sạch sẽ, chỉnh y phục trang nghiêm, chắp tay niệm:</p>
+              <div class="dharma-verse-box">Nguyện đem lòng thành kính, gởi theo đám mây hương, phưởng phất khắp mười phương, cúng dường ngôi Tam Bảo.</div>
+              <p><strong>2. Đảnh lễ Tam Bảo (3 lạy):</strong> <em>Nhất tâm đảnh lễ Nam Mô Thường Trụ Thập Phương Phật / Pháp / Tăng.</em></p>
+              <p><strong>3. Kệ Khai Kinh:</strong></p>
+              <div class="dharma-verse-box">Phật pháp rộng sâu rất nhiệm mầu, trăm ngàn muôn kiếp khó tìm cầu. Con nay thấy nghe chuyên trì niệm, nguyện tỏ Như Lai nghĩa nhiệm mầu.</div>
+              <p><strong>4. Tụng kinh / Niệm Phật / Trì chú:</strong> Chọn một bộ kinh trong mục <em>Kinh</em> (như Bát Nhã Tâm Kinh, Phẩm Phổ Môn, Kinh A Di Đà) hoặc niệm Phật / trì chú kết hợp lần chuỗi 108 hạt.</p>
+              <p><strong>5. Tam Tự Quy Y:</strong> Tự quy y Phật, xin nguyện chúng sanh, thể theo đạo cả, phát lòng vô thượng. (Tự quy y Pháp · Tự quy y Tăng).</p>
+              <p><strong>6. Kệ Hồi Hướng:</strong></p>
+              <div class="dharma-verse-box">Nguyện đem công đức này, hướng về khắp tất cả, đệ tử và chúng sanh, đều trọn thành Phật đạo.</div>
+            </div>
+          </details>
+
+          <details class="dharma-accordion">
+            <summary>
+              <span class="dharma-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(228,186,88,0.12)" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <div>
+                <h3>Ngũ Giới — Năm Giới Căn Bản Của Phật Tử Tại Gia</h3>
+                <p>Nền tảng đạo đức phòng hộ thân khẩu và vun bồi phước đức</p>
+              </div>
+            </summary>
+            <div class="dharma-detail">
+              <p>Theo <em>Phật Học Phổ Thông (Khóa I — Nhân Thừa Phật Giáo)</em>, <strong>Ngũ Giới</strong> là năm nguyên tắc đạo đức nền tảng giúp người tại gia giữ gìn nhân phẩm, tránh tạo ác nghiệp và tăng trưởng tâm từ bi:</p>
+              <ul class="dharma-list-clean">
+                <li><strong>1. Không sát sanh:</strong> Không giết hại hay xúi giục giết hại chúng sanh; tôn trọng sự sống và nuôi dưỡng lòng từ bi.</li>
+                <li><strong>2. Không trộm cắp:</strong> Không lấy của không cho; tôn trọng tài sản hợp pháp của người khác và thực hành hạnh bố thí.</li>
+                <li><strong>3. Không tà dâm:</strong> Giữ gìn tiết hạnh, chung thủy trong đời sống gia đình, không xâm phạm hạnh phúc người khác.</li>
+                <li><strong>4. Không nói dối:</strong> Giữ gìn lời nói chân thật, ngay thẳng, hòa nhã; tránh vọng ngữ, chia rẽ, ác khẩu và thêu dệt.</li>
+                <li><strong>5. Không uống rượu và chất say nghiện:</strong> Tránh rượu bia và các chất làm mờ lý trí, bảo vệ sự tỉnh táo và bốn giới trên.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="dharma-accordion">
+            <summary>
+              <span class="dharma-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4C9.5 8.5 9.5 13 12 18C14.5 13 14.5 8.5 12 4Z" fill="rgba(228,186,88,0.2)" />
+                  <path d="M12 18C7.5 15 5 11 5.5 7C8.5 8.5 10.5 12 12 18Z" />
+                  <path d="M12 18C16.5 15 19 11 18.5 7C15.5 8.5 13.5 12 12 18Z" />
+                  <path d="M6 20.5h12" />
+                </svg>
+              </span>
+              <div>
+                <h3>Pháp Môn Tịnh Độ (Tín · Nguyện · Hạnh)</h3>
+                <p>Chánh hạnh niệm Phật nhiếp tâm theo Kinh A Di Đà</p>
+              </div>
+            </summary>
+            <div class="dharma-detail">
+              <p>Pháp môn Tịnh Độ lấy <strong>Tín – Nguyện – Hạnh</strong> làm ba tư lương căn bản (theo <em>Kinh Phật Thuyết A Di Đà</em> và chư Tổ Tịnh Độ tông):</p>
+              <ul class="dharma-list-clean">
+                <li><strong>Tín:</strong> Tin sâu lý nhân quả, tin tự tánh thanh tịnh sẵn có nơi mình và tin vào bốn mươi tám đại nguyện tiếp dẫn của Đức Phật A Di Đà.</li>
+                <li><strong>Nguyện:</strong> Phát tâm nhàm lìa khổ đau luân hồi, chí thành hồi hướng công đức cầu sanh Tây Phương Cực Lạc để thành tựu Phật đạo, trở lại độ chúng sanh.</li>
+                <li><strong>Hạnh:</strong> Chuyên tâm trì niệm danh hiệu <strong>Nam Mô A Di Đà Phật</strong> đến chỗ nhất tâm bất loạn, kết hợp giữ giới và làm các hạnh lành.</li>
+              </ul>
+              <p><strong>Phương pháp nhiếp tâm:</strong> Thực hành <em>“Miệng niệm rõ ràng, tai nghe rành rẽ, tâm ghi nhớ từng câu”</em>; có thể mở điệu niệm tại mục <strong>Niệm Kinh</strong> kết hợp lần hạt tại mục <strong>Tràng Hạt 108</strong>.</p>
+            </div>
+          </details>
+
+          <details class="dharma-accordion">
+            <summary>
+              <span class="dharma-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" stroke-dasharray="3 2" />
+                  <circle cx="12" cy="12" r="4.5" fill="rgba(228,186,88,0.2)" />
+                  <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+                </svg>
+              </span>
+              <div>
+                <h3>Quán Niệm Hơi Thở (Thiền Chánh Niệm)</h3>
+                <p>Phương pháp an trú tâm theo Kinh Quán Niệm Hơi Thở</p>
+              </div>
+            </summary>
+            <div class="dharma-detail">
+              <p>Quán niệm hơi thở (<em>Ānāpānasati</em>) là pháp môn căn bản giúp điều hòa thân tâm, làm nền tảng phát triển Tứ Niệm Xứ:</p>
+              <ul class="dharma-list-clean">
+                <li><strong>1. Điều thân:</strong> Ngồi kiết già, bán già hoặc ngồi ghế ngay ngắn, giữ lưng thẳng tự nhiên, thả lỏng vai và cơ mặt.</li>
+                <li><strong>2. Biết rõ hơi thở vào – ra:</strong> Không cưỡng ép hơi thở; <em>thở vào dài biết thở vào dài, thở ra ngắn biết thở ra ngắn</em>, giữ chú ý nhẹ nhàng nơi cửa mũi hoặc bụng.</li>
+                <li><strong>3. Quán chiếu vọng niệm:</strong> Khi tâm chạy theo suy nghĩ quá khứ hay vị lai, chỉ chánh niệm nhận biết rồi nhẹ nhàng đưa sự chú ý trở về với hơi thở hiện tại.</li>
+                <li><strong>4. Duy trì chánh niệm trong bốn oai nghi:</strong> Áp dụng sự tỉnh giác cả khi đi, đứng, nằm, ngồi để tâm thường an trú và thanh tịnh.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="dharma-accordion">
+            <summary>
+              <span class="dharma-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="2.5" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </span>
+              <div>
+                <h3>Lịch Ăn Chay &amp; Các Kỳ Trai Giới</h3>
+                <p>Tra cứu Nhị trai · Tứ trai · Lục trai · Thập trai theo Âm lịch</p>
+              </div>
+            </summary>
+            <div class="dharma-detail">
+              <p>Ăn chay kỳ là phương tiện nuôi dưỡng lòng từ bi (trưởng dưỡng từ tâm) và hỗ trợ giữ gìn giới không sát sanh. Theo truyền thống Phật giáo Việt Nam (<em>Phật Học Phổ Thông — Bài Ăn Chay</em>), các kỳ ăn chay Âm lịch gồm:</p>
+              <div class="fasting-grid">
+                <div class="fasting-row"><strong>Nhị trai (2 ngày/tháng):</strong> Mùng 1 và Rằm (15).</div>
+                <div class="fasting-row"><strong>Tứ trai (4 ngày/tháng):</strong> Mùng 1, 14, 15 và 30 (tháng thiếu đổi sang 29).</div>
+                <div class="fasting-row"><strong>Lục trai (6 ngày/tháng):</strong> Mùng 8, 14, 15, 23, 29 và 30 (tháng thiếu: 28, 29).</div>
+                <div class="fasting-row"><strong>Thập trai (10 ngày/tháng):</strong> Mùng 1, 8, 14, 15, 18, 23, 24, 28, 29 và 30 (tháng thiếu: 27, 28, 29).</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <p class="dharma-source-note">Nguồn giáo lý chuẩn hóa theo bộ <em>Phật Học Phổ Thông</em> (HT. Thích Thiện Hoa), Kinh Tạng Nikāya / A-hàm (HT. Thích Minh Châu dịch) và tư liệu Phật học chính thống.</p>
+      </section>
+
+      <!-- ==================== 4. PHẦN 4: CHUÔNG MÕ & CHUỖI 108 HẠT ==================== -->
+      <section class="tab-panel" id="tab-chuong-mo" aria-label="Chuông mõ và tràng hạt">
+        <div class="segmented-control">
+          <button type="button" class="seg-btn active" data-tool="mala">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 2.5" />
+              <circle cx="12" cy="4.5" r="1.8" fill="currentColor" />
+            </svg>
+            <span>Tràng Hạt 108</span>
+          </button>
+          <button type="button" class="seg-btn" data-tool="mokugyo">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span>Chuông &amp; Mõ</span>
+          </button>
+        </div>
+
+        <div class="tool-pane active" id="pane-mala">
+          <div class="mala-mantra-bar">
+            <button type="button" class="mala-mantra-selector" id="btn-open-mala-mantra" title="Đổi danh hiệu Phật hoặc câu chú lần hạt">
+              <span class="mala-selector-tag">Danh hiệu</span>
+              <span class="mala-selector-name" id="mala-selected-title">Nam Mô A Di Đà Phật</span>
+              <span class="mala-selector-arrow">▾</span>
+            </button>
+          </div>
+
+          <div class="mala-stats">
+            <div class="stat-box">
+              <span class="stat-val" id="mala-current">0</span>
+              <span class="stat-lbl">Hạt hiện tại (/108)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="mala-rounds">0</span>
+              <span class="stat-lbl">Số biến (Chuỗi)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="mala-total">0</span>
+              <span class="stat-lbl">Tổng danh hiệu này</span>
+            </div>
+          </div>
+
+          <div class="mala-wheel-stage" id="btn-mala-bead" role="button" tabindex="0" aria-label="Chạm hoặc vuốt để lần hạt tràng">
+            <svg viewBox="0 0 320 320" width="300" height="300" class="mala-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="woodBeadGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#c68b53" />
+                  <stop offset="55%" stop-color="#7c4722" />
+                  <stop offset="100%" stop-color="#361c0c" />
+                </radialGradient>
+                <radialGradient id="guruBeadGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fff0bd" />
+                  <stop offset="50%" stop-color="#e0b24b" />
+                  <stop offset="100%" stop-color="#875c12" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="160" cy="160" r="126" fill="none" stroke="#8c5828" stroke-width="2" opacity="0.78" />
+              <g id="mala-beads-group"></g>
+              <polygon points="160,12 154,2 166,2" fill="var(--gold-primary)" />
+            </svg>
+
+            <div class="mala-center-info">
+              <span class="mantra-label" id="mala-center-label">Nam Mô A Di Đà Phật</span>
+              <strong class="big-counter" id="mala-big-num">0</strong>
+              <small>Chạm hoặc vuốt để lần hạt</small>
+            </div>
+          </div>
+
+          <div class="mala-actions">
+            <button type="button" class="util-btn" id="btn-mala-reset">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Đặt lại vòng này</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-open-mala-mantra-2">
+              <span>Đổi vị Phật ▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-pane" id="pane-mokugyo">
+          <div class="instrument-stage">
+            <button type="button" class="bell-pad-3d" id="btn-tap-bell">
+              <span class="pad-ripple" id="bell-ripple"></span>
+              <div class="bell-icon-3d" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+                  <path d="M16 4c-1.1 0-2 .9-2 2v1.2C10.5 8.1 8 11.2 8 15v5l-2 2v1h20v-1l-2-2v-5c0-3.8-2.5-6.9-6-7.8V6c0-1.1-.9-2-2-2Z" fill="#2c1908" />
+                  <path d="M13 25a3 3 0 0 0 6 0h-6Z" fill="#2c1908" />
+                </svg>
+              </div>
+              <div class="bell-text">
+                <strong>Thỉnh Chuông Gia Trì</strong>
+                <small>Âm thanh ngân vang thanh tịnh</small>
+              </div>
+            </button>
+
+            <button type="button" class="mokugyo-pad-3d" id="btn-tap-mokugyo">
+              <span class="pad-ripple" id="mokugyo-ripple"></span>
+              <svg viewBox="0 0 140 116" width="116" height="96" aria-hidden="true">
+                <defs>
+                  <radialGradient id="mokugyoWood" cx="38%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#d68c45" />
+                    <stop offset="55%" stop-color="#8c4319" />
+                    <stop offset="100%" stop-color="#3d1906" />
+                  </radialGradient>
+                </defs>
+                <path d="M22 68C22 36 46 18 70 18C96 18 118 36 118 66C118 90 96 102 70 102C44 102 22 90 22 68Z" fill="url(#mokugyoWood)" stroke="#e6b85c" stroke-width="2" />
+                <path d="M40 66H100" stroke="#240e03" stroke-linecap="round" stroke-width="6" />
+                <circle cx="38" cy="66" r="6" fill="#240e03" />
+                <circle cx="102" cy="66" r="6" fill="#240e03" />
+              </svg>
+              <strong>Gõ Mõ</strong>
+              <small id="mokugyo-count-label">Đã gõ: 0 nhịp</small>
+            </button>
+          </div>
+
+          <div class="auto-beat-card">
+            <div class="auto-beat-top">
+              <div>
+                <h4>Gõ Mõ Tự Động</h4>
+                <p id="bpm-display">Nhịp độ: 60 nhịp / phút (Vừa phải)</p>
+              </div>
+              <button type="button" class="btn-gold-pill" id="btn-auto-beat">Bắt đầu</button>
+            </div>
+            <input type="range" id="bpm-slider" min="30" max="120" value="60" aria-label="Tốc độ gõ mõ tự động" />
+            <div class="bpm-labels">
+              <span>Chậm (Thiền)</span>
+              <span>Vừa (Tụng kinh)</span>
+              <span>Nhanh (Niệm Phật)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG 4 TAB ==================== -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button type="button" class="nav-item active" data-target="tab-kinh">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span class="nav-text">Kinh</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-niem-kinh">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4C9.5 8.5 9.5 13 12 18C14.5 13 14.5 8.5 12 4Z" fill="rgba(228,186,88,0.2)" />
+            <path d="M12 18C7.5 15 5 11 5.5 7C8.5 8.5 10.5 12 12 18Z" />
+            <path d="M12 18C16.5 15 19 11 18.5 7C15.5 8.5 13.5 12 12 18Z" />
+            <path d="M6 20.5h12" />
+          </svg>
+        </span>
+        <span class="nav-text">Niệm Kinh</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-phap">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+        </span>
+        <span class="nav-text">Pháp</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-chuong-mo">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="7.5" stroke-dasharray="2.6 2.4" />
+            <circle cx="12" cy="5.5" r="2" fill="currentColor" />
+            <path d="M12 2v1.5" />
+          </svg>
+        </span>
+        <span class="nav-text">Chuông Mõ</span>
+      </button>
+    </nav>
+
+    <!-- ==================== NGĂN KÉO DANH SÁCH BÀI TỤNG (ĐỘNG 24+ BÀI) ==================== -->
+    <div class="sheet-backdrop hidden" id="keypad-sheet-backdrop">
+      <div class="bottom-sheet" id="keypad-bottom-sheet" role="dialog" aria-label="Danh sách bài tụng">
+        <div class="sheet-handle-bar" id="btn-close-keypad">
+          <span class="sheet-pill"></span>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <h3>Máy Niệm Phật · Chọn Bài</h3>
+            <p id="sheet-track-summary">36 bài Niệm Phật, Chú (Phạn · Hoa · Việt) &amp; Tụng Kinh</p>
+          </div>
+          <button type="button" class="icon-btn-sm" id="btn-close-keypad-x" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="sheet-filter-pills" id="track-cat-filters">
+          <button type="button" class="pill-btn active" data-tcat="all">Tất cả</button>
+          <button type="button" class="pill-btn" data-tcat="niem-phat">Niệm Phật</button>
+          <button type="button" class="pill-btn" data-tcat="chu">Chú</button>
+          <button type="button" class="pill-btn" data-tcat="tung-kinh">Tụng Kinh</button>
+        </div>
+
+        <div class="sheet-lang-pills hidden" id="chu-lang-filters" aria-label="Lọc ngôn ngữ bài chú">
+          <button type="button" class="pill-btn active" data-lang="all">Tất cả ngôn ngữ</button>
+          <button type="button" class="pill-btn" data-lang="Phạn">Tiếng Phạn</button>
+          <button type="button" class="pill-btn" data-lang="Hoa">Tiếng Hoa</button>
+          <button type="button" class="pill-btn" data-lang="Việt">Tiếng Việt</button>
+        </div>
+
+        <div class="sheet-scroll-body">
+          <div class="keypad-grid" id="keypad-grid"></div>
+
+          <h4 class="sheet-sub-title">Danh Mục Chi Tiết</h4>
+          <div class="track-list" id="track-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NGĂN KÉO HẸN GIỜ TẮT KINH ==================== -->
+    <div class="sheet-backdrop hidden" id="sleep-sheet-backdrop">
+      <div class="bottom-sheet" id="sleep-bottom-sheet" role="dialog" aria-label="Hẹn giờ tắt kinh">
+        <div class="sheet-handle-bar" id="btn-close-sleep">
+          <span class="sheet-pill"></span>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <h3>Hẹn Giờ Tắt Kinh</h3>
+            <p>Chọn nhanh theo giờ/phút hoặc tự đặt thời gian nghỉ</p>
+          </div>
+          <button type="button" class="icon-btn-sm" id="btn-close-sleep-x" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="sheet-scroll-body">
+          <div class="sleep-status-banner hidden" id="sleep-active-banner">
+            <div class="sleep-status-info">
+              <strong id="sleep-countdown-big">Còn lại: 01:00:00</strong>
+              <small id="sleep-end-clock">Tự tắt lúc 22:00</small>
+            </div>
+            <button type="button" class="btn-cancel-sleep" id="btn-cancel-sleep">Hủy hẹn</button>
+          </div>
+
+          <h4 class="sheet-sub-title">Chọn Nhanh</h4>
+          <div class="sleep-preset-grid" id="sleep-preset-grid">
+            <button type="button" class="sleep-preset-btn" data-sleep-min="15">15 phút</button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="30">30 phút</button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="45">45 phút</button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="60">1 giờ<small>60 phút</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="90">1 giờ 30p<small>90 phút</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="120">2 giờ<small>120 phút</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="180">3 giờ<small>180 phút</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="240">4 giờ<small>240 phút</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="360">6 giờ<small>360 phút</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="480">8 giờ<small>Qua đêm</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-mode="end-of-track">Hết bài này<small>Tự dừng</small></button>
+            <button type="button" class="sleep-preset-btn" data-sleep-min="0">Tắt hẹn giờ<small>Phát 24/24</small></button>
+          </div>
+
+          <div class="sleep-custom-card">
+            <h4 class="sheet-sub-title" style="margin-bottom: 2px;">Tùy Chỉnh Giờ &amp; Phút</h4>
+            <div class="sleep-custom-row">
+              <div class="stepper-box">
+                <span class="stepper-label">Số Giờ (0 – 12)</span>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" id="btn-sleep-hr-dec" aria-label="Giảm giờ">−</button>
+                  <span class="stepper-val" id="sleep-custom-hr">1</span>
+                  <button type="button" class="stepper-btn" id="btn-sleep-hr-inc" aria-label="Tăng giờ">+</button>
+                </div>
+              </div>
+              <div class="stepper-box">
+                <span class="stepper-label">Số Phút (00 – 55)</span>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" id="btn-sleep-min-dec" aria-label="Giảm phút">−</button>
+                  <span class="stepper-val" id="sleep-custom-min">00</span>
+                  <button type="button" class="stepper-btn" id="btn-sleep-min-inc" aria-label="Tăng phút">+</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn-gold-pill btn-apply-sleep" id="btn-apply-custom-sleep">Đặt Hẹn Giờ Tắt (1 giờ)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NGĂN KÉO CHỌN DANH HIỆU PHẬT / CÂU CHÚ TRÀNG HẠT ==================== -->
+    <div class="sheet-backdrop hidden" id="mala-sheet-backdrop">
+      <div class="bottom-sheet" id="mala-bottom-sheet" role="dialog" aria-label="Chọn danh hiệu niệm Phật">
+        <div class="sheet-handle-bar" id="btn-close-mala-sheet">
+          <span class="sheet-pill"></span>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <h3>Danh Hiệu Niệm Phật · Trì Chú</h3>
+            <p id="mala-sheet-total-all">Tổng tất cả danh hiệu: 0 hạt</p>
+          </div>
+          <button type="button" class="icon-btn-sm" id="btn-close-mala-sheet-x" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="sheet-filter-pills" id="mala-cat-filters">
+          <button type="button" class="pill-btn active" data-mcat="all">Tất cả</button>
+          <button type="button" class="pill-btn" data-mcat="phat-bo-tat">Phật &amp; Bồ Tát</button>
+          <button type="button" class="pill-btn" data-mcat="than-chu">Thần Chú</button>
+          <button type="button" class="pill-btn" data-mcat="custom">Tự thêm</button>
+        </div>
+
+        <div class="sheet-scroll-body">
+          <div class="mala-mantra-list" id="mala-mantra-list"></div>
+
+          <div class="mala-custom-box">
+            <h4 class="sheet-sub-title" style="margin-bottom: 2px;">Thêm Danh Hiệu / Câu Niệm Riêng</h4>
+            <div class="mala-custom-input-row">
+              <input type="text" id="input-custom-mantra" class="mala-custom-input" maxlength="80" placeholder="Ví dụ: Nam Mô Phật Mẫu Chuẩn Đề..." aria-label="Nhập danh hiệu hoặc câu chú mới" />
+              <button type="button" class="btn-gold-pill" id="btn-add-custom-mantra">Chọn</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== LỚP KHÓA MÀN HÌNH ==================== -->
+    <div class="lock-overlay hidden" id="lock-overlay">
+      <div class="lock-box">
+        <div class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2.5" fill="rgba(228,186,88,0.16)" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            <circle cx="12" cy="16" r="1.4" fill="currentColor" />
+          </svg>
+        </div>
+        <h3>Màn Hình Đã Khóa</h3>
+        <p>Đang phát kinh nền liên tục, chống chạm nhầm phím</p>
+        <button type="button" class="btn-unlock" id="btn-unlock-screen">Bấm 2 lần để mở khóa</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KIẾN TRÚC TẢI RỜI TỪNG QUYỂN & MP3 OFFLINE 100% -->
+  <script src="sutras_catalog.js"></script>
+  <script src="audio_catalog.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const btnFs = document.getElementById('btn-fullscreen');
+      if (!btnFs) return;
+      const canFs = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+      if (!canFs) {
+        btnFs.style.display = 'none';
+        return;
+      }
+      btnFs.addEventListener('click', () => {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!isFs) {
+          const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          if (req) req.call(document.documentElement).catch?.(() => {});
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) exit.call(document).catch?.(() => {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

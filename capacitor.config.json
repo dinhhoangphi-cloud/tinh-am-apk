@@ -1,0 +1,23 @@
+{
+  "appId": "vn.tinham.mayphatkinh",
+  "appName": "Tịnh Âm",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#110d0b",
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#110d0b",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#110d0b"
+    }
+  }
+}
