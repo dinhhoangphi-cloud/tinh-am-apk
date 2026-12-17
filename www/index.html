@@ -593,10 +593,10 @@
         <div class="lich-card lich-month-card">
           <div class="lich-month-header">
             <button type="button" class="lich-nav-btn" id="btn-lich-prev-month" aria-label="Tháng trước">‹</button>
-            <div class="lich-month-title-wrap">
+            <button type="button" class="lich-month-title-wrap lich-month-picker-trigger" id="btn-lich-pick-month" title="Chạm để xoay chọn nhanh tháng và năm">
               <h2 class="lich-month-title" id="lich-month-title">Tháng 12 · 2026</h2>
               <p class="lich-month-lunar-sub" id="lich-month-lunar-sub">Tháng 10 – 11 ÂL · Năm Bính Ngọ</p>
-            </div>
+            </button>
             <button type="button" class="lich-nav-btn" id="btn-lich-next-month" aria-label="Tháng sau">›</button>
             <button type="button" class="lich-today-pill" id="btn-lich-today">Hôm nay</button>
           </div>
@@ -698,16 +698,25 @@
 
           <div class="lich-conv-inputs">
             <div class="lich-conv-field">
-              <label for="conv-day">Ngày</label>
-              <select id="conv-day" aria-label="Chọn ngày"></select>
+              <span class="lich-conv-lbl">Ngày</span>
+              <button type="button" class="lich-wheel-trigger" id="btn-conv-pick-day" data-wheel-focus="day" aria-label="Xoay chọn ngày">
+                <span class="lich-wt-val" id="conv-day-disp">17</span>
+                <span class="lich-wt-chevron" aria-hidden="true">⌄</span>
+              </button>
             </div>
             <div class="lich-conv-field">
-              <label for="conv-month">Tháng</label>
-              <select id="conv-month" aria-label="Chọn tháng"></select>
+              <span class="lich-conv-lbl">Tháng</span>
+              <button type="button" class="lich-wheel-trigger" id="btn-conv-pick-month" data-wheel-focus="month" aria-label="Xoay chọn tháng">
+                <span class="lich-wt-val" id="conv-month-disp">12</span>
+                <span class="lich-wt-chevron" aria-hidden="true">⌄</span>
+              </button>
             </div>
             <div class="lich-conv-field">
-              <label for="conv-year">Năm</label>
-              <input type="number" id="conv-year" min="1900" max="2100" inputmode="numeric" value="2026" aria-label="Nhập năm" />
+              <span class="lich-conv-lbl">Năm</span>
+              <button type="button" class="lich-wheel-trigger" id="btn-conv-pick-year" data-wheel-focus="year" aria-label="Xoay chọn năm">
+                <span class="lich-wt-val" id="conv-year-disp">2026</span>
+                <span class="lich-wt-chevron" aria-hidden="true">⌄</span>
+              </button>
             </div>
           </div>
 
@@ -1175,6 +1184,51 @@
 
           <button type="button" class="mala-helper-btn" id="btn-app-fs-reset" style="width:100%; margin-bottom:10px;">Khôi phục cỡ chữ chuẩn (15.8 px)</button>
           <button type="button" class="btn-gold-pill btn-apply-sleep" id="btn-done-fontsize">Xong</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NGĂN KÉO BÁNH XE CHỌN NGÀY KIỂU iPHONE (WHEEL PICKER) ==================== -->
+    <div class="sheet-backdrop hidden" id="datewheel-sheet-backdrop">
+      <div class="bottom-sheet datewheel-sheet" id="datewheel-bottom-sheet" role="dialog" aria-label="Chọn ngày tháng năm">
+        <div class="sheet-handle-bar" id="btn-close-datewheel">
+          <span class="sheet-pill"></span>
+        </div>
+
+        <div class="dw-toolbar">
+          <button type="button" class="dw-action-btn" id="btn-dw-cancel">Hủy</button>
+          <div class="dw-title-group">
+            <h3 id="dw-title">Chọn Ngày Dương Lịch</h3>
+            <p id="dw-preview-text">17 / 12 / 2026</p>
+          </div>
+          <button type="button" class="dw-action-btn primary" id="btn-dw-done">Chọn</button>
+        </div>
+
+        <div class="dw-col-headers" id="dw-col-headers">
+          <span id="dw-hdr-day">Ngày</span>
+          <span>Tháng</span>
+          <span>Năm</span>
+        </div>
+
+        <div class="dw-wheel-stage" id="dw-wheel-stage">
+          <div class="dw-selection-band" aria-hidden="true"></div>
+          <div class="dw-wheel-cols" id="dw-wheel-cols">
+            <div class="dw-wheel-col" id="dw-col-day" role="listbox" aria-label="Cuộn chọn ngày"></div>
+            <div class="dw-wheel-col" id="dw-col-month" role="listbox" aria-label="Cuộn chọn tháng"></div>
+            <div class="dw-wheel-col" id="dw-col-year" role="listbox" aria-label="Cuộn chọn năm"></div>
+          </div>
+          <div class="dw-fade-top" aria-hidden="true"></div>
+          <div class="dw-fade-bottom" aria-hidden="true"></div>
+        </div>
+
+        <label class="lich-leap-check dw-leap-check hidden" id="dw-leap-wrap">
+          <input type="checkbox" id="dw-is-leap" />
+          <span id="dw-leap-label">Tháng nhuận</span>
+        </label>
+
+        <div class="dw-footer-bar">
+          <button type="button" class="dw-today-btn" id="btn-dw-today">Về hôm nay</button>
+          <button type="button" class="btn-gold-pill dw-confirm-btn" id="btn-dw-confirm">Xác Nhận Ngày Này</button>
         </div>
       </div>
     </div>

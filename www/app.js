@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.2 Tùy Chỉnh Cỡ Chữ Toàn App (Chuẩn Om Mani) & Tab Lịch Âm Dương Phật Giáo)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.3 Bánh Xe Chọn Ngày Kiểu iPhone (Wheel Picker) Đồng Bộ Tông Vàng Cổ)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -705,6 +705,7 @@
     lichViewMonth: new Date().getMonth() + 1,
     lichSelectedSolar: { day: new Date().getDate(), month: new Date().getMonth() + 1, year: new Date().getFullYear() },
     convMode: 's2l',
+    convDate: { day: new Date().getDate(), month: new Date().getMonth() + 1, year: new Date().getFullYear(), leap: false },
     lastConvJumpSolar: null,
     fontSize: parseInt(localStorage.getItem('tinh_am_font_size') || '19', 10),
     activeSutraId: validInitialSutra,
@@ -1073,7 +1074,8 @@
       (sleepBackdrop && !sleepBackdrop.classList.contains('hidden')) ||
       (malaSheetBackdrop && !malaSheetBackdrop.classList.contains('hidden')) ||
       (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden')) ||
-      (fontsizeBackdrop && !fontsizeBackdrop.classList.contains('hidden'))
+      (fontsizeBackdrop && !fontsizeBackdrop.classList.contains('hidden')) ||
+      (datewheelBackdrop && !datewheelBackdrop.classList.contains('hidden'))
     ) {
       swipeIgnore = true;
       return;
@@ -4136,10 +4138,10 @@
     copyTextWithFeedback(`${body}\n${zp.author}\n(Tịnh Âm)`, e.currentTarget);
   });
 
-  // --- CÔNG CỤ ĐỔI NGÀY ÂM <-> DƯƠNG ---
-  const convDayEl = document.getElementById('conv-day');
-  const convMonthEl = document.getElementById('conv-month');
-  const convYearEl = document.getElementById('conv-year');
+  // --- CÔNG CỤ ĐỔI NGÀY ÂM <-> DƯƠNG & BÁNH XE CUỘN KIỂU iPHONE (WHEEL PICKER) ---
+  const convDayDispEl = document.getElementById('conv-day-disp');
+  const convMonthDispEl = document.getElementById('conv-month-disp');
+  const convYearDispEl = document.getElementById('conv-year-disp');
   const convLeapWrap = document.getElementById('conv-leap-wrap');
   const convIsLeapEl = document.getElementById('conv-is-leap');
   const convLeapLabelEl = document.getElementById('conv-leap-label');
@@ -4148,36 +4150,62 @@
   const convResMetaEl = document.getElementById('lich-conv-res-meta');
   const btnConvJump = document.getElementById('btn-conv-jump-cal');
 
-  function populateConvSelectors() {
-    if (convDayEl && !convDayEl.options.length) {
-      for (let d = 1; d <= 31; d++) {
-        const opt = document.createElement('option');
-        opt.value = String(d);
-        opt.textContent = pad2(d);
-        convDayEl.appendChild(opt);
-      }
+  const datewheelBackdrop = document.getElementById('datewheel-sheet-backdrop');
+  const dwTitleEl = document.getElementById('dw-title');
+  const dwPreviewEl = document.getElementById('dw-preview-text');
+  const dwColHeadersEl = document.getElementById('dw-col-headers');
+  const dwHdrDayEl = document.getElementById('dw-hdr-day');
+  const dwWheelColsEl = document.getElementById('dw-wheel-cols');
+  const dwColDay = document.getElementById('dw-col-day');
+  const dwColMonth = document.getElementById('dw-col-month');
+  const dwColYear = document.getElementById('dw-col-year');
+  const dwLeapWrap = document.getElementById('dw-leap-wrap');
+  const dwIsLeapEl = document.getElementById('dw-is-leap');
+  const dwLeapLabelEl = document.getElementById('dw-leap-label');
+  const dwConfirmBtn = document.getElementById('btn-dw-confirm');
+
+  const DW_ITEM_H = 44;
+  const DW_MIN_YEAR = 1900;
+  const DW_MAX_YEAR = 2100;
+
+  const dwState = {
+    purpose: 'conv', // 'conv' | 'cal-month'
+    calendarType: 'solar', // 'solar' | 'lunar'
+    day: new Date().getDate(),
+    month: new Date().getMonth() + 1,
+    year: new Date().getFullYear(),
+    leap: false,
+    dayCount: 31
+  };
+
+  function getMaxDaysForWheel(calType, month, year, isLeap) {
+    if (calType === 'solar') {
+      return new Date(year, month, 0).getDate();
     }
-    if (convMonthEl && !convMonthEl.options.length) {
-      for (let m = 1; m <= 12; m++) {
-        const opt = document.createElement('option');
-        opt.value = String(m);
-        opt.textContent = `Tháng ${pad2(m)}`;
-        convMonthEl.appendChild(opt);
-      }
+    // Tính chính xác số ngày thực tế (29 hay 30) của tháng Âm lịch
+    const probe = VN_LUNAR.lunarToSolar(1, month, year, Boolean(isLeap), 7);
+    if (probe && !probe.error && probe.monthDays) return probe.monthDays;
+    return 30;
+  }
+
+  function updateConvDisplayButtons() {
+    const cd = state.convDate;
+    if (convDayDispEl) convDayDispEl.textContent = pad2(cd.day);
+    if (convMonthDispEl) {
+      convMonthDispEl.textContent = (state.convMode === 'l2s' && cd.leap)
+        ? `${pad2(cd.month)}N`
+        : pad2(cd.month);
     }
-    const now = new Date();
-    if (convDayEl) convDayEl.value = String(now.getDate());
-    if (convMonthEl) convMonthEl.value = String(now.getMonth() + 1);
-    if (convYearEl) convYearEl.value = String(now.getFullYear());
+    if (convYearDispEl) convYearDispEl.textContent = String(cd.year);
     updateConvLeapHint();
   }
 
   function updateConvLeapHint() {
-    if (!convLeapWrap || !convYearEl) return;
+    if (!convLeapWrap) return;
     const isL2S = state.convMode === 'l2s';
     convLeapWrap.classList.toggle('hidden', !isL2S);
     if (!isL2S) return;
-    const yr = clampInt(convYearEl.value, 1900, 2100);
+    const yr = clampInt(state.convDate.year, DW_MIN_YEAR, DW_MAX_YEAR);
     const leapM = VN_LUNAR.getLeapMonthOfYear(yr, 7);
     if (convLeapLabelEl) {
       if (leapM > 0) {
@@ -4186,7 +4214,299 @@
         convLeapLabelEl.textContent = `Tháng nhuận (Năm ${yr} ÂL không có tháng nhuận)`;
       }
     }
-    if (convIsLeapEl && leapM === 0) convIsLeapEl.checked = false;
+    if (leapM === 0 || state.convDate.month !== leapM) {
+      state.convDate.leap = false;
+    }
+    if (convIsLeapEl) {
+      convIsLeapEl.checked = Boolean(state.convDate.leap);
+      convIsLeapEl.disabled = leapM === 0;
+    }
+  }
+
+  convIsLeapEl?.addEventListener('change', () => {
+    const yr = state.convDate.year;
+    const leapM = VN_LUNAR.getLeapMonthOfYear(yr, 7);
+    if (convIsLeapEl.checked && leapM > 0) {
+      state.convDate.month = leapM;
+      state.convDate.leap = true;
+    } else {
+      state.convDate.leap = false;
+    }
+    const maxD = getMaxDaysForWheel('lunar', state.convDate.month, state.convDate.year, state.convDate.leap);
+    if (state.convDate.day > maxD) state.convDate.day = maxD;
+    updateConvDisplayButtons();
+    triggerHaptic(12);
+  });
+
+  function buildWheelColumn(colEl, items, onPickVal) {
+    if (!colEl) return;
+    colEl.innerHTML = items.map((it, idx) =>
+      `<div class="dw-item" role="option" data-idx="${idx}" data-val="${it.val}">${escapeHtml(it.label)}</div>`
+    ).join('');
+    colEl.querySelectorAll('.dw-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.getAttribute('data-idx'), 10);
+        const val = parseInt(el.getAttribute('data-val'), 10);
+        colEl.scrollTo({ top: idx * DW_ITEM_H, behavior: 'smooth' });
+        onPickVal(val, idx);
+      });
+    });
+  }
+
+  function highlightWheelColumn(colEl, activeIdx) {
+    if (!colEl) return;
+    const children = colEl.children;
+    for (let i = 0; i < children.length; i++) {
+      const dist = Math.abs(i - activeIdx);
+      children[i].classList.toggle('is-selected', dist === 0);
+      children[i].classList.toggle('is-near', dist === 1);
+    }
+  }
+
+  function scrollWheelToIndex(colEl, idx, smooth = false) {
+    if (!colEl) return;
+    const targetTop = Math.max(0, idx) * DW_ITEM_H;
+    colEl.dataset.suppress = '1';
+    colEl.scrollTo({ top: targetTop, behavior: smooth ? 'smooth' : 'auto' });
+    highlightWheelColumn(colEl, idx);
+    if (colEl._supTimer) clearTimeout(colEl._supTimer);
+    colEl._supTimer = setTimeout(() => {
+      colEl.dataset.suppress = '0';
+      colEl._supTimer = null;
+    }, smooth ? 260 : 70);
+  }
+
+  function updateDateWheelPreview() {
+    if (dwState.purpose === 'cal-month') {
+      if (dwTitleEl) dwTitleEl.textContent = 'Chọn Tháng & Năm Xem Lịch';
+      if (dwPreviewEl) dwPreviewEl.textContent = `Tháng ${pad2(dwState.month)} / ${dwState.year} (Dương lịch)`;
+      dwLeapWrap?.classList.add('hidden');
+      if (dwConfirmBtn) dwConfirmBtn.textContent = `Xem Tháng ${pad2(dwState.month)}/${dwState.year}`;
+      return;
+    }
+
+    const isLunar = dwState.calendarType === 'lunar';
+    if (dwTitleEl) dwTitleEl.textContent = isLunar ? 'Chọn Ngày Âm Lịch' : 'Chọn Ngày Dương Lịch';
+    if (dwLeapWrap) {
+      if (isLunar) {
+        const leapM = VN_LUNAR.getLeapMonthOfYear(dwState.year, 7);
+        if (leapM > 0 && dwState.month === leapM) {
+          dwLeapWrap.classList.remove('hidden');
+          if (dwLeapLabelEl) dwLeapLabelEl.textContent = `Chọn Tháng ${pad2(leapM)} Nhuận năm ${dwState.year} ÂL`;
+          if (dwIsLeapEl) dwIsLeapEl.checked = Boolean(dwState.leap);
+        } else {
+          dwState.leap = false;
+          if (dwIsLeapEl) dwIsLeapEl.checked = false;
+          dwLeapWrap.classList.add('hidden');
+        }
+      } else {
+        dwState.leap = false;
+        dwLeapWrap.classList.add('hidden');
+      }
+    }
+    if (dwPreviewEl) {
+      const tag = isLunar ? 'Âm lịch' : 'Dương lịch';
+      const mText = (isLunar && dwState.leap) ? `${pad2(dwState.month)} Nhuận` : pad2(dwState.month);
+      dwPreviewEl.textContent = `${tag} · Ngày ${pad2(dwState.day)} / Tháng ${mText} / ${dwState.year}`;
+    }
+    if (dwConfirmBtn) dwConfirmBtn.textContent = 'Xác Nhận & Chuyển Đổi';
+  }
+
+  function rebuildDayWheelIfNeeded() {
+    if (dwState.purpose !== 'conv') return;
+    const maxD = getMaxDaysForWheel(dwState.calendarType, dwState.month, dwState.year, dwState.leap);
+    if (maxD !== dwState.dayCount || !dwColDay?.children.length) {
+      dwState.dayCount = maxD;
+      const dayItems = [];
+      for (let d = 1; d <= maxD; d++) dayItems.push({ val: d, label: pad2(d) });
+      buildWheelColumn(dwColDay, dayItems, (val, idx) => {
+        dwState.day = val;
+        highlightWheelColumn(dwColDay, idx);
+        updateDateWheelPreview();
+        triggerHaptic(8);
+      });
+    }
+    if (dwState.day > maxD) dwState.day = maxD;
+    scrollWheelToIndex(dwColDay, dwState.day - 1, false);
+  }
+
+  function initStaticDateWheelCols() {
+    if (dwColMonth && !dwColMonth.children.length) {
+      const mItems = [];
+      for (let m = 1; m <= 12; m++) mItems.push({ val: m, label: `Th.${pad2(m)}` });
+      buildWheelColumn(dwColMonth, mItems, (val, idx) => {
+        dwState.month = val;
+        highlightWheelColumn(dwColMonth, idx);
+        updateDateWheelPreview();
+        rebuildDayWheelIfNeeded();
+        triggerHaptic(8);
+      });
+    }
+    if (dwColYear && !dwColYear.children.length) {
+      const yItems = [];
+      for (let y = DW_MIN_YEAR; y <= DW_MAX_YEAR; y++) yItems.push({ val: y, label: String(y) });
+      buildWheelColumn(dwColYear, yItems, (val, idx) => {
+        dwState.year = val;
+        highlightWheelColumn(dwColYear, idx);
+        updateDateWheelPreview();
+        rebuildDayWheelIfNeeded();
+        triggerHaptic(8);
+      });
+    }
+  }
+
+  function attachWheelScrollListener(colEl, getMinVal, onIndexChanged) {
+    if (!colEl) return;
+    let lastIdx = -1;
+    let snapTimer = null;
+    colEl.addEventListener('scroll', () => {
+      if (colEl.dataset.suppress === '1') return;
+      const maxIdx = Math.max(0, colEl.children.length - 1);
+      const idx = Math.min(maxIdx, Math.max(0, Math.round(colEl.scrollTop / DW_ITEM_H)));
+      if (idx !== lastIdx) {
+        lastIdx = idx;
+        highlightWheelColumn(colEl, idx);
+        onIndexChanged(getMinVal() + idx, idx);
+        triggerHaptic(7);
+      }
+      if (snapTimer) clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => {
+        const finalIdx = Math.min(maxIdx, Math.max(0, Math.round(colEl.scrollTop / DW_ITEM_H)));
+        if (Math.abs(colEl.scrollTop - finalIdx * DW_ITEM_H) > 1) {
+          colEl.scrollTo({ top: finalIdx * DW_ITEM_H, behavior: 'smooth' });
+        }
+      }, 110);
+    }, { passive: true });
+  }
+
+  attachWheelScrollListener(dwColDay, () => 1, val => {
+    dwState.day = val;
+    updateDateWheelPreview();
+  });
+  attachWheelScrollListener(dwColMonth, () => 1, val => {
+    dwState.month = val;
+    updateDateWheelPreview();
+    rebuildDayWheelIfNeeded();
+  });
+  attachWheelScrollListener(dwColYear, () => DW_MIN_YEAR, val => {
+    dwState.year = val;
+    updateDateWheelPreview();
+    rebuildDayWheelIfNeeded();
+  });
+
+  dwIsLeapEl?.addEventListener('change', () => {
+    dwState.leap = Boolean(dwIsLeapEl.checked);
+    updateDateWheelPreview();
+    rebuildDayWheelIfNeeded();
+    triggerHaptic(10);
+  });
+
+  function openDateWheel(purpose = 'conv') {
+    initStaticDateWheelCols();
+    dwState.purpose = purpose;
+
+    const isTwoCol = purpose === 'cal-month';
+    dwColHeadersEl?.classList.toggle('two-cols', isTwoCol);
+    dwWheelColsEl?.classList.toggle('two-cols', isTwoCol);
+    dwHdrDayEl?.classList.toggle('hidden', isTwoCol);
+    dwColDay?.classList.toggle('hidden', isTwoCol);
+
+    if (isTwoCol) {
+      dwState.calendarType = 'solar';
+      dwState.day = 1;
+      dwState.month = state.lichViewMonth;
+      dwState.year = state.lichViewYear;
+      dwState.leap = false;
+    } else {
+      dwState.calendarType = state.convMode === 'l2s' ? 'lunar' : 'solar';
+      dwState.day = state.convDate.day;
+      dwState.month = state.convDate.month;
+      dwState.year = state.convDate.year;
+      dwState.leap = Boolean(state.convDate.leap);
+    }
+
+    dwState.dayCount = -1; // Ép dựng lại danh sách ngày chuẩn theo tháng/năm hiện tại
+    datewheelBackdrop?.classList.remove('hidden');
+    triggerHaptic(14);
+
+    requestAnimationFrame(() => {
+      updateDateWheelPreview();
+      if (!isTwoCol) rebuildDayWheelIfNeeded();
+      scrollWheelToIndex(dwColMonth, dwState.month - 1, false);
+      scrollWheelToIndex(dwColYear, dwState.year - DW_MIN_YEAR, false);
+    });
+  }
+
+  function closeDateWheel() {
+    datewheelBackdrop?.classList.add('hidden');
+  }
+
+  function confirmDateWheel() {
+    triggerHaptic(18);
+    if (dwState.purpose === 'cal-month') {
+      state.lichViewMonth = dwState.month;
+      state.lichViewYear = dwState.year;
+      const maxD = new Date(dwState.year, dwState.month, 0).getDate();
+      const targetDay = Math.min(state.lichSelectedSolar.day || 1, maxD);
+      state.lichSelectedSolar = { day: targetDay, month: dwState.month, year: dwState.year };
+      renderLichMonthGrid();
+      renderLichSelectedDetail(targetDay, dwState.month, dwState.year);
+      closeDateWheel();
+      return;
+    }
+
+    state.convDate = {
+      day: dwState.day,
+      month: dwState.month,
+      year: dwState.year,
+      leap: dwState.calendarType === 'lunar' ? Boolean(dwState.leap) : false
+    };
+    updateConvDisplayButtons();
+    closeDateWheel();
+    runDateConversion();
+  }
+
+  document.getElementById('btn-lich-pick-month')?.addEventListener('click', () => openDateWheel('cal-month'));
+  document.getElementById('btn-conv-pick-day')?.addEventListener('click', () => openDateWheel('conv'));
+  document.getElementById('btn-conv-pick-month')?.addEventListener('click', () => openDateWheel('conv'));
+  document.getElementById('btn-conv-pick-year')?.addEventListener('click', () => openDateWheel('conv'));
+
+  document.getElementById('btn-close-datewheel')?.addEventListener('click', closeDateWheel);
+  document.getElementById('btn-dw-cancel')?.addEventListener('click', closeDateWheel);
+  document.getElementById('btn-dw-done')?.addEventListener('click', confirmDateWheel);
+  document.getElementById('btn-dw-confirm')?.addEventListener('click', confirmDateWheel);
+  datewheelBackdrop?.addEventListener('click', e => { if (e.target === datewheelBackdrop) closeDateWheel(); });
+
+  document.getElementById('btn-dw-today')?.addEventListener('click', () => {
+    const now = new Date();
+    triggerHaptic(14);
+    if (dwState.purpose === 'conv' && dwState.calendarType === 'lunar') {
+      const lun = VN_LUNAR.solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear(), 7);
+      dwState.day = lun.day;
+      dwState.month = lun.month;
+      dwState.year = lun.year;
+      dwState.leap = Boolean(lun.leap);
+    } else {
+      dwState.day = now.getDate();
+      dwState.month = now.getMonth() + 1;
+      dwState.year = now.getFullYear();
+      dwState.leap = false;
+    }
+    updateDateWheelPreview();
+    if (dwState.purpose === 'conv') rebuildDayWheelIfNeeded();
+    scrollWheelToIndex(dwColMonth, dwState.month - 1, true);
+    scrollWheelToIndex(dwColYear, dwState.year - DW_MIN_YEAR, true);
+  });
+
+  function populateConvSelectors() {
+    const now = new Date();
+    state.convDate = {
+      day: now.getDate(),
+      month: now.getMonth() + 1,
+      year: now.getFullYear(),
+      leap: false
+    };
+    updateConvDisplayButtons();
   }
 
   document.querySelectorAll('#lich-conv-mode-tabs .lich-conv-tab').forEach(btn => {
@@ -4195,38 +4515,29 @@
       state.convMode = mode;
       document.querySelectorAll('#lich-conv-mode-tabs .lich-conv-tab').forEach(b => b.classList.toggle('active', b === btn));
       triggerHaptic(12);
+      const now = new Date();
       if (mode === 'l2s') {
-        const now = new Date();
         const lun = VN_LUNAR.solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear(), 7);
-        if (convDayEl) convDayEl.value = String(lun.day);
-        if (convMonthEl) convMonthEl.value = String(lun.month);
-        if (convYearEl) convYearEl.value = String(lun.year);
-        if (convIsLeapEl) convIsLeapEl.checked = Boolean(lun.leap);
+        state.convDate = { day: lun.day, month: lun.month, year: lun.year, leap: Boolean(lun.leap) };
       } else {
-        const now = new Date();
-        if (convDayEl) convDayEl.value = String(now.getDate());
-        if (convMonthEl) convMonthEl.value = String(now.getMonth() + 1);
-        if (convYearEl) convYearEl.value = String(now.getFullYear());
+        state.convDate = { day: now.getDate(), month: now.getMonth() + 1, year: now.getFullYear(), leap: false };
       }
-      updateConvLeapHint();
+      updateConvDisplayButtons();
       convResultBox?.classList.add('hidden');
     });
   });
 
-  convYearEl?.addEventListener('input', updateConvLeapHint);
-
   function runDateConversion() {
-    const d = clampInt(convDayEl?.value, 1, 31);
-    const m = clampInt(convMonthEl?.value, 1, 12);
-    const y = clampInt(convYearEl?.value, 1900, 2100);
-    if (convYearEl) convYearEl.value = String(y);
+    const d = clampInt(state.convDate.day, 1, 31);
+    const m = clampInt(state.convDate.month, 1, 12);
+    const y = clampInt(state.convDate.year, DW_MIN_YEAR, DW_MAX_YEAR);
     triggerHaptic(16);
 
     if (state.convMode === 's2l') {
       const maxSolarD = new Date(y, m, 0).getDate();
       if (d > maxSolarD) {
         if (convResMainEl) convResMainEl.textContent = `Tháng ${pad2(m)}/${y} Dương lịch chỉ có ${maxSolarD} ngày.`;
-        if (convResMetaEl) convResMetaEl.textContent = 'Vui lòng chọn lại ngày hợp lệ.';
+        if (convResMetaEl) convResMetaEl.textContent = 'Vui lòng xoay chọn lại ngày hợp lệ.';
         btnConvJump?.classList.add('hidden');
         convResultBox?.classList.remove('hidden');
         return;
@@ -4242,7 +4553,7 @@
       btnConvJump?.classList.remove('hidden');
       convResultBox?.classList.remove('hidden');
     } else {
-      const isLeap = Boolean(convIsLeapEl?.checked);
+      const isLeap = Boolean(state.convDate.leap);
       const res = VN_LUNAR.lunarToSolar(d, m, y, isLeap, 7);
       if (!res || res.error) {
         if (convResMainEl) convResMainEl.textContent = (res && res.error) || 'Không tìm thấy ngày Âm lịch tương ứng.';
@@ -4345,6 +4656,7 @@
         });
         CapApp.addListener('backButton', () => {
           if (lockOverlay && !lockOverlay.classList.contains('hidden')) return;
+          if (datewheelBackdrop && !datewheelBackdrop.classList.contains('hidden')) { closeDateWheel(); return; }
           if (fontsizeBackdrop && !fontsizeBackdrop.classList.contains('hidden')) { closeFontsizeSheet(); return; }
           if (malaEditBackdrop && !malaEditBackdrop.classList.contains('hidden')) { closeMalaEditSheet(); return; }
           if (keypadBackdrop && !keypadBackdrop.classList.contains('hidden')) { closeKeypadSheet(); return; }
