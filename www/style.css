@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.5 Bánh Xe Chọn Ngày Kiểu iPhone (Wheel Picker) Đồng Bộ Tông Vàng Cổ)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.6 Khóa Thanh Đọc Kinh Không Rớt Chữ Chuông, Bánh Xe iPhone Vật Lý 120Hz & Mõ Vang Chùa)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -3227,4 +3227,133 @@ html[data-theme="light"] .dw-fade-bottom {
 .dw-confirm-btn {
   flex: 1;
   padding: 10px 16px;
+}
+
+/* ==================== v3.6: SỬA THANH ĐỌC KINH (CHỐNG RỚT CHỮ CHUÔNG) & BÁNH XE VẬT LÝ 120Hz ==================== */
+
+/* 1. Khóa kích thước chuẩn px cho thanh công cụ đọc kinh — không bị phình tràn khi tăng cỡ chữ toàn App (Aa) */
+.reader-floating-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+.reader-floating-bar .btn-back {
+  font-size: 13px;
+  line-height: 1.15;
+  padding: 5px 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.reader-floating-bar .toc-count-badge {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  flex-shrink: 0;
+}
+.reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3.5px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.reader-controls::-webkit-scrollbar {
+  display: none;
+}
+.reader-controls .ctrl-chip {
+  font-size: 12px;
+  line-height: 1.15;
+  padding: 5.5px 7.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .reader-floating-bar {
+    padding: 5.5px 7px;
+    gap: 3px;
+  }
+  .reader-floating-bar .btn-back {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .reader-controls {
+    gap: 3px;
+  }
+  .reader-controls .ctrl-chip {
+    font-size: 11.5px;
+    padding: 5px 6.5px;
+  }
+}
+
+/* Giữ 5 tab thanh điều hướng đáy luôn gọn gàng ngay cả khi tăng Aa lên 21px */
+.bottom-nav .nav-text {
+  font-size: clamp(10.5px, 0.7rem, 12.5px);
+}
+.dw-action-btn {
+  font-size: clamp(12.5px, 0.82rem, 14.5px);
+}
+.dw-today-btn,
+.dw-confirm-btn {
+  font-size: clamp(12.5px, 0.82rem, 14.5px);
+}
+
+/* 2. Bánh xe chọn ngày kiểu iPhone: Động cơ quán tính GPU translate3d 120Hz (bỏ hoàn toàn scroll-snap bị rít trên Android) */
+.dw-wheel-stage {
+  height: 220px;
+  perspective: 900px;
+  touch-action: none;
+}
+.dw-wheel-col {
+  position: relative;
+  height: 100%;
+  overflow: hidden !important;
+  scroll-snap-type: none !important;
+  padding: 0 !important;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dw-wheel-col:active {
+  cursor: grabbing;
+}
+.dw-track {
+  position: absolute;
+  top: 88px; /* 2 dòng đệm trên (2 x 44px) để dòng index 0 nằm chính giữa thanh chọn */
+  left: 0;
+  right: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.dw-item {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: none;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  opacity: 0.36;
+  transform: scale(0.88);
+  transition: color 0.12s ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dw-item.is-selected {
+  color: var(--gold-bright);
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 1;
+}
+html[data-theme="light"] .dw-item.is-selected {
+  color: #6b4506;
 }

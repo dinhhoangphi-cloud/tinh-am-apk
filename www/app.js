@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.3 Bánh Xe Chọn Ngày Kiểu iPhone (Wheel Picker) Đồng Bộ Tông Vàng Cổ)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.4 Khóa Thanh Đọc Kinh, Bánh Xe iPhone Vật Lý 120Hz & Mõ Gỗ Mít Vang Chùa)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -755,22 +755,40 @@
 
   let audioCtx = null;
   let masterOut = null;
+  let templeReverbNode = null;
   let woodNoiseBuffer = null;
+
+  function createSoftClipCurve() {
+    const samples = 1024;
+    const curve = new Float32Array(samples);
+    for (let i = 0; i < samples; i++) {
+      const x = (i * 2) / samples - 1;
+      // Đường cong tanh mượt giúp đẩy âm lượng to dày mà không bị rè vỡ trên loa điện thoại
+      curve[i] = Math.tanh(x * 1.45) / Math.tanh(1.45);
+    }
+    return curve;
+  }
 
   function ensureAudioCtx() {
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (AudioContextClass) {
         audioCtx = new AudioContextClass();
-        // Bộ nén động nhẹ giúp âm thanh chuông/mõ to, dày, ấm trên loa điện thoại mà không bị rè méo
+        // Giới hạn mềm (Soft Limiter) giữ âm lượng đầu ra lớn, chắc tiếng và sạch không rè
+        const shaper = audioCtx.createWaveShaper();
+        shaper.curve = createSoftClipCurve();
+        shaper.oversample = '2x';
+
         const comp = audioCtx.createDynamicsCompressor();
-        comp.threshold.setValueAtTime(-10, audioCtx.currentTime);
-        comp.knee.setValueAtTime(16, audioCtx.currentTime);
-        comp.ratio.setValueAtTime(4, audioCtx.currentTime);
-        comp.attack.setValueAtTime(0.003, audioCtx.currentTime);
-        comp.release.setValueAtTime(0.18, audioCtx.currentTime);
+        comp.threshold.setValueAtTime(-3.5, audioCtx.currentTime);
+        comp.knee.setValueAtTime(10, audioCtx.currentTime);
+        comp.ratio.setValueAtTime(6, audioCtx.currentTime);
+        comp.attack.setValueAtTime(0.002, audioCtx.currentTime);
+        comp.release.setValueAtTime(0.14, audioCtx.currentTime);
+
+        shaper.connect(comp);
         comp.connect(audioCtx.destination);
-        masterOut = comp;
+        masterOut = shaper;
       }
     }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
@@ -781,14 +799,63 @@
     return masterOut || ctx.destination;
   }
 
+  function getTempleReverb(ctx) {
+    if (templeReverbNode && templeReverbNode.context === ctx) return templeReverbNode;
+    try {
+      const sr = ctx.sampleRate;
+      const duration = 0.78;
+      const len = Math.floor(sr * duration);
+      const ir = ctx.createBuffer(2, len, sr);
+      // Phản xạ sớm đặc trưng của không gian chánh điện bằng gỗ ấm
+      const earlyTaps = [
+        { t: 0.016, g: 0.42 },
+        { t: 0.031, g: 0.30 },
+        { t: 0.052, g: 0.22 },
+        { t: 0.079, g: 0.15 }
+      ];
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          // Hấp thụ tần cao tự nhiên theo thời gian để tiếng vang ấm, không bị xì
+          const damp = Math.exp(-t * 4.8);
+          const raw = (Math.random() * 2 - 1) * damp;
+          lp = lp * 0.68 + raw * 0.32;
+          d[i] = lp * 0.55;
+        }
+        earlyTaps.forEach((tap, idx) => {
+          const pos = Math.floor((tap.t + (ch === 1 ? 0.0035 * (idx + 1) : 0)) * sr);
+          if (pos > 0 && pos < len) {
+            d[pos] += tap.g * (idx % 2 === 0 ? 1 : -1);
+          }
+        });
+      }
+      const conv = ctx.createConvolver();
+      conv.buffer = ir;
+      const revFilter = ctx.createBiquadFilter();
+      revFilter.type = 'lowpass';
+      revFilter.frequency.setValueAtTime(2100, ctx.currentTime);
+      const revGain = ctx.createGain();
+      revGain.gain.setValueAtTime(0.42, ctx.currentTime);
+
+      conv.connect(revFilter);
+      revFilter.connect(revGain);
+      revGain.connect(getMasterOut(ctx));
+      templeReverbNode = conv;
+      return conv;
+    } catch (_e) {
+      return null;
+    }
+  }
+
   function getWoodNoiseBuffer(ctx) {
     if (woodNoiseBuffer && woodNoiseBuffer.sampleRate === ctx.sampleRate) return woodNoiseBuffer;
-    const len = Math.max(1, Math.floor(ctx.sampleRate * 0.04));
+    const len = Math.max(1, Math.floor(ctx.sampleRate * 0.05));
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buf.getChannelData(0);
     for (let i = 0; i < len; i++) {
-      // Nhiễu ngắn tắt nhanh tạo tiếng dùi gỗ chạm mặt mõ
-      const env = Math.pow(1 - i / len, 2.4);
+      const env = Math.pow(1 - i / len, 2.1);
       data[i] = (Math.random() * 2 - 1) * env;
     }
     woodNoiseBuffer = buf;
@@ -899,76 +966,105 @@
     const ctx = ensureAudioCtx();
     if (!ctx) return;
     const out = getMasterOut(ctx);
+    const rev = getTempleReverb(ctx);
     const now = ctx.currentTime;
-    // Biến thiên cao độ rất nhẹ (±1.5%) để mỗi nhịp gõ tự nhiên như tay người gõ mõ gỗ thật
-    const pitchVar = 0.985 + Math.random() * 0.03;
+    // Biến thiên cao độ rất nhẹ (±1.4%) tạo cảm giác gõ tay sống động tự nhiên
+    const pitchVar = 0.986 + Math.random() * 0.028;
 
+    // Kênh tổng mõ gỗ mít: nâng lực âm rõ ràng + gửi độ vang chánh điện
     const mokuBus = ctx.createGain();
-    mokuBus.gain.setValueAtTime(1.18, now);
-    mokuBus.connect(out);
+    mokuBus.gain.setValueAtTime(1.85, now);
 
-    // 1. Tiếng dùi gỗ chạm bề mặt mõ (transient đanh gọn)
+    // EQ cộng hưởng khoang gỗ ấm (~500Hz & ~920Hz) giúp loa điện thoại vang tròn tiếng
+    const bodyBoost = ctx.createBiquadFilter();
+    bodyBoost.type = 'peaking';
+    bodyBoost.frequency.setValueAtTime(500 * pitchVar, now);
+    bodyBoost.Q.setValueAtTime(1.3, now);
+    bodyBoost.gain.setValueAtTime(4.5, now);
+
+    mokuBus.connect(bodyBoost);
+    bodyBoost.connect(out);
+    if (rev) {
+      const revSend = ctx.createGain();
+      revSend.gain.setValueAtTime(0.68, now);
+      bodyBoost.connect(revSend);
+      revSend.connect(rev);
+    }
+
+    // 1. Tiếng dùi gỗ bọc nỉ chạm thân mõ (đanh, dứt khoát, rõ lực gõ)
     const noiseSrc = ctx.createBufferSource();
     noiseSrc.buffer = getWoodNoiseBuffer(ctx);
     const noiseFilter = ctx.createBiquadFilter();
     noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(1320 * pitchVar, now);
-    noiseFilter.Q.setValueAtTime(1.9, now);
+    noiseFilter.frequency.setValueAtTime(1620 * pitchVar, now);
+    noiseFilter.Q.setValueAtTime(1.35, now);
     const noiseGain = ctx.createGain();
     noiseGain.gain.setValueAtTime(0.0001, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.68, now + 0.002);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+    noiseGain.gain.exponentialRampToValueAtTime(0.85, now + 0.002);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
     noiseSrc.connect(noiseFilter);
     noiseFilter.connect(noiseGain);
     noiseGain.connect(mokuBus);
     noiseSrc.start(now);
-    noiseSrc.stop(now + 0.035);
+    noiseSrc.stop(now + 0.045);
 
-    // 2. Cộng hưởng khoang rỗng thân gỗ (âm "cốc" trầm ấm đặc trưng của mõ gỗ mít)
+    // 2. Cộng hưởng khoang rỗng chính (tiếng "CỐC — ôôk" tròn đầy, ngân dài ~0.36s)
     const bodyOsc = ctx.createOscillator();
-    const bodyFilter = ctx.createBiquadFilter();
     const bodyGain = ctx.createGain();
     bodyOsc.type = 'sine';
-    bodyOsc.frequency.setValueAtTime(545 * pitchVar, now);
-    bodyOsc.frequency.exponentialRampToValueAtTime(478 * pitchVar, now + 0.022);
-    bodyFilter.type = 'bandpass';
-    bodyFilter.frequency.setValueAtTime(510 * pitchVar, now);
-    bodyFilter.Q.setValueAtTime(2.6, now);
+    bodyOsc.frequency.setValueAtTime(585 * pitchVar, now);
+    bodyOsc.frequency.exponentialRampToValueAtTime(462 * pitchVar, now + 0.02);
     bodyGain.gain.setValueAtTime(0.0001, now);
-    bodyGain.gain.exponentialRampToValueAtTime(0.95, now + 0.003);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.145);
-    bodyOsc.connect(bodyFilter);
-    bodyFilter.connect(bodyGain);
+    bodyGain.gain.exponentialRampToValueAtTime(0.92, now + 0.003);
+    bodyGain.gain.exponentialRampToValueAtTime(0.28, now + 0.095);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+    bodyOsc.connect(bodyGain);
     bodyGain.connect(mokuBus);
     bodyOsc.start(now);
-    bodyOsc.stop(now + 0.16);
+    bodyOsc.stop(now + 0.38);
 
-    // 3. Họa âm vỏ gỗ (~1.94x phi tuyến tạo màu gỗ mộc, không giống tiếng bíp điện tử)
-    const shellOsc = ctx.createOscillator();
-    const shellGain = ctx.createGain();
-    shellOsc.type = 'sine';
-    shellOsc.frequency.setValueAtTime(985 * pitchVar, now);
-    shellOsc.frequency.exponentialRampToValueAtTime(925 * pitchVar, now + 0.018);
-    shellGain.gain.setValueAtTime(0.0001, now);
-    shellGain.gain.exponentialRampToValueAtTime(0.42, now + 0.0025);
-    shellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.078);
-    shellOsc.connect(shellGain);
-    shellGain.connect(mokuBus);
-    shellOsc.start(now);
-    shellOsc.stop(now + 0.09);
+    // 3. Họa âm khoang rỗng đặc trưng mõ chùa (~1.84x tạo màu gỗ rỗng vang rất thật)
+    const hollowOsc = ctx.createOscillator();
+    const hollowGain = ctx.createGain();
+    hollowOsc.type = 'sine';
+    hollowOsc.frequency.setValueAtTime(935 * pitchVar, now);
+    hollowOsc.frequency.exponentialRampToValueAtTime(848 * pitchVar, now + 0.018);
+    hollowGain.gain.setValueAtTime(0.0001, now);
+    hollowGain.gain.exponentialRampToValueAtTime(0.56, now + 0.0025);
+    hollowGain.gain.exponentialRampToValueAtTime(0.14, now + 0.075);
+    hollowGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+    hollowOsc.connect(hollowGain);
+    hollowGain.connect(mokuBus);
+    hollowOsc.start(now);
+    hollowOsc.stop(now + 0.26);
 
-    // 4. Độ sắc cạnh mặt gỗ trên cao (~3.12x tắt rất nhanh)
+    // 4. Âm nền trầm ấm thân gỗ mít (tạo độ dày, uy nghi khi nghe trên loa điện thoại)
+    const subOsc = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(252 * pitchVar, now);
+    subOsc.frequency.exponentialRampToValueAtTime(226 * pitchVar, now + 0.03);
+    subGain.gain.setValueAtTime(0.0001, now);
+    subGain.gain.exponentialRampToValueAtTime(0.36, now + 0.005);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.20);
+    subOsc.connect(subGain);
+    subGain.connect(mokuBus);
+    subOsc.start(now);
+    subOsc.stop(now + 0.22);
+
+    // 5. Họa âm vỏ gỗ sắc gọn (~3.15x tạo độ vang thoát tiếng lúc mới chạm dùi)
     const knockOsc = ctx.createOscillator();
     const knockGain = ctx.createGain();
     knockOsc.type = 'triangle';
-    knockOsc.frequency.setValueAtTime(1540 * pitchVar, now);
+    knockOsc.frequency.setValueAtTime(1510 * pitchVar, now);
+    knockOsc.frequency.exponentialRampToValueAtTime(1415 * pitchVar, now + 0.015);
     knockGain.gain.setValueAtTime(0.0001, now);
-    knockGain.gain.exponentialRampToValueAtTime(0.22, now + 0.002);
-    knockGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+    knockGain.gain.exponentialRampToValueAtTime(0.30, now + 0.002);
+    knockGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
     knockOsc.connect(knockGain);
     knockGain.connect(mokuBus);
     knockOsc.start(now);
-    knockOsc.stop(now + 0.045);
+    knockOsc.stop(now + 0.075);
   }
 
   function playBeadClick() {
@@ -4238,43 +4334,301 @@
     triggerHaptic(12);
   });
 
-  function buildWheelColumn(colEl, items, onPickVal) {
-    if (!colEl) return;
-    colEl.innerHTML = items.map((it, idx) =>
-      `<div class="dw-item" role="option" data-idx="${idx}" data-val="${it.val}">${escapeHtml(it.label)}</div>`
-    ).join('');
-    colEl.querySelectorAll('.dw-item').forEach(el => {
-      el.addEventListener('click', () => {
-        const idx = parseInt(el.getAttribute('data-idx'), 10);
-        const val = parseInt(el.getAttribute('data-val'), 10);
-        colEl.scrollTo({ top: idx * DW_ITEM_H, behavior: 'smooth' });
-        onPickVal(val, idx);
-      });
-    });
-  }
+  // Động cơ Bánh Xe Vật Lý Quán Tính 120Hz chuẩn iPhone (UIPickerView)
+  // Dùng GPU translate3d + giảm tốc hàm mũ + đàn hồi biên (rubber-band) — tuyệt đối không bị rít
+  function createIosWheel(colEl, { onLiveChange, onSettled }) {
+    if (!colEl) return null;
 
-  function highlightWheelColumn(colEl, activeIdx) {
-    if (!colEl) return;
-    const children = colEl.children;
-    for (let i = 0; i < children.length; i++) {
-      const dist = Math.abs(i - activeIdx);
-      children[i].classList.toggle('is-selected', dist === 0);
-      children[i].classList.toggle('is-near', dist === 1);
+    let trackEl = colEl.querySelector('.dw-track');
+    if (!trackEl) {
+      trackEl = document.createElement('div');
+      trackEl.className = 'dw-track';
+      colEl.innerHTML = '';
+      colEl.appendChild(trackEl);
     }
+
+    let items = [];
+    let itemEls = [];
+    let offset = 0;       // px (index i nằm chính giữa khi offset = i * DW_ITEM_H)
+    let currentIdx = 0;
+    let rafId = null;
+    let lastHapticAt = 0;
+    let prevVisMin = 0;
+    let prevVisMax = -1;
+
+    // Trạng thái kéo cảm ứng / chuột
+    let dragging = false;
+    let activePointerId = null;
+    let startY = 0;
+    let startOffset = 0;
+    let movedDist = 0;
+    let samples = [];
+
+    function maxOffset() {
+      return Math.max(0, (items.length - 1) * DW_ITEM_H);
+    }
+
+    function stopAnim() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function applyCylinderVisuals() {
+      const n = itemEls.length;
+      if (!n) return;
+      const floatIdx = offset / DW_ITEM_H;
+      const centerInt = Math.min(n - 1, Math.max(0, Math.round(floatIdx)));
+      const visMin = Math.max(0, centerInt - 4);
+      const visMax = Math.min(n - 1, centerInt + 4);
+
+      // Reset các phần tử vừa trượt ra khỏi vùng nhìn thấy
+      for (let i = prevVisMin; i <= prevVisMax; i++) {
+        if (i >= 0 && i < n && (i < visMin || i > visMax)) {
+          const el = itemEls[i];
+          el.classList.remove('is-selected');
+          el.style.opacity = '0.24';
+          el.style.transform = 'scale(0.84)';
+        }
+      }
+
+      for (let i = visMin; i <= visMax; i++) {
+        const el = itemEls[i];
+        const dist = i - floatIdx;
+        const absD = Math.abs(dist);
+        const clamped = Math.min(3, absD);
+        const scale = Math.max(0.84, 1.06 - clamped * 0.085);
+        const opacity = Math.max(0.24, 1 - clamped * 0.27);
+        const rotX = Math.max(-42, Math.min(42, dist * 16));
+        el.classList.toggle('is-selected', absD < 0.45);
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = `rotateX(${rotX.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      }
+
+      prevVisMin = visMin;
+      prevVisMax = visMax;
+    }
+
+    function renderPosition(notifyLive = true) {
+      trackEl.style.transform = `translate3d(0, ${(-offset).toFixed(2)}px, 0)`;
+      applyCylinderVisuals();
+
+      if (!items.length) return;
+      const nearest = Math.min(items.length - 1, Math.max(0, Math.round(offset / DW_ITEM_H)));
+      if (nearest !== currentIdx) {
+        currentIdx = nearest;
+        if (notifyLive) {
+          const nowMs = performance.now();
+          if (nowMs - lastHapticAt >= 36) {
+            lastHapticAt = nowMs;
+            triggerHaptic(5);
+          }
+          onLiveChange?.(items[nearest].val, nearest);
+        }
+      }
+    }
+
+    function animateTo(targetOffset, tauMs = 150, fireSettled = true) {
+      stopAnim();
+      const clampedTarget = Math.min(maxOffset(), Math.max(0, targetOffset));
+      const startOff = offset;
+      const delta = clampedTarget - startOff;
+
+      if (Math.abs(delta) < 0.4) {
+        offset = clampedTarget;
+        renderPosition(true);
+        if (fireSettled && items[currentIdx]) {
+          onSettled?.(items[currentIdx].val, currentIdx);
+        }
+        return;
+      }
+
+      const t0 = performance.now();
+      const tau = Math.max(75, Math.min(360, tauMs));
+
+      function step(now) {
+        const elapsed = Math.max(0, now - t0);
+        const decay = Math.exp(-elapsed / tau);
+        offset = clampedTarget - delta * decay;
+
+        if (Math.abs(clampedTarget - offset) < 0.38 || elapsed > tau * 6.2) {
+          offset = clampedTarget;
+          renderPosition(true);
+          rafId = null;
+          if (fireSettled && items[currentIdx]) {
+            onSettled?.(items[currentIdx].val, currentIdx);
+          }
+          return;
+        }
+        renderPosition(true);
+        rafId = requestAnimationFrame(step);
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    function setIndex(idx, smooth = false, notify = false) {
+      if (!items.length) return;
+      const safeIdx = Math.min(items.length - 1, Math.max(0, idx));
+      const targetOff = safeIdx * DW_ITEM_H;
+      if (smooth) {
+        animateTo(targetOff, 130, notify);
+      } else {
+        stopAnim();
+        offset = targetOff;
+        currentIdx = safeIdx;
+        renderPosition(false);
+        if (notify && items[safeIdx]) {
+          onLiveChange?.(items[safeIdx].val, safeIdx);
+          onSettled?.(items[safeIdx].val, safeIdx);
+        }
+      }
+    }
+
+    function setItems(newItems, targetIdx = 0) {
+      stopAnim();
+      items = newItems;
+      prevVisMin = 0;
+      prevVisMax = -1;
+      trackEl.innerHTML = items.map((it, idx) =>
+        `<div class="dw-item" role="option" data-idx="${idx}" data-val="${it.val}">${escapeHtml(it.label)}</div>`
+      ).join('');
+      itemEls = Array.from(trackEl.children);
+      setIndex(targetIdx, false, false);
+    }
+
+    function onDragStart(clientY) {
+      stopAnim();
+      dragging = true;
+      startY = clientY;
+      startOffset = offset;
+      movedDist = 0;
+      samples = [{ y: clientY, t: performance.now() }];
+    }
+
+    function onDragMove(clientY) {
+      if (!dragging) return;
+      const dy = clientY - startY;
+      movedDist = Math.max(movedDist, Math.abs(dy));
+      let raw = startOffset - dy;
+      const hi = maxOffset();
+      // Hiệu ứng dây thun đàn hồi ở hai đầu kiểu iOS
+      if (raw < 0) raw = raw * 0.32;
+      else if (raw > hi) raw = hi + (raw - hi) * 0.32;
+
+      offset = raw;
+      const now = performance.now();
+      samples.push({ y: clientY, t: now });
+      while (samples.length > 2 && now - samples[0].t > 95) {
+        samples.shift();
+      }
+      renderPosition(true);
+    }
+
+    function onDragEnd(targetEl) {
+      if (!dragging) return;
+      dragging = false;
+
+      // Chạm nhanh vào một dòng để lăn êm vào tâm
+      if (movedDist < 6 && targetEl) {
+        const itemNode = targetEl.closest('.dw-item');
+        if (itemNode) {
+          const idx = parseInt(itemNode.getAttribute('data-idx'), 10);
+          if (Number.isFinite(idx)) {
+            triggerHaptic(8);
+            animateTo(idx * DW_ITEM_H, 115, true);
+            return;
+          }
+        }
+      }
+
+      const hi = maxOffset();
+      if (offset < 0) {
+        animateTo(0, 105, true);
+        return;
+      }
+      if (offset > hi) {
+        animateTo(hi, 105, true);
+        return;
+      }
+
+      // Tính vận tốc thả tay (px / ms) — dương là lăn xuống các mục lớn hơn
+      let velocity = 0;
+      if (samples.length >= 2) {
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        const dt = last.t - first.t;
+        if (dt > 4 && performance.now() - last.t < 65) {
+          velocity = -(last.y - first.y) / dt;
+          velocity = Math.max(-4.2, Math.min(4.2, velocity));
+        }
+      }
+
+      // Chiếu điểm dừng tự nhiên theo quán tính mượt kiểu iPhone rồi khớp đúng tâm nấc
+      const tauProj = 310;
+      const projected = Math.abs(velocity) > 0.06 ? (offset + velocity * tauProj) : offset;
+      const targetIdx = Math.min(items.length - 1, Math.max(0, Math.round(projected / DW_ITEM_H)));
+      const targetOff = targetIdx * DW_ITEM_H;
+      const dist = Math.abs(targetOff - offset);
+
+      // Khớp vận tốc đầu (v0 = dist / tau) để quá trình thả tay -> lăn -> dừng liền mạch 100%
+      const tau = Math.abs(velocity) > 0.14
+        ? Math.max(105, Math.min(340, dist / Math.max(0.28, Math.abs(velocity))))
+        : 95;
+
+      animateTo(targetOff, tau, true);
+    }
+
+    // Hỗ trợ cảm ứng (Touch) & chuột (Pointer/Mouse) mượt trên cả Android WebView lẫn Windows
+    colEl.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      activePointerId = e.pointerId;
+      try { colEl.setPointerCapture(e.pointerId); } catch (_err) {}
+      onDragStart(e.clientY);
+    });
+
+    colEl.addEventListener('pointermove', e => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      e.preventDefault();
+      onDragMove(e.clientY);
+    });
+
+    const finishPointer = e => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      try { colEl.releasePointerCapture(e.pointerId); } catch (_err) {}
+      activePointerId = null;
+      const hitEl = document.elementFromPoint(e.clientX, e.clientY);
+      onDragEnd(hitEl || e.target);
+    };
+    colEl.addEventListener('pointerup', finishPointer);
+    colEl.addEventListener('pointercancel', finishPointer);
+
+    // Hỗ trợ lăn con lăn chuột trên máy tính
+    let wheelTargetIdx = null;
+    let wheelResetTimer = null;
+    colEl.addEventListener('wheel', e => {
+      if (!items.length) return;
+      e.preventDefault();
+      const baseIdx = wheelTargetIdx !== null ? wheelTargetIdx : currentIdx;
+      const step = e.deltaY > 0 ? 1 : -1;
+      const nextIdx = Math.min(items.length - 1, Math.max(0, baseIdx + step));
+      wheelTargetIdx = nextIdx;
+      animateTo(nextIdx * DW_ITEM_H, 100, true);
+      if (wheelResetTimer) clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => { wheelTargetIdx = null; }, 220);
+    }, { passive: false });
+
+    return {
+      setItems,
+      setIndex,
+      stopAnim,
+      getLength: () => items.length
+    };
   }
 
-  function scrollWheelToIndex(colEl, idx, smooth = false) {
-    if (!colEl) return;
-    const targetTop = Math.max(0, idx) * DW_ITEM_H;
-    colEl.dataset.suppress = '1';
-    colEl.scrollTo({ top: targetTop, behavior: smooth ? 'smooth' : 'auto' });
-    highlightWheelColumn(colEl, idx);
-    if (colEl._supTimer) clearTimeout(colEl._supTimer);
-    colEl._supTimer = setTimeout(() => {
-      colEl.dataset.suppress = '0';
-      colEl._supTimer = null;
-    }, smooth ? 260 : 70);
-  }
+  let wheelDay = null;
+  let wheelMonth = null;
+  let wheelYear = null;
 
   function updateDateWheelPreview() {
     if (dwState.purpose === 'cal-month') {
@@ -4313,86 +4667,65 @@
   }
 
   function rebuildDayWheelIfNeeded() {
-    if (dwState.purpose !== 'conv') return;
+    if (dwState.purpose !== 'conv' || !wheelDay) return;
     const maxD = getMaxDaysForWheel(dwState.calendarType, dwState.month, dwState.year, dwState.leap);
-    if (maxD !== dwState.dayCount || !dwColDay?.children.length) {
+    if (dwState.day > maxD) dwState.day = maxD;
+    if (maxD !== dwState.dayCount || wheelDay.getLength() !== maxD) {
       dwState.dayCount = maxD;
       const dayItems = [];
       for (let d = 1; d <= maxD; d++) dayItems.push({ val: d, label: pad2(d) });
-      buildWheelColumn(dwColDay, dayItems, (val, idx) => {
-        dwState.day = val;
-        highlightWheelColumn(dwColDay, idx);
-        updateDateWheelPreview();
-        triggerHaptic(8);
-      });
+      wheelDay.setItems(dayItems, dwState.day - 1);
+    } else {
+      wheelDay.setIndex(dwState.day - 1, false, false);
     }
-    if (dwState.day > maxD) dwState.day = maxD;
-    scrollWheelToIndex(dwColDay, dwState.day - 1, false);
   }
 
   function initStaticDateWheelCols() {
-    if (dwColMonth && !dwColMonth.children.length) {
+    if (!wheelDay && dwColDay) {
+      wheelDay = createIosWheel(dwColDay, {
+        onLiveChange: val => {
+          dwState.day = val;
+          updateDateWheelPreview();
+        },
+        onSettled: val => {
+          dwState.day = val;
+          updateDateWheelPreview();
+        }
+      });
+    }
+    if (!wheelMonth && dwColMonth) {
+      wheelMonth = createIosWheel(dwColMonth, {
+        onLiveChange: val => {
+          dwState.month = val;
+          updateDateWheelPreview();
+        },
+        onSettled: val => {
+          dwState.month = val;
+          updateDateWheelPreview();
+          rebuildDayWheelIfNeeded();
+        }
+      });
       const mItems = [];
       for (let m = 1; m <= 12; m++) mItems.push({ val: m, label: `Th.${pad2(m)}` });
-      buildWheelColumn(dwColMonth, mItems, (val, idx) => {
-        dwState.month = val;
-        highlightWheelColumn(dwColMonth, idx);
-        updateDateWheelPreview();
-        rebuildDayWheelIfNeeded();
-        triggerHaptic(8);
-      });
+      wheelMonth.setItems(mItems, dwState.month - 1);
     }
-    if (dwColYear && !dwColYear.children.length) {
+    if (!wheelYear && dwColYear) {
+      wheelYear = createIosWheel(dwColYear, {
+        onLiveChange: val => {
+          dwState.year = val;
+          updateDateWheelPreview();
+        },
+        onSettled: val => {
+          dwState.year = val;
+          updateDateWheelPreview();
+          rebuildDayWheelIfNeeded();
+        }
+      });
       const yItems = [];
       for (let y = DW_MIN_YEAR; y <= DW_MAX_YEAR; y++) yItems.push({ val: y, label: String(y) });
-      buildWheelColumn(dwColYear, yItems, (val, idx) => {
-        dwState.year = val;
-        highlightWheelColumn(dwColYear, idx);
-        updateDateWheelPreview();
-        rebuildDayWheelIfNeeded();
-        triggerHaptic(8);
-      });
+      wheelYear.setItems(yItems, dwState.year - DW_MIN_YEAR);
     }
   }
-
-  function attachWheelScrollListener(colEl, getMinVal, onIndexChanged) {
-    if (!colEl) return;
-    let lastIdx = -1;
-    let snapTimer = null;
-    colEl.addEventListener('scroll', () => {
-      if (colEl.dataset.suppress === '1') return;
-      const maxIdx = Math.max(0, colEl.children.length - 1);
-      const idx = Math.min(maxIdx, Math.max(0, Math.round(colEl.scrollTop / DW_ITEM_H)));
-      if (idx !== lastIdx) {
-        lastIdx = idx;
-        highlightWheelColumn(colEl, idx);
-        onIndexChanged(getMinVal() + idx, idx);
-        triggerHaptic(7);
-      }
-      if (snapTimer) clearTimeout(snapTimer);
-      snapTimer = setTimeout(() => {
-        const finalIdx = Math.min(maxIdx, Math.max(0, Math.round(colEl.scrollTop / DW_ITEM_H)));
-        if (Math.abs(colEl.scrollTop - finalIdx * DW_ITEM_H) > 1) {
-          colEl.scrollTo({ top: finalIdx * DW_ITEM_H, behavior: 'smooth' });
-        }
-      }, 110);
-    }, { passive: true });
-  }
-
-  attachWheelScrollListener(dwColDay, () => 1, val => {
-    dwState.day = val;
-    updateDateWheelPreview();
-  });
-  attachWheelScrollListener(dwColMonth, () => 1, val => {
-    dwState.month = val;
-    updateDateWheelPreview();
-    rebuildDayWheelIfNeeded();
-  });
-  attachWheelScrollListener(dwColYear, () => DW_MIN_YEAR, val => {
-    dwState.year = val;
-    updateDateWheelPreview();
-    rebuildDayWheelIfNeeded();
-  });
 
   dwIsLeapEl?.addEventListener('change', () => {
     dwState.leap = Boolean(dwIsLeapEl.checked);
@@ -4425,23 +4758,29 @@
       dwState.leap = Boolean(state.convDate.leap);
     }
 
-    dwState.dayCount = -1; // Ép dựng lại danh sách ngày chuẩn theo tháng/năm hiện tại
+    dwState.dayCount = -1;
     datewheelBackdrop?.classList.remove('hidden');
     triggerHaptic(14);
 
     requestAnimationFrame(() => {
       updateDateWheelPreview();
       if (!isTwoCol) rebuildDayWheelIfNeeded();
-      scrollWheelToIndex(dwColMonth, dwState.month - 1, false);
-      scrollWheelToIndex(dwColYear, dwState.year - DW_MIN_YEAR, false);
+      wheelMonth?.setIndex(dwState.month - 1, false, false);
+      wheelYear?.setIndex(dwState.year - DW_MIN_YEAR, false, false);
     });
   }
 
   function closeDateWheel() {
+    wheelDay?.stopAnim();
+    wheelMonth?.stopAnim();
+    wheelYear?.stopAnim();
     datewheelBackdrop?.classList.add('hidden');
   }
 
   function confirmDateWheel() {
+    wheelDay?.stopAnim();
+    wheelMonth?.stopAnim();
+    wheelYear?.stopAnim();
     triggerHaptic(18);
     if (dwState.purpose === 'cal-month') {
       state.lichViewMonth = dwState.month;
@@ -4455,6 +4794,8 @@
       return;
     }
 
+    const maxD = getMaxDaysForWheel(dwState.calendarType, dwState.month, dwState.year, dwState.leap);
+    if (dwState.day > maxD) dwState.day = maxD;
     state.convDate = {
       day: dwState.day,
       month: dwState.month,
@@ -4493,9 +4834,12 @@
       dwState.leap = false;
     }
     updateDateWheelPreview();
-    if (dwState.purpose === 'conv') rebuildDayWheelIfNeeded();
-    scrollWheelToIndex(dwColMonth, dwState.month - 1, true);
-    scrollWheelToIndex(dwColYear, dwState.year - DW_MIN_YEAR, true);
+    if (dwState.purpose === 'conv') {
+      rebuildDayWheelIfNeeded();
+      wheelDay?.setIndex(dwState.day - 1, true, false);
+    }
+    wheelMonth?.setIndex(dwState.month - 1, true, false);
+    wheelYear?.setIndex(dwState.year - DW_MIN_YEAR, true, false);
   });
 
   function populateConvSelectors() {
