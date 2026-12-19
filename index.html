@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#110d0b" />
+  <title>Tịnh Âm — Tải Ứng Dụng Máy Phát Kinh &amp; Tu Tập Phật Pháp (Miễn Phí)</title>
+  <meta name="description" content="Ứng dụng tu tập Phật giáo thuần tịnh, miễn phí 100%, không quảng cáo: 20 bộ Kinh tụng chuẩn, Máy Niệm Phật 43 bài (gồm trọn bộ 7 Quyển Kinh Pháp Hoa), Lịch Âm Dương 1900–2100, Chuông Mõ &amp; Tràng Hạt 108." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #110d0b;
+      --card: rgba(29, 23, 19, 0.9);
+      --card-2: rgba(42, 33, 27, 0.92);
+      --gold: #e4ba58;
+      --gold-bright: #fae094;
+      --gold-dim: rgba(228, 186, 88, 0.14);
+      --border: rgba(228, 186, 88, 0.28);
+      --text: #f4ede2;
+      --muted: #c7b9a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: radial-gradient(ellipse at 50% 0%, rgba(228,186,88,0.16), transparent 55%), var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      padding: 26px 20px 24px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, var(--card-2), var(--card));
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+    .emblem {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 30% 25%, rgba(228,186,88,0.22), rgba(22,17,13,0.95));
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold-bright);
+      box-shadow: 0 8px 24px rgba(228,186,88,0.24);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 3px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 38px;
+      color: var(--gold-bright);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1c1309;
+      font-weight: 700;
+      font-size: 16.5px;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(228,186,88,0.3);
+      margin-bottom: 10px;
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ver-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .card {
+      padding: 18px 18px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .feat-list li {
+      padding-left: 20px;
+      position: relative;
+      text-align: justify;
+    }
+    .feat-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      counter-reset: st;
+      font-size: 14.5px;
+    }
+    .step-list li {
+      counter-increment: st;
+      padding: 11px 12px 11px 44px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,244,224,0.08);
+      position: relative;
+      text-align: justify;
+    }
+    .step-list li::before {
+      content: counter(st);
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: 'EB Garamond', serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .trust-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--gold-dim);
+      border-left: 3px solid var(--gold);
+      font-size: 14px;
+      text-align: justify;
+      color: var(--text);
+    }
+    .qr-wrap {
+      text-align: center;
+    }
+    .qr-frame {
+      display: inline-block;
+      padding: 12px;
+      border-radius: 18px;
+      background: #fffbf3;
+      border: 2px solid var(--gold);
+      margin: 8px 0 10px;
+    }
+    .qr-frame img {
+      display: block;
+      width: 196px;
+      height: 196px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 7C19.5 15 19 23.5 24 33C29 23.5 28.5 15 24 7Z" fill="rgba(228,186,88,0.22)" />
+          <path d="M24 33C15.5 27.5 10.5 20 11.5 12.5C17 15 21 22 24 33Z" />
+          <path d="M24 33C32.5 27.5 37.5 20 36.5 12.5C31 15 27 22 24 33Z" />
+          <path d="M24 35C13.5 34 6.5 28.5 5.5 22C11.5 22 18 26.5 24 35Z" />
+          <path d="M24 35C34.5 34 41.5 28.5 42.5 22C36.5 22 30 26.5 24 35Z" />
+          <path d="M13 39.5C19 41.2 29 41.2 35 39.5" />
+        </svg>
+      </div>
+      <span class="eyebrow">Miễn Phí 100% · Không Quảng Cáo</span>
+      <h1>Tịnh Âm</h1>
+      <p class="tagline">Máy Phát Kinh &amp; Tu Tập Phật Pháp Offline cho mọi lứa tuổi</p>
+
+      <a id="btn-download-apk" class="btn-primary" href="https://github.com/dinhhoangphi-cloud/tinh-am-apk/releases/latest">
+        ↓ Tải Tịnh Âm cho Android (APK Offline)
+      </a>
+      <a class="btn-secondary" href="./www/">
+        ✦ Mở Dùng Thử Ngay (iPhone / iPad / Web)
+      </a>
+      <button type="button" id="btn-copy-zalo" class="btn-share">
+        Sao chép tin nhắn giới thiệu gửi Zalo
+      </button>
+      <p class="ver-note" id="ver-note">Đang tự động kiểm tra phiên bản mới nhất trên GitHub...</p>
+    </section>
+
+    <section class="card">
+      <h2>5 Không Gian Tu Tập Trong Tịnh Âm</h2>
+      <ul class="feat-list">
+        <li><strong>Tàng Kinh Các (20 bộ kinh chuẩn):</strong> Kinh A Di Đà, Pháp Hoa (28 phẩm), Địa Tạng, Phổ Môn, Dược Sư, Vu Lan, Kim Cang, Pháp Cú, Chú Đại Bi, Sám Hối... chỉnh cỡ chữ lớn rõ, tự cuộn trang, gõ mõ và thỉnh chuông ngay lúc tụng.</li>
+        <li><strong>Máy Phát Kinh Hoa Sen (43 bài):</strong> 31 bài Niệm Phật &amp; Chú (Phạn · Hoa · Việt) phát Offline 24/24 + 12 bài Tụng Kinh trọn bộ tải theo nhu cầu (gồm trọn bộ <strong>7 Quyển Kinh Diệu Pháp Liên Hoa</strong> — TT. Thích Trí Thoát trì tụng).</li>
+        <li><strong>Pháp Tu &amp; 4 Sơ Đồ Giáo Lý:</strong> 60 lời Phật dạy mỗi ngày, Tứ Diệu Đế, Bát Chánh Đạo, Ngũ Uẩn, 12 Nhân Duyên và cẩm nang công phu tại gia.</li>
+        <li><strong>Lịch Âm Dương Phật Giáo (1900–2100):</strong> Xem lịch ăn chay Nhị/Tứ/Lục/Thập trai, 16 ngày Vía Phật – Bồ Tát và đổi ngày Âm ↔ Dương bằng bánh xe xoay mượt mà.</li>
+        <li><strong>Chuông Mõ &amp; Tràng Hạt 108:</strong> Lần chuỗi lưu riêng từng danh hiệu Phật/Bồ Tát, tiếng chuông gia trì và mõ gỗ mít vang ấm.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Hướng Dẫn Cài Đặt Trên Android (3 Bước)</h2>
+      <ol class="step-list">
+        <li>Bấm nút vàng <strong>“Tải Tịnh Âm cho Android”</strong> ở trên rồi chờ tải xong tệp <code>TinhAm-v...apk</code> (khoảng 417 MB vì chứa sẵn 31 bài niệm Phật Offline).</li>
+        <li><strong>Riêng điện thoại Samsung:</strong> Nếu máy báo bị chặn khi bấm cài, vào <em>Cài đặt → Bảo mật và riêng tư → Trình chặn tự động (Auto Blocker)</em> → gạt <strong>Tắt</strong> tạm thời, cài xong bật lại bình thường.</li>
+        <li>Bấm vào tệp vừa tải → chọn <strong>Cài đặt</strong> (nếu hiện thông báo <em>Google Play Protect</em> thì bấm <strong>Chi tiết khác → Vẫn cài đặt</strong>). Từ các bản cập nhật sau chỉ cần bấm cài đè, toàn bộ số hạt Tràng Hạt 108 sẽ được giữ nguyên.</li>
+      </ol>
+      <div class="trust-box" style="margin-top: 12px;">
+        <strong>Cam kết minh bạch:</strong> Tịnh Âm là ứng dụng tu tập cá nhân phát tâm chia sẻ phi thương mại, <strong>không quảng cáo, không đăng nhập, không thu thập dữ liệu</strong> và không yêu cầu quyền danh bạ, tin nhắn hay tài chính. Toàn bộ mã nguồn đều công khai tại <a href="https://github.com/dinhhoangphi-cloud/tinh-am-apk" style="color:var(--gold-bright);">GitHub</a>.
+      </div>
+    </section>
+
+    <section class="card qr-wrap">
+      <h2>Quét Mã QR Để Tải &amp; Chia Sẻ</h2>
+      <p style="font-size:14px; color:var(--muted);">Mở Camera hoặc Zalo quét mã này để mở ngay trang tải Tịnh Âm</p>
+      <div class="qr-frame">
+        <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=6&amp;color=1c1309&amp;bgcolor=fffbf3&amp;data=https://dinhhoangphi-cloud.github.io/tinh-am-apk/" alt="Mã QR tải ứng dụng Tịnh Âm" loading="lazy" />
+      </div>
+      <p style="font-size:13px; color:var(--gold); word-break:break-all;">https://dinhhoangphi-cloud.github.io/tinh-am-apk/</p>
+    </section>
+
+    <p class="footer">
+      Phát tâm sưu tầm &amp; thực hiện: <strong>Đinh Hoàng Phi</strong> · Pháp danh: <em>Tuệ Đăng Minh</em><br />
+      <a href="https://github.com/dinhhoangphi-cloud/tinh-am-apk/releases/latest">Trang phát hành APK</a> · <a href="./www/">Bản Web cho iPhone</a>
+    </p>
+  </div>
+
+  <script>
+    (function() {
+      const btnApk = document.getElementById('btn-download-apk');
+      const verNote = document.getElementById('ver-note');
+      const btnCopy = document.getElementById('btn-copy-zalo');
+      const pagesUrl = 'https://dinhhoangphi-cloud.github.io/tinh-am-apk/';
+
+      fetch('https://api.github.com/repos/dinhhoangphi-cloud/tinh-am-apk/releases/latest')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !Array.isArray(data.assets)) return;
+          const apk = data.assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+          if (apk && apk.browser_download_url) {
+            btnApk.href = apk.browser_download_url;
+            const mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(0) + ' MB' : 'Offline';
+            verNote.textContent = 'Phiên bản mới nhất: ' + (data.tag_name || '') + ' (' + apk.name + ' · ' + mb + ')';
+          }
+        })
+        .catch(() => {
+          verNote.textContent = 'Bấm nút vàng ở trên để tải tệp APK mới nhất cho điện thoại Android.';
+        });
+
+      btnCopy.addEventListener('click', () => {
+        const msg =
+          'Gửi cả nhà ứng dụng Tịnh Âm (Máy Phát Kinh & Tu Tập Phật Pháp) hoàn toàn miễn phí, không quảng cáo:\n' +
+          '• 20 bộ Kinh tụng chuẩn chữ to rõ (có mõ & chuông ngay lúc tụng)\n' +
+          '• 43 bài Niệm Phật, Trì Chú & Tụng Kinh trọn bộ (gồm 7 Quyển Kinh Pháp Hoa — TT. Thích Trí Thoát)\n' +
+          '• Lịch Âm Dương 1900–2100, ngày ăn chay, ngày Vía Phật & Tràng Hạt 108\n\n' +
+          'Bấm vào đây để dùng thử ngay (iPhone/Android) hoặc tải bản cài Offline cho Android:\n' +
+          pagesUrl;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => {
+            btnCopy.textContent = 'Đã sao chép tin nhắn ✓ — Dán gửi Zalo ngay!';
+            setTimeout(() => { btnCopy.textContent = 'Sao chép tin nhắn giới thiệu gửi Zalo'; }, 2600);
+          });
+        } else {
+          prompt('Chép tin nhắn giới thiệu bên dưới để gửi Zalo:', msg);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

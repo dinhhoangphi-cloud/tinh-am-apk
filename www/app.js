@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.4 Khóa Thanh Đọc Kinh, Bánh Xe iPhone Vật Lý 120Hz & Mõ Gỗ Mít Vang Chùa)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.5 Kinh Pháp Hoa 7 Quyển Tải Theo Nhu Cầu, Khóa Thanh Đọc Kinh & Mõ Vang Chùa)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -185,7 +185,7 @@
     if (track.deity === 'lotus') return 'lotus';
     const id = String(track.id || '').toLowerCase();
     if (id.includes('a-di-da') || id.includes('vang-sanh')) return 'a-di-da';
-    if (id.includes('thich-ca') || id.includes('bat-nha') || id.includes('lang-nghiem')) return 'thich-ca';
+    if (id.includes('thich-ca') || id.includes('bat-nha') || id.includes('lang-nghiem') || id.includes('phap-hoa')) return 'thich-ca';
     if (id.includes('duoc-su')) return 'duoc-su';
     if (id.includes('quan-am') || id.includes('dai-bi') || id.includes('om-mani') || id.includes('pho-mon')) return 'quan-the-am';
     if (id.includes('dia-tang')) return 'dia-tang';
@@ -2316,7 +2316,8 @@
     const readyTotal = TRACKS.filter(t => isTrackLocallyAvailable(t)).length;
     if (sheetTrackSummaryEl) {
       if (isApkOnDemandMode()) {
-        sheetTrackSummaryEl.textContent = `${readyTotal}/${TRACKS.length} bài sẵn sàng Offline · 5 bài Kinh dài tùy chọn tải về`;
+        const onDemandTotal = TRACKS.filter(tr => !isTrackBundled(tr)).length;
+        sheetTrackSummaryEl.textContent = `${readyTotal}/${TRACKS.length} bài sẵn sàng Offline · ${onDemandTotal} bài Kinh dài tùy chọn tải về`;
       } else {
         sheetTrackSummaryEl.textContent = readyTotal > 0
           ? `${TRACKS.length} bài (${readyTotal} MP3 128kbps đã sẵn sàng Offline)`
