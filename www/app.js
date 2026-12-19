@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.5 Kinh Pháp Hoa 7 Quyển Tải Theo Nhu Cầu, Khóa Thanh Đọc Kinh & Mõ Vang Chùa)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.6 Sửa Phát Tiếng Mượt iPhone/iPad Safari & Stream Đủ 43 Bài Trên Web)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -861,6 +861,27 @@
     woodNoiseBuffer = buf;
     return buf;
   }
+
+  // Mở khóa Web Audio trên iPhone / iPad Safari ngay cú chạm đầu tiên
+  let iosAudioUnlocked = false;
+  function unlockIosAudioOnce() {
+    if (iosAudioUnlocked) return;
+    try {
+      const ctx = ensureAudioCtx();
+      if (ctx) {
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const silentBuf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = silentBuf;
+        src.connect(ctx.destination);
+        src.start(0);
+        iosAudioUnlocked = true;
+      }
+    } catch (_e) {}
+  }
+  ['touchstart', 'pointerdown', 'click'].forEach(ev => {
+    window.addEventListener(ev, unlockIosAudioOnce, { passive: true, once: true });
+  });
 
   function triggerHaptic(ms = 18) {
     if (navigator.vibrate) navigator.vibrate(ms);
@@ -1883,9 +1904,12 @@
   const sheetTrackSummaryEl = document.getElementById('sheet-track-summary');
   const keypadBackdrop = document.getElementById('keypad-sheet-backdrop');
 
-  // Trình phát MP3 thực thụ
+  // Trình phát MP3 thực thụ (tối ưu iPhone / iPad Safari & Android)
   const audioEl = new Audio();
   audioEl.preload = 'metadata';
+  audioEl.setAttribute('playsinline', '');
+  audioEl.setAttribute('webkit-playsinline', '');
+  let pendingSeekSec = 0;
 
   // ==================== BỘ TẢI OFFLINE 5 BÀI TỤNG KINH DÀI (CAPACITOR ANDROID + WEB) ====================
   const playerDownloadCard = document.getElementById('player-download-card');
@@ -1905,7 +1929,16 @@
   }
 
   function isApkOnDemandMode() {
-    return Boolean(window.TINH_AM_APK_MODE || isNativeCapacitor());
+    // Chỉ kích hoạt chế độ tải lưu tệp rời trên App Android gốc (Capacitor);
+    // Trên iPhone / iPad / Web phát trực tiếp tệp MP3 từ máy chủ GitHub Pages không dính lỗi CORS.
+    return isNativeCapacitor();
+  }
+
+  function isWebStreamMode() {
+    return !isNativeCapacitor() && Boolean(
+      window.TINH_AM_WEB_STREAM_MODE ||
+      (window.location && /^https?:/i.test(window.location.protocol))
+    );
   }
 
   function getRemoteAudioBase() {
@@ -2318,6 +2351,8 @@
       if (isApkOnDemandMode()) {
         const onDemandTotal = TRACKS.filter(tr => !isTrackBundled(tr)).length;
         sheetTrackSummaryEl.textContent = `${readyTotal}/${TRACKS.length} bài sẵn sàng Offline · ${onDemandTotal} bài Kinh dài tùy chọn tải về`;
+      } else if (isWebStreamMode()) {
+        sheetTrackSummaryEl.textContent = `${TRACKS.length} bài sẵn sàng nghe ngay trên iPhone · iPad · Web`;
       } else {
         sheetTrackSummaryEl.textContent = readyTotal > 0
           ? `${TRACKS.length} bài (${readyTotal} MP3 128kbps đã sẵn sàng Offline)`
@@ -2364,7 +2399,7 @@
         }
 
         const badgeHtml = avail
-          ? '<span class="track-mp3-badge">Offline 128k</span>'
+          ? (isWebStreamMode() ? '<span class="track-mp3-badge">Nghe ngay</span>' : '<span class="track-mp3-badge">Offline 128k</span>')
           : (!bundled ? '<span class="track-lang-badge">Tải trong App</span>' : '');
 
         return `
@@ -2436,6 +2471,8 @@
         audioSourceLabelEl.textContent = `Cần tải về (${t.sizeMb || '?'} MB)`;
       } else if (downloadedMap[t.id]) {
         audioSourceLabelEl.textContent = 'Đã tải Offline · 128kbps';
+      } else if (isWebStreamMode()) {
+        audioSourceLabelEl.textContent = (state.usingRealAudio || t.ready) ? 'MP3 · iPhone / iPad / Web' : 'Đang nạp âm thanh...';
       } else {
         audioSourceLabelEl.textContent = (state.usingRealAudio || t.ready) ? 'MP3 128kbps · Offline' : 'Chuông thiền · Chờ MP3';
       }
@@ -2461,7 +2498,11 @@
   function startSynthFallback(t) {
     state.usingRealAudio = false;
     clearFallbackTimers();
-    setAudioNote('Chưa có tệp MP3 bài này — chạy tai_nhac_niem.py để tải bản 128kbps (đang phát âm thiền nhẹ)');
+    if (isWebStreamMode()) {
+      setAudioNote('Đang chờ đồng bộ tệp MP3 lên trang Web (hoặc mạng yếu) — tạm phát âm chuông thiền nhẹ.');
+    } else {
+      setAudioNote('Chưa có tệp MP3 bài này — chạy tai_nhac_niem.py để tải bản 128kbps (đang phát âm thiền nhẹ)');
+    }
     playBellSound();
     setTimeout(() => { if (state.isPlaying && !state.usingRealAudio) playChantPulse(t.freq || 220); }, 450);
     state.droneTimer = setInterval(() => {
@@ -2503,11 +2544,13 @@
 
     const targetSrc = getPlayableAudioSrc(t);
     if (targetSrc) {
-      if (audioEl.getAttribute('data-track-id') !== t.id || audioEl.getAttribute('data-track-src') !== targetSrc) {
+      const trackChanged = (audioEl.getAttribute('data-track-id') !== t.id || audioEl.getAttribute('data-track-src') !== targetSrc);
+      if (trackChanged) {
+        pendingSeekSec = state.elapsedSec > 1 ? state.elapsedSec : 0;
         audioEl.src = targetSrc;
         audioEl.setAttribute('data-track-id', t.id);
         audioEl.setAttribute('data-track-src', targetSrc);
-        audioEl.currentTime = state.elapsedSec > 1 ? state.elapsedSec : 0;
+        try { audioEl.load(); } catch (_e) {}
       }
       audioEl.loop = state.loopSingle && state.sleepMode !== 'end-of-track';
       const playPromise = audioEl.play();
@@ -2516,8 +2559,14 @@
           state.usingRealAudio = true;
           t.ready = true;
           setAudioNote('');
+          if (pendingSeekSec > 1 && Number.isFinite(audioEl.duration) && audioEl.duration > pendingSeekSec) {
+            try { audioEl.currentTime = pendingSeekSec; } catch (_e) {}
+            pendingSeekSec = 0;
+          }
           updatePlayerUI();
-        }).catch(() => {
+        }).catch(err => {
+          // Trên Safari iOS, nếu người dùng chuyển bài liên tiếp rất nhanh (AbortError) thì không rơi về tiếng synth
+          if (err && err.name === 'AbortError') return;
           if (state.isPlaying) startSynthFallback(t);
         });
       }
@@ -2534,6 +2583,10 @@
       t.ready = true;
       state.currentDuration = audioEl.duration;
       if (timeTotalEl) timeTotalEl.textContent = formatTime(audioEl.duration);
+      if (pendingSeekSec > 1 && audioEl.duration > pendingSeekSec) {
+        try { audioEl.currentTime = pendingSeekSec; } catch (_e) {}
+        pendingSeekSec = 0;
+      }
     }
   });
 
