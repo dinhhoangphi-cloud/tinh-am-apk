@@ -1,0 +1,113 @@
+name: Deploy Tinh Am Web (iPhone / iPad)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'www/**'
+      - '.github/workflows/deploy-web.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy-web:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Lấy mã nguồn trang chủ & Web App
+        uses: actions/checkout@v4
+
+      - name: 2. Chuẩn bị thư mục xuất bản _site
+        run: |
+          rm -rf _site
+          mkdir -p _site/www/audio
+          cp -r www/* _site/www/
+          if [ -f index.html ]; then
+            cp index.html _site/index.html
+          fi
+          touch _site/.nojekyll
+
+      - name: 3. Tải 31 bài Niệm Phật & Chú (128kbps) từ Release audio-v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/web_audio_zip
+          gh release download audio-v1 -p "audio_31_bundled.zip" -D /tmp/web_audio_zip --clobber
+          unzip -o -q /tmp/web_audio_zip/audio_31_bundled.zip -d _site/www/audio
+          rm -rf /tmp/web_audio_zip
+
+      - name: 4. Tải & tối ưu 12 bài Tụng Kinh dài (56k Mono rõ giọng) cho iPhone/iPad (giữ dưới trần 1 GB)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          mkdir -p /tmp/web_long_audio
+          gh release download audio-v1 -p "*.mp3" -D /tmp/web_long_audio --clobber || true
+          find /tmp/web_long_audio -maxdepth 1 -name "*.mp3" -print0 | xargs -0 -r -P 4 -I {} bash -c '
+            src="$1"
+            base=$(basename "$src")
+            echo "-> Đang tối ưu giọng tụng cho iPad/iPhone: $base"
+            ffmpeg -nostdin -loglevel error -y -i "$src" -vn -ac 1 -ar 32000 -b:a 56k -codec:a libmp3lame -q:a 5 "_site/www/audio/$base"
+          ' _ {}
+          rm -rf /tmp/web_long_audio
+
+      - name: 5. Đồng bộ audio_catalog.js bản Web (bật sẵn phát trực tiếp cho iPhone/iPad)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const catPath = "_site/www/audio_catalog.js";
+            const audioDir = "_site/www/audio";
+            const raw = fs.readFileSync(catPath, "utf8");
+            const arr = JSON.parse(raw.slice(raw.indexOf("["), raw.lastIndexOf("]") + 1));
+            let readyCnt = 0;
+            for (const t of arr) {
+              const fn = t.remoteFile || path.basename(t.file || "");
+              const full = path.join(audioDir, fn);
+              const ok = fs.existsSync(full) && fs.statSync(full).size > 50000;
+              t.file = "audio/" + fn;
+              t.bundled = true;
+              t.ready = ok;
+              if (ok) {
+                t.sizeMb = Math.round((fs.statSync(full).size / (1024 * 1024)) * 10) / 10;
+                readyCnt++;
+              }
+            }
+            const out =
+              "/* TỊNH ÂM — AUDIO CATALOG BẢN WEB / iPHONE / iPAD (AUTO-DEPLOYED) */\n" +
+              "window.TINH_AM_APK_MODE = false;\n" +
+              "window.TINH_AM_WEB_STREAM_MODE = true;\n" +
+              "window.TINH_AM_REMOTE_AUDIO_BASE = \"\";\n\n" +
+              "window.AUDIO_CATALOG = " + JSON.stringify(arr, null, 2) + ";\n";
+            fs.writeFileSync(catPath, out, "utf8");
+            console.log("-> Bản Web/iPad đã sẵn sàng phát trực tiếp:", readyCnt + "/" + arr.length, "bài MP3!");
+          '
+          echo "-> Tổng dung lượng trang Web xuất bản:"
+          du -sh _site
+          du -sh _site/www/audio
+
+      - name: 6. Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 7. Đóng gói bản Web lên GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: 8. Xuất bản trang Web chính thức
+        id: deployment
+        uses: actions/deploy-pages@v4
