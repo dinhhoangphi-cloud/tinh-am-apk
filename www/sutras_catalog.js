@@ -1,6 +1,6 @@
 /* ==========================================================================
-   TỊNH ÂM — DANH MỤC 20 BỘ KINH TỤNG NIỆM CHUẨN (sutras_catalog.js)
-   Đã hoàn thiện & tinh chế sạch 20/20 bộ kinh Offline 100%
+   TỊNH ÂM — DANH MỤC 20 BỘ KINH TỤNG NIỆM CHUẨN (sutras_catalog.js · v1.6)
+   Đã rà soát dịch giả & chuẩn hóa 20/20 bộ kinh Offline 100%
    ========================================================================== */
 
 window.SUTRA_LIBRARY = window.SUTRA_LIBRARY || {};
@@ -27,11 +27,11 @@ window.SUTRA_CATALOG = [
     "num": "02",
     "title": "Kinh Đại Thừa Vô Lượng Thọ",
     "cat": "tinh-do",
-    "translator": "HT. Thích Đức Niệm Việt dịch",
-    "source": "Tu Viện Quảng Đức (HT. Thích Đức Niệm dịch)",
+    "translator": "HT. Thích Đức Niệm & Cư sĩ Minh Chánh Việt dịch",
+    "source": "Tu Viện Quảng Đức (Hán bản hội tập: Ngài Hạ Liên Cư)",
     "fullReady": true,
     "bundle": "sutras_extra.js",
-    "meta": "HT. Thích Đức Niệm dịch · Trọn bộ Đại Thừa Vô Lượng Thọ & 48 Đại Nguyện"
+    "meta": "HT. Thích Đức Niệm & Cư sĩ Minh Chánh dịch · 48 Phẩm (Hội tập Hạ Liên Cư)"
   },
   {
     "id": "quan-vo-luong-tho",

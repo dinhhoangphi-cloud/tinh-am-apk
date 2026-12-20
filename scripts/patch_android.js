@@ -100,7 +100,7 @@ public class MainActivity extends BridgeActivity {
         if (this.bridge == null || this.bridge.getWebView() == null) return;
         final WebView wv = this.bridge.getWebView();
         final String js = "document.documentElement.style.setProperty('--safe-top','" + lastTopDp + "px');"
-            + "document.documentElement.style.setProperty('--safe-bottom','" + lastBottomDp + "px');";
+                + "document.documentElement.style.setProperty('--safe-bottom','" + lastBottomDp + "px');";
         wv.post(() -> wv.evaluateJavascript(js, null));
     }
 
@@ -114,14 +114,13 @@ public class MainActivity extends BridgeActivity {
             content.setFitsSystemWindows(false);
             ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
                 );
                 Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
                 float density = getResources().getDisplayMetrics().density;
                 if (density <= 0f) density = 1f;
                 lastTopDp = Math.round(bars.top / density);
                 lastBottomDp = Math.round(bars.bottom / density);
-                // Chỉ chừa khoảng trống dưới khi bàn phím mở, còn lại tràn viền 100% từ đỉnh tới đáy
                 v.setPadding(0, 0, 0, ime.bottom);
                 pushSafeAreaToWebView();
                 return WindowInsetsCompat.CONSUMED;
@@ -165,7 +164,6 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onPause() {
         super.onPause();
-        // Giữ âm thanh niệm kinh & bộ đếm hẹn giờ hoạt động liên tục khi tắt màn hình
         if (this.bridge != null && this.bridge.getWebView() != null) {
             this.bridge.getWebView().onResume();
             this.bridge.getWebView().resumeTimers();
@@ -177,10 +175,12 @@ public class MainActivity extends BridgeActivity {
   console.log('-> Da nang cap MainActivity.java (Full Edge-to-Edge, SafeArea bridge & phat kinh nen)');
 }
 
-// 4. Cấu hình build.gradle không nén lại MP3
+// 4. Cấu hình build.gradle: tăng versionCode/versionName lên v1.6.0 (cài đè giữ Tràng Hạt 108) & không nén lại MP3
 const gradlePath = path.join('android', 'app', 'build.gradle');
 if (fs.existsSync(gradlePath)) {
   let gradle = fs.readFileSync(gradlePath, 'utf8');
+  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 16');
+  gradle = gradle.replace(/versionName\s+"[^"]*"/, 'versionName "1.6.0"');
   if (!gradle.includes("noCompress 'mp3'")) {
     if (gradle.includes('aaptOptions {')) {
       gradle = gradle.replace('aaptOptions {', "aaptOptions {\n        noCompress 'mp3'");
@@ -189,7 +189,7 @@ if (fs.existsSync(gradlePath)) {
     }
   }
   fs.writeFileSync(gradlePath, gradle, 'utf8');
-  console.log('-> Da toi uu build.gradle (noCompress mp3)');
+  console.log('-> Da toi uu build.gradle (versionCode 16, versionName 1.6.0, noCompress mp3)');
 }
 
 // 5. Vá toàn bộ styles.xml (cả AppTheme, NoActionBar & NoActionBarLaunch) sang trong suốt & không viền đen/trắng

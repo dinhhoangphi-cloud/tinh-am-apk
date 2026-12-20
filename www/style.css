@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.6 Khóa Thanh Đọc Kinh Không Rớt Chữ Chuông, Bánh Xe iPhone Vật Lý 120Hz & Mõ Vang Chùa)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.7 Đạo Vị Lịch Âm, Tri Ân Nguồn Tư Liệu, Mẹo iOS & Màn Hình Chào 1.5s)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -1905,7 +1905,7 @@ html[data-theme="light"] .intro-splash-overlay {
   background-image: radial-gradient(circle at 50% 34%, rgba(181, 126, 22, 0.15) 0%, rgba(248, 243, 232, 0.96) 52%, #efe6d4 100%);
 }
 .intro-progress-bar {
-  animation: introFillBar 5.5s linear forwards;
+  animation: introFillBar 1.5s linear forwards;
 }
 
 /* 2. Header tràn viền mượt mà & dòng ngày Âm lịch dưới chữ "Tịnh Âm" luôn hiện ĐỦ CHỮ */
@@ -3356,4 +3356,78 @@ html[data-theme="light"] .dw-fade-bottom {
 }
 html[data-theme="light"] .dw-item.is-selected {
   color: #6b4506;
+}
+
+/* ==================== v3.7: ĐẠO VỊ LỊCH ÂM, TRI ÂN NGUỒN TƯ LIỆU, MẸO iOS & SPLASH 1.5s ==================== */
+
+/* Đồng bộ thanh tiến độ màn hình chào đúng 1.5 giây */
+.intro-progress-bar {
+  animation: introFillBar 1.5s linear forwards;
+}
+
+/* Ghi chú đạo vị trong Tab Lịch Âm Dương */
+.lich-dharma-note {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-glass);
+  font-size: 0.77rem;
+  font-style: italic;
+  line-height: 1.56;
+  color: var(--gold-primary);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Khung Tri ân & Nguồn tư liệu ở chân Tab Pháp */
+.gratitude-card {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.gratitude-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--gold-primary);
+  text-align: center;
+}
+.gratitude-card p {
+  font-size: 0.77rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.gratitude-card p strong {
+  color: var(--text-primary);
+}
+.gratitude-card .gratitude-note {
+  font-style: italic;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 6px;
+}
+
+/* Mẹo nhỏ cho người dùng iPhone / iPad ở Tab Chuông & Mõ */
+.ios-sound-tip {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--gold-dim);
+  border: 1px dashed var(--border-glass);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.ios-sound-tip strong {
+  color: var(--gold-primary);
 }

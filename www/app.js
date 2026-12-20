@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.6 Sửa Phát Tiếng Mượt iPhone/iPad Safari & Stream Đủ 43 Bài Trên Web)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.7 Tịnh Âm v1.6: Chuẩn Đạo Vị Lịch Âm, Màn Hình Chào 1.5s & Nguồn Kinh Chuẩn)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -74,8 +74,8 @@
     { text: '“Cũng như hồ nước sâu, trong sáng và không gợn đục; người trí nghe Chánh pháp, tâm liền trở nên thanh tịnh.”', source: '— Kinh Pháp Cú, Phẩm Hiền Trí (Kệ 82)' },
     { text: '“Tất cả các pháp hữu vi đều như mộng, huyễn, bọt, bóng; như sương sớm, như điện chớp; hãy quán chiếu như vậy.”', source: '— Kinh Kim Cang Bát Nhã Ba La Mật' },
     { text: '“Quán chiếu thế gian vô thường, quốc độ mong manh; bốn đại khổ không, năm ấm vô ngã, sanh diệt biến dị hư ngụy không chủ.”', source: '— Kinh Bát Đại Nhân Giác (Điều Giác Thứ Nhất)' },
-    { text: '“Tất cả các hành đều vô thường; tất cả các hành đều khổ; tất cả các pháp đều vô ngã — khi dùng tuệ quán thấy như vậy, hành giả nhàm lìa khổ đau.”', source: '— Kinh Pháp Cú, Phẩm Đạo (Kệ 277–279)' },
-    { text: '“Phàm nghiệp đã tạo không tự mất; khi nhân duyên hội đủ, quả báo tự mình lãnh thọ.”', source: '— Kinh Đại Bảo Tích (Tụng Nhân Quả)' },
+    { text: '“Tất cả các hành đều vô thường; tất cả các hành đều khổ; tất cả các pháp đều vô ngã — khi dùng tuệ quán thấy như vậy, hành giả nhàm lìa khổ đau.”', source: '— Kinh Pháp Cú, Phẩm Đạo (Tổng hợp ý Kệ 277–279 · HT. Thích Minh Châu dịch)' },
+    { text: '“Phàm nghiệp đã tạo không tự mất; khi nhân duyên hội đủ, quả báo tự mình lãnh thọ.”', source: '— Kinh Đại Bảo Tích (Tụng Nhân Quả · Ý dịch gọn)' },
     { text: '“Kẻ phàm phu khi gặp cảm thọ khổ, liền sầu muộn, than khóc, tự bắn thêm mũi tên thứ hai vào tâm mình; còn bậc Thánh đệ tử chỉ chịu một thọ nơi thân chứ không chịu thêm khổ nơi tâm.”', source: '— Kinh Mũi Tên (Salla Sutta · Tương Ưng Bộ)' },
     { text: '“Tâm từ bi hỷ xả rộng lớn, vô lượng, không oán kết, không sân hận — hãy biến mãn khắp bốn phương thế giới.”', source: '— Kinh Trường Bộ (Tứ Vô Lượng Tâm)' },
     { text: '“Kho tàng thế gian có thể mất vì nước, lửa hay trộm cướp; chỉ có kho tàng bố thí, trì giới, điều phục và trí tuệ là đi theo ta mãi mãi.”', source: '— Kinh Kho Tàng (Nidhikaṇḍa Sutta · Tiểu Bộ Kinh)' },
@@ -4057,7 +4057,7 @@
     const specBanner = document.getElementById('lich-special-banner');
 
     if (qualBadge) {
-      qualBadge.textContent = info.cung.good ? '✦ Ngày Hoàng Đạo (Tốt)' : '○ Ngày Hắc Đạo (Thận trọng)';
+      qualBadge.textContent = info.cung.good ? '✦ Lịch dân gian: Hoàng Đạo' : '○ Lịch dân gian: Hắc Đạo';
       qualBadge.classList.toggle('hac-dao', !info.cung.good);
     }
     if (cungPill) cungPill.textContent = `Cung ${info.cung.name}`;
@@ -4094,7 +4094,7 @@
     if (elMyCc) elMyCc.textContent = `Tháng ${info.monthCanChi}`;
     if (elYearCc) elYearCc.textContent = `Năm ${info.yearCanChi}`;
     if (elCungName) elCungName.textContent = info.cung.name;
-    if (elCungType) elCungType.textContent = info.cung.good ? 'Hoàng Đạo · Cát lợi' : 'Hắc Đạo · Nên giữ tĩnh';
+    if (elCungType) elCungType.textContent = info.cung.good ? 'Hoàng Đạo (dân gian)' : 'Hắc Đạo (dân gian)';
     if (elTruc) elTruc.textContent = `Trực ${info.truc.name}`;
     if (elTietKhi) elTietKhi.textContent = `Tiết ${info.tietKhi}`;
 
@@ -4986,7 +4986,7 @@
     document.getElementById('lich-detail-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // ==================== TRANG CHÀO MỞ ĐẦU (TỰ ĐÓNG SAU 3.2s HOẶC CHẠM VÀO NGAY) ====================
+  // ==================== TRANG CHÀO MỞ ĐẦU (TỰ ĐÓNG SAU 1.5s HOẶC CHẠM VÀO NGAY) ====================
   const introSplashEl = document.getElementById('intro-splash-overlay');
   if (introSplashEl) {
     let introDismissed = false;
@@ -5003,7 +5003,7 @@
       }, 440);
     };
 
-    introTimer = setTimeout(() => dismissIntroSplash(false), 5500);
+    introTimer = setTimeout(() => dismissIntroSplash(false), 1500);
     introSplashEl.addEventListener('click', () => dismissIntroSplash(true));
     introSplashEl.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -5031,6 +5031,9 @@
   updateReaderBpmUI(false);
   updateBpmText();
   initOfflineAudioStore();
+  if (isNativeCapacitor()) {
+    document.getElementById('ios-silent-tip')?.classList.add('hidden');
+  }
 
   // ==================== TỐI ƯU NATIVE ANDROID (CAPACITOR + EDGE-TO-EDGE) ====================
   try {
