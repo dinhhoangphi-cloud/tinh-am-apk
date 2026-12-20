@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.7 Đạo Vị Lịch Âm, Tri Ân Nguồn Tư Liệu, Mẹo iOS & Màn Hình Chào 1.5s)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.8 Đạo Vị Lịch Âm, Tri Ân Nguồn Tư Liệu, Mẹo iOS & Màn Hình Chào 3.5s)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -1844,7 +1844,7 @@ html[data-theme="light"] .intro-splash-overlay {
   width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--amber-brown), var(--gold-primary), var(--gold-bright));
-  animation: introFillBar 3.2s linear forwards;
+  animation: introFillBar 3.5s linear forwards;
 }
 @keyframes introFillBar {
   from { width: 0%; }
@@ -1905,7 +1905,7 @@ html[data-theme="light"] .intro-splash-overlay {
   background-image: radial-gradient(circle at 50% 34%, rgba(181, 126, 22, 0.15) 0%, rgba(248, 243, 232, 0.96) 52%, #efe6d4 100%);
 }
 .intro-progress-bar {
-  animation: introFillBar 1.5s linear forwards;
+  animation: introFillBar 3.5s linear forwards;
 }
 
 /* 2. Header tràn viền mượt mà & dòng ngày Âm lịch dưới chữ "Tịnh Âm" luôn hiện ĐỦ CHỮ */
@@ -3358,11 +3358,11 @@ html[data-theme="light"] .dw-item.is-selected {
   color: #6b4506;
 }
 
-/* ==================== v3.7: ĐẠO VỊ LỊCH ÂM, TRI ÂN NGUỒN TƯ LIỆU, MẸO iOS & SPLASH 1.5s ==================== */
+/* ==================== v3.8: ĐẠO VỊ LỊCH ÂM, TRI ÂN NGUỒN TƯ LIỆU, MẸO iOS & SPLASH 3.5s ==================== */
 
-/* Đồng bộ thanh tiến độ màn hình chào đúng 1.5 giây */
+/* Đồng bộ thanh tiến độ màn hình chào chuẩn 3.5 giây mượt mà */
 .intro-progress-bar {
-  animation: introFillBar 1.5s linear forwards;
+  animation: introFillBar 3.5s linear forwards;
 }
 
 /* Ghi chú đạo vị trong Tab Lịch Âm Dương */

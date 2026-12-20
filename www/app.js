@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.7 Tịnh Âm v1.6: Chuẩn Đạo Vị Lịch Âm, Màn Hình Chào 1.5s & Nguồn Kinh Chuẩn)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.8 Tịnh Âm v1.7: Trang Chào 3.5s Mượt Mà, Chuẩn Đạo Vị Lịch Âm & Nguồn Kinh Chuẩn)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -4986,7 +4986,7 @@
     document.getElementById('lich-detail-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // ==================== TRANG CHÀO MỞ ĐẦU (TỰ ĐÓNG SAU 1.5s HOẶC CHẠM VÀO NGAY) ====================
+  // ==================== TRANG CHÀO MỞ ĐẦU (TỰ ĐÓNG SAU 3.5s HOẶC CHẠM VÀO NGAY) ====================
   const introSplashEl = document.getElementById('intro-splash-overlay');
   if (introSplashEl) {
     let introDismissed = false;
@@ -5003,7 +5003,7 @@
       }, 440);
     };
 
-    introTimer = setTimeout(() => dismissIntroSplash(false), 1500);
+    introTimer = setTimeout(() => dismissIntroSplash(false), 3500);
     introSplashEl.addEventListener('click', () => dismissIntroSplash(true));
     introSplashEl.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
