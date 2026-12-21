@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Tịnh Âm" />
   <link rel="apple-touch-icon" href="images/tinh_am_icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=1.7" />
+  <link rel="stylesheet" href="style.css?v=1.8" />
   <style>
     /* Tối ưu riêng cho Cốc Cốc & trình duyệt di động: tràn viền 100%, không khung viền desktop */
     html, body {
@@ -423,164 +423,455 @@
           </div>
         </div>
 
-        <!-- 4. Cẩm Nang Giáo Lý & Hành Trì Chính Thống (6 Chủ Đề Chuẩn Mực) -->
-        <div class="dharma-cards" id="dharma-list">
-          <details class="dharma-accordion" open>
-            <summary>
-              <span class="dharma-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3v18M5 8h14" />
-                  <path d="M5 8l-2.5 5.5a3 3 0 0 0 5 0L5 8Z" />
-                  <path d="M19 8l-2.5 5.5a3 3 0 0 0 5 0L19 8Z" />
-                  <path d="M8 21h8" />
-                </svg>
-              </span>
-              <div>
-                <h3>Luật Nhân Quả &amp; Nghiệp Báo</h3>
-                <p>Nhân · Duyên · Quả — Ba tính chất &amp; Tam thế báo ứng</p>
-              </div>
-            </summary>
-            <div class="dharma-detail">
-              <p>Theo <strong>Phật Học Phổ Thông (HT. Thích Thiện Hoa)</strong> và Kinh Tạng, <strong>Nhân Quả</strong> (nói đủ là <strong>Nhân – Duyên – Quả</strong>) là định luật vận hành phổ quát của vũ trụ và nhân sinh: <strong>Nhân</strong> là nguyên nhân chính (như hạt giống); <strong>Duyên</strong> là các điều kiện phụ trợ (như đất, nước, ánh sáng, công chăm sóc); <strong>Quả</strong> là kết quả thành tựu khi nhân hội đủ duyên. Một nhân đơn lẻ không tự sanh quả nếu thiếu duyên.</p>
-              <ul class="dharma-list-clean">
-                <li><strong>Nhân nào quả nấy &amp; tự làm tự chịu:</strong> Gieo nhân thiện chiêu cảm quả an vui, gieo nhân bất thiện chiêu cảm quả khổ đau; nghiệp do thân – khẩu – ý có tác ý (<em>Cetanā</em>) tạo nên, không ai có thể ban phước, giáng họa hay chịu thay cho ai.</li>
-                <li><strong>Nhân quả tương tục:</strong> Trong nhân đã hàm chứa quả và quả lại làm nhân cho đời sau nối tiếp không dứt. Nghiệp chia thành <em>Biệt nghiệp</em> (nghiệp riêng từng cá nhân) và <em>Cộng nghiệp</em> (nghiệp chung của gia đình, cộng đồng).</li>
-                <li><strong>Thông suốt ba đời (Tam thế báo ứng):</strong> Gồm <strong>Hiện báo</strong> (tạo nhân đời này, trả quả ngay đời này), <strong>Sanh báo</strong> (tạo nhân đời này, trả quả ở đời kế tiếp) và <strong>Hậu báo</strong> (tạo nhân đời này, trải qua nhiều đời sau mới đủ duyên trổ quả).</li>
-                <li><strong>Chuyển hóa nghiệp báo bằng Chánh pháp:</strong> Đạo Phật không chủ trương định mệnh cố định (túc mệnh luận). Nghiệp bất thiện đã gieo không tự mất, nhưng người biết sám hối, giữ giới, đoạn ác tu thiện sẽ tạo thêm thiện duyên và thiện nghiệp mạnh mẽ để làm quả xấu giảm nhẹ hoặc khó đủ duyên trổ quả (như nắm muối bỏ vào sông lớn vị mặn tự tan loãng — <em>Kinh Hạt Muối, Tăng Chi Bộ</em>).</li>
-              </ul>
-              <div class="dharma-verse-box">“Nghiệp đã tạo không mất, khi nhân duyên hội đủ, quả báo tự mình lãnh thọ.” (<em>Kinh Đại Bảo Tích</em>)<br/>“Bồ-tát sợ nhân, chúng sanh sợ quả.”</div>
-            </div>
-          </details>
+        <!-- 4. Cẩm Nang Thiền Quán, Giáo Pháp & Nghi Thức Tự Tu Tập Tại Gia (v1.8 · 3 Nhóm Chuẩn Chánh Pháp) -->
+        <div class="phap-hub-wrap" id="phap-hub-wrap">
+          <div class="phap-cat-tabs" id="phap-cat-tabs" role="tablist" aria-label="Chọn nhóm pháp tu tập">
+            <button type="button" class="phap-cat-btn active" data-phap-cat="thien-quan" role="tab" aria-selected="true">Thiền Quán (5)</button>
+            <button type="button" class="phap-cat-btn" data-phap-cat="giao-phap" role="tab" aria-selected="false">Giáo Pháp (6)</button>
+            <button type="button" class="phap-cat-btn" data-phap-cat="nghi-thuc" role="tab" aria-selected="false">Nghi Thức (4)</button>
+          </div>
 
-          <details class="dharma-accordion">
-            <summary>
-              <span class="dharma-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3C10.2 5.5 10.2 7.8 12 9.5C13.8 7.8 13.8 5.5 12 3Z" fill="rgba(228,186,88,0.28)" />
-                  <path d="M6 13h12l-1.5 5h-9L6 13Z" />
-                  <path d="M8 21h8" />
-                </svg>
-              </span>
+          <!-- ĐỒNG HỒ NGỒI THIỀN KÈM CHUÔNG GIA TRÌ (HIỂN THỊ TRONG NHÓM THIỀN QUÁN) -->
+          <div class="med-timer-card" id="med-timer-card" data-phap-group="thien-quan">
+            <div class="med-timer-top">
               <div>
-                <h3>Nghi Thức Công Phu Sáng / Tối Tại Gia</h3>
-                <p>Trình tự 6 bước chuẩn mực kèm các bài kệ tụng</p>
+                <span class="badge-gold">Đồng Hồ Tọa Thiền · Chuông Gia Trì</span>
+                <h3 class="med-timer-heading">Tự Tọa Thiền Tại Nhà</h3>
               </div>
-            </summary>
-            <div class="dharma-detail">
-              <p><strong>1. Tịnh tâm &amp; Nguyện hương:</strong> Rửa tay sạch sẽ, chỉnh y phục trang nghiêm, chắp tay niệm:</p>
-              <div class="dharma-verse-box">Nguyện đem lòng thành kính, gởi theo đám mây hương, phưởng phất khắp mười phương, cúng dường ngôi Tam Bảo.</div>
-              <p><strong>2. Đảnh lễ Tam Bảo (3 lạy):</strong> <em>Nhất tâm đảnh lễ Nam Mô Thường Trụ Thập Phương Phật / Pháp / Tăng.</em></p>
-              <p><strong>3. Kệ Khai Kinh:</strong></p>
-              <div class="dharma-verse-box">Phật pháp rộng sâu rất nhiệm mầu, trăm ngàn muôn kiếp khó tìm cầu. Con nay thấy nghe chuyên trì niệm, nguyện tỏ Như Lai nghĩa nhiệm mầu.</div>
-              <p><strong>4. Tụng kinh / Niệm Phật / Trì chú:</strong> Chọn một bộ kinh trong mục <em>Kinh</em> (như Bát Nhã Tâm Kinh, Phẩm Phổ Môn, Kinh A Di Đà) hoặc niệm Phật / trì chú kết hợp lần chuỗi 108 hạt.</p>
-              <p><strong>5. Tam Tự Quy Y:</strong> Tự quy y Phật, xin nguyện chúng sanh, thể theo đạo cả, phát lòng vô thượng. (Tự quy y Pháp · Tự quy y Tăng).</p>
-              <p><strong>6. Kệ Hồi Hướng:</strong></p>
-              <div class="dharma-verse-box">Nguyện đem công đức này, hướng về khắp tất cả, đệ tử và chúng sanh, đều trọn thành Phật đạo.</div>
+              <span class="med-status-pill" id="med-status-pill">Sẵn sàng</span>
             </div>
-          </details>
 
-          <details class="dharma-accordion">
-            <summary>
-              <span class="dharma-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(228,186,88,0.12)" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </span>
-              <div>
-                <h3>Ngũ Giới — Năm Giới Căn Bản Của Phật Tử Tại Gia</h3>
-                <p>Nền tảng đạo đức phòng hộ thân khẩu và vun bồi phước đức</p>
+            <div class="med-clock-display">
+              <div class="med-clock-time" id="med-clock-time">15:00</div>
+              <div class="med-progress-track" aria-hidden="true">
+                <div class="med-progress-fill" id="med-progress-fill"></div>
               </div>
-            </summary>
-            <div class="dharma-detail">
-              <p>Theo <em>Phật Học Phổ Thông (Khóa I — Nhân Thừa Phật Giáo)</em>, <strong>Ngũ Giới</strong> là năm nguyên tắc đạo đức nền tảng giúp người tại gia giữ gìn nhân phẩm, tránh tạo ác nghiệp và tăng trưởng tâm từ bi:</p>
-              <ul class="dharma-list-clean">
-                <li><strong>1. Không sát sanh:</strong> Không giết hại hay xúi giục giết hại chúng sanh; tôn trọng sự sống và nuôi dưỡng lòng từ bi.</li>
-                <li><strong>2. Không trộm cắp:</strong> Không lấy của không cho; tôn trọng tài sản hợp pháp của người khác và thực hành hạnh bố thí.</li>
-                <li><strong>3. Không tà dâm:</strong> Giữ gìn tiết hạnh, chung thủy trong đời sống gia đình, không xâm phạm hạnh phúc người khác.</li>
-                <li><strong>4. Không nói dối:</strong> Giữ gìn lời nói chân thật, ngay thẳng, hòa nhã; tránh vọng ngữ, chia rẽ, ác khẩu và thêu dệt.</li>
-                <li><strong>5. Không uống rượu và chất say nghiện:</strong> Tránh rượu bia và các chất làm mờ lý trí, bảo vệ sự tỉnh táo và bốn giới trên.</li>
-              </ul>
+              <p class="med-guide-line" id="med-guide-line">1 tiếng chuông khai tọa · 3 tiếng chuông xả thiền chậm rãi</p>
             </div>
-          </details>
 
-          <details class="dharma-accordion">
-            <summary>
-              <span class="dharma-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 4C9.5 8.5 9.5 13 12 18C14.5 13 14.5 8.5 12 4Z" fill="rgba(228,186,88,0.2)" />
-                  <path d="M12 18C7.5 15 5 11 5.5 7C8.5 8.5 10.5 12 12 18Z" />
-                  <path d="M12 18C16.5 15 19 11 18.5 7C15.5 8.5 13.5 12 12 18Z" />
-                  <path d="M6 20.5h12" />
-                </svg>
-              </span>
-              <div>
-                <h3>Pháp Môn Tịnh Độ (Tín · Nguyện · Hạnh)</h3>
-                <p>Chánh hạnh niệm Phật nhiếp tâm theo Kinh A Di Đà</p>
-              </div>
-            </summary>
-            <div class="dharma-detail">
-              <p>Pháp môn Tịnh Độ lấy <strong>Tín – Nguyện – Hạnh</strong> làm ba tư lương căn bản (theo <em>Kinh Phật Thuyết A Di Đà</em> và chư Tổ Tịnh Độ tông):</p>
-              <ul class="dharma-list-clean">
-                <li><strong>Tín:</strong> Tin sâu lý nhân quả, tin tự tánh thanh tịnh sẵn có nơi mình và tin vào bốn mươi tám đại nguyện tiếp dẫn của Đức Phật A Di Đà.</li>
-                <li><strong>Nguyện:</strong> Phát tâm nhàm lìa khổ đau luân hồi, chí thành hồi hướng công đức cầu sanh Tây Phương Cực Lạc để thành tựu Phật đạo, trở lại độ chúng sanh.</li>
-                <li><strong>Hạnh:</strong> Chuyên tâm trì niệm danh hiệu <strong>Nam Mô A Di Đà Phật</strong> đến chỗ nhất tâm bất loạn, kết hợp giữ giới và làm các hạnh lành.</li>
-              </ul>
-              <p><strong>Phương pháp nhiếp tâm:</strong> Thực hành <em>“Miệng niệm rõ ràng, tai nghe rành rẽ, tâm ghi nhớ từng câu”</em>; có thể mở điệu niệm tại mục <strong>Niệm Kinh</strong> kết hợp lần hạt tại mục <strong>Tràng Hạt 108</strong>.</p>
+            <div class="med-preset-row" id="med-preset-row" aria-label="Chọn thời lượng ngồi thiền">
+              <button type="button" class="med-chip" data-med-min="5">5p</button>
+              <button type="button" class="med-chip" data-med-min="10">10p</button>
+              <button type="button" class="med-chip active" data-med-min="15">15p</button>
+              <button type="button" class="med-chip" data-med-min="20">20p</button>
+              <button type="button" class="med-chip" data-med-min="30">30p</button>
+              <button type="button" class="med-chip" data-med-min="45">45p</button>
             </div>
-          </details>
 
-          <details class="dharma-accordion">
-            <summary>
-              <span class="dharma-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" stroke-dasharray="3 2" />
-                  <circle cx="12" cy="12" r="4.5" fill="rgba(228,186,88,0.2)" />
-                  <circle cx="12" cy="12" r="1.2" fill="currentColor" />
-                </svg>
-              </span>
-              <div>
-                <h3>Quán Niệm Hơi Thở (Thiền Chánh Niệm)</h3>
-                <p>Phương pháp an trú tâm theo Kinh Quán Niệm Hơi Thở</p>
-              </div>
-            </summary>
-            <div class="dharma-detail">
-              <p>Quán niệm hơi thở (<em>Ānāpānasati</em>) là pháp môn căn bản giúp điều hòa thân tâm, làm nền tảng phát triển Tứ Niệm Xứ:</p>
-              <ul class="dharma-list-clean">
-                <li><strong>1. Điều thân:</strong> Ngồi kiết già, bán già hoặc ngồi ghế ngay ngắn, giữ lưng thẳng tự nhiên, thả lỏng vai và cơ mặt.</li>
-                <li><strong>2. Biết rõ hơi thở vào – ra:</strong> Không cưỡng ép hơi thở; <em>thở vào dài biết thở vào dài, thở ra ngắn biết thở ra ngắn</em>, giữ chú ý nhẹ nhàng nơi cửa mũi hoặc bụng.</li>
-                <li><strong>3. Quán chiếu vọng niệm:</strong> Khi tâm chạy theo suy nghĩ quá khứ hay vị lai, chỉ chánh niệm nhận biết rồi nhẹ nhàng đưa sự chú ý trở về với hơi thở hiện tại.</li>
-                <li><strong>4. Duy trì chánh niệm trong bốn oai nghi:</strong> Áp dụng sự tỉnh giác cả khi đi, đứng, nằm, ngồi để tâm thường an trú và thanh tịnh.</li>
-              </ul>
+            <div class="med-interval-row" id="med-interval-row" aria-label="Chuông nhắc chánh niệm giữa giờ">
+              <span class="med-interval-lbl">Chuông nhắc:</span>
+              <button type="button" class="med-int-btn active" data-med-int="0">Tắt</button>
+              <button type="button" class="med-int-btn" data-med-int="5">Mỗi 5p</button>
+              <button type="button" class="med-int-btn" data-med-int="10">Mỗi 10p</button>
             </div>
-          </details>
 
-          <details class="dharma-accordion">
-            <summary>
-              <span class="dharma-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="17" rx="2.5" />
-                  <path d="M16 2v4M8 2v4M3 10h18" />
-                </svg>
-              </span>
-              <div>
-                <h3>Lịch Ăn Chay &amp; Các Kỳ Trai Giới</h3>
-                <p>Tra cứu Nhị trai · Tứ trai · Lục trai · Thập trai theo Âm lịch</p>
-              </div>
-            </summary>
-            <div class="dharma-detail">
-              <p>Ăn chay kỳ là phương tiện nuôi dưỡng lòng từ bi (trưởng dưỡng từ tâm) và hỗ trợ giữ gìn giới không sát sanh. Theo truyền thống Phật giáo Việt Nam (<em>Phật Học Phổ Thông — Bài Ăn Chay</em>), các kỳ ăn chay Âm lịch gồm:</p>
-              <div class="fasting-grid">
-                <div class="fasting-row"><strong>Nhị trai (2 ngày/tháng):</strong> Mùng 1 và Rằm (15).</div>
-                <div class="fasting-row"><strong>Tứ trai (4 ngày/tháng):</strong> Mùng 1, 14, 15 và 30 (tháng thiếu đổi sang 29).</div>
-                <div class="fasting-row"><strong>Lục trai (6 ngày/tháng):</strong> Mùng 8, 14, 15, 23, 29 và 30 (tháng thiếu: 28, 29).</div>
-                <div class="fasting-row"><strong>Thập trai (10 ngày/tháng):</strong> Mùng 1, 8, 14, 15, 18, 23, 24, 28, 29 và 30 (tháng thiếu: 27, 28, 29).</div>
-              </div>
+            <div class="med-actions-row">
+              <button type="button" class="btn-gold-pill med-btn-main" id="btn-med-start">Bắt đầu ngồi thiền</button>
+              <button type="button" class="util-btn med-btn-reset" id="btn-med-reset">Đặt lại</button>
             </div>
-          </details>
+
+            <p class="med-ios-note" id="med-ios-note"><strong>iPhone / iPad:</strong> Vui lòng tắt nút gạt <em>Im lặng</em> bên hông máy và giữ màn hình sáng để nghe tiếng chuông ngân trọn vẹn.</p>
+          </div>
+
+          <div class="dharma-cards" id="dharma-list">
+
+            <!-- ==================== NHÓM 1: THIỀN QUÁN TỰ TẬP TẠI NHÀ (5 BÀI) ==================== -->
+            <details class="dharma-accordion" data-phap-group="thien-quan" open>
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" stroke-dasharray="3 2" />
+                    <circle cx="12" cy="12" r="4.5" fill="rgba(228,186,88,0.2)" />
+                    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>1. Quán Niệm Hơi Thở (Ānāpānasati)</h3>
+                  <p>Tư thế · Đếm hơi thở (Sổ tức) · Xử lý vọng niệm &amp; cách xả thiền chuẩn</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Theo <em>Kinh Quán Niệm Hơi Thở (Ānāpānasati Sutta — Trung Bộ Kinh số 118)</em>, theo dõi hơi thở là pháp thiền căn bản và an toàn nhất do chính Đức Phật chỉ dạy, giúp thân tâm lắng dịu (Chỉ — <em>Samatha</em>) và làm nền tảng phát sanh trí tuệ quán chiếu (Quán — <em>Vipassanā</em>).</p>
+                <p><strong>Cách thực hành 5 bước tại nhà:</strong></p>
+                <ul class="dharma-list-clean">
+                  <li><strong>Bước 1 — Điều thân (Tư thế vững và thoải mái):</strong> Ngồi kiết già, bán già hoặc xếp bằng tự nhiên trên gối kê nhẹ sau mông. <strong>Người lớn tuổi hoặc đau khớp gối có thể ngồi trên ghế vững, hai bàn chân đặt phẳng trên sàn.</strong> Giữ cột sống thẳng tự nhiên (không ưỡn căng, không gù lưng), thả lỏng hai vai và cơ mặt, mắt khép nhẹ hoặc nhìn xuống cách mũi khoảng 1–1,5 mét, hai tay đặt nhẹ trên đùi.</li>
+                  <li><strong>Bước 2 — Theo dõi hơi thở tự nhiên (không ép thở):</strong> Tuyệt đối không cố hít thật sâu hay nín hơi; chỉ nhận biết rõ ràng hơi thở đi vào, đi ra nơi cửa mũi hoặc sự phồng – xẹp nhẹ của bụng. <em>“Thở vào dài biết thở vào dài; thở ra dài biết thở ra dài; thở vào ngắn biết thở vào ngắn; thở ra ngắn biết thở ra ngắn.”</em></li>
+                  <li><strong>Bước 3 — Đếm hơi thở (Sổ tức) cho người mới:</strong> Hít vào tự nhiên, khi thở ra đếm thầm “1”; tiếp tục đến “10” rồi quay lại “1”. Nếu giữa chừng quên số vì suy nghĩ chen vào, chỉ nhẹ nhàng nhận biết mình vừa suy nghĩ, không tự trách rồi bắt đầu lại từ “1”. Khi tâm đã lắng yên thì bỏ đếm, chỉ theo dõi hơi thở thuần túy (<em>Tùy tức</em>).</li>
+                  <li><strong>Bước 4 — Xử lý buồn ngủ &amp; suy nghĩ miên man:</strong> Nếu buồn ngủ, nặng đầu (<em>hôn trầm</em>): chỉnh lại lưng thẳng, mở hé mắt lấy ánh sáng hoặc đứng dậy đi <em>Thiền Hành</em>. Nếu suy nghĩ chạy liên tục (<em>trạo cử</em>): không gồng mình ép dẹp suy nghĩ; chỉ hay biết “đang suy nghĩ” rồi êm ái đưa chú ý trở về hơi thở.</li>
+                  <li><strong>Bước 5 — Xả thiền chậm rãi (rất quan trọng):</strong> Khi nghe 3 tiếng chuông kết thúc, không đứng bật dậy ngay. Hãy thở nhẹ vài hơi, chà hai lòng bàn tay cho ấm rồi áp nhẹ lên mặt, vuốt mắt – tai – cổ – vai, xoa bóp hai đầu gối, từ từ duỗi chân cho khí huyết lưu thông rồi mới đứng dậy.</li>
+                </ul>
+                <div class="dharma-verse-box">“Khi thở vào, vị ấy biết rõ: tôi đang thở vào. Khi thở ra, vị ấy biết rõ: tôi đang thở ra.” (<em>Kinh Quán Niệm Hơi Thở — HT. Thích Minh Châu dịch</em>)</div>
+              </div>
+            </details>
+
+            <details class="dharma-accordion" data-phap-group="thien-quan">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="7" height="7" rx="1.5" fill="rgba(228,186,88,0.16)" />
+                    <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                    <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                    <rect x="13" y="13" width="7" height="7" rx="1.5" fill="rgba(228,186,88,0.16)" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>2. Thiền Quán Tứ Niệm Xứ (Thân · Thọ · Tâm · Pháp)</h3>
+                  <p>Con đường chánh niệm tỉnh giác trực tiếp theo Kinh Trung Bộ 10</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Trong <em>Kinh Tứ Niệm Xứ (Satipaṭṭhāna Sutta — Trung Bộ 10 &amp; Trường Bộ 22)</em>, Đức Phật dạy đây là con đường trực tiếp giúp thanh lọc tâm ý, vượt khỏi sầu bi, chấm dứt khổ ưu bằng thái độ <strong>nhiệt tâm, tỉnh giác, chánh niệm, chế ngự tham ưu ở đời</strong> trên bốn lãnh vực:</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>1. Quán Thân trên Thân:</strong> Hay biết rõ hơi thở, bốn oai nghi (<em>đi biết đang đi, đứng biết đang đứng, ngồi biết đang ngồi, nằm biết đang nằm</em>) và từng việc làm hằng ngày (ăn, uống, rửa mặt, quét nhà); quán thân do Tứ đại (Đất, Nước, Gió, Lửa) hòa hợp nên vô thường.</li>
+                  <li><strong>2. Quán Thọ trên các Cảm Thọ:</strong> Khi cảm giác dễ chịu (<em>Lạc thọ</em>), khó chịu (<em>Khổ thọ</em>) hay trung tính (<em>Xả thọ</em>) khởi lên trên thân hay tâm, chỉ nhận biết trung thực “đây là thọ khổ/thọ lạc đang sanh và đang biến đổi” — không bám víu thọ lạc, không bực bội chống đối thọ khổ.</li>
+                  <li><strong>3. Quán Tâm trên Tâm:</strong> Nhìn thẳng trạng thái tâm hiện tại như soi gương: tâm đang có tham biết có tham, đang có sân biết có sân, đang lo âu biết lo âu, đang yên tĩnh biết yên tĩnh. Khi kịp nhận ra “tôi đang giận”, cơn giận tự hạ nhiệt và không sai khiến được lời nói hay hành động.</li>
+                  <li><strong>4. Quán Pháp trên các Pháp:</strong> Nhận diện sự sanh diệt của năm chướng ngại (<em>Ngũ triền cái</em>: Tham dục, Sân hận, Hôn trầm, Trạo hối, Hoài nghi) và vun bồi bảy yếu tố giác ngộ (<em>Thất Giác Chi</em>: Niệm, Trạch pháp, Tinh tấn, Hỷ, Khinh an, Định, Xả).</li>
+                </ul>
+                <p><strong>Lưu ý tránh sai lệch:</strong> Tứ Niệm Xứ là <strong>quan sát khách quan không phán xét</strong> — không đè nén cảm xúc, cũng không suy diễn phân tích thành dòng suy nghĩ miên man.</p>
+              </div>
+            </details>
+
+            <details class="dharma-accordion" data-phap-group="thien-quan">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20.5s-7-4.5-8.5-9A5 5 0 0 1 12 6.8a5 5 0 0 1 8.5 4.7c-1.5 4.5-8.5 9-8.5 9Z" fill="rgba(228,186,88,0.18)" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>3. Thiền Rải Tâm Từ (Tứ Vô Lượng Tâm · Mettā)</h3>
+                  <p>Nuôi dưỡng tâm hiền hòa, hóa giải sân hận và an giấc mỗi tối</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> <em>Tâm Từ (Mettā)</em> là lòng thiện lành mong ước chân thành cho mình và mọi loài được bình an, không oan trái — đứng đầu <strong>Tứ Vô Lượng Tâm</strong> (<em>Từ · Bi · Hỷ · Xả</em>). Theo <em>Kinh Tăng Chi Bộ</em>, người thường tu tập tâm từ được 11 lợi ích thiết thực như ngủ ngon, thức dậy an lạc, gương mặt hiền hòa và tâm dễ định tĩnh.</p>
+                <p><strong>Thực hành theo 4 vòng chuẩn mực (theo Kinh Từ Bi &amp; Thanh Tịnh Đạo):</strong></p>
+                <ul class="dharma-list-clean">
+                  <li><strong>Vòng 1 — Hướng về chính mình trước:</strong> Ngồi yên, thở nhẹ 3–5 hơi rồi thầm khởi niệm chân thành: <em>“Nguyện cho tôi không oan trái, không sân hận, không khổ thân, không khổ tâm, luôn biết giữ gìn mình được an vui.”</em> (Tâm mình phải dịu êm trước mới có năng lượng lành gửi đến người khác).</li>
+                  <li><strong>Vòng 2 — Người thân &amp; bậc ân nhân:</strong> Hình dung cha mẹ, thầy tổ, vợ/chồng, con cái, bạn lành và gửi câu chúc an lành như trên đến từng người.</li>
+                  <li><strong>Vòng 3 — Người trung lập:</strong> Hướng tâm từ đến những người không thân không ghét quanh mình (hàng xóm, đồng nghiệp, người đi đường).</li>
+                  <li><strong>Vòng 4 — Người từng có hiềm khích &amp; tất cả chúng sanh:</strong> Khi tâm đã đủ mềm dịu, tập gửi lời chúc bình an đến người từng làm mình phiền lòng để tự cởi trói oán kết trong tâm mình, rồi mở rộng khắp mười phương chúng sanh.</li>
+                </ul>
+                <p><strong>Lưu ý tránh sai lệch:</strong> Tâm Từ là lòng thương rộng mở không chiếm hữu (khác với ái luyến vị kỷ). Nếu đang quá giận ai đó, không ép mình rải tâm từ đến họ ngay lập tức — cứ thực tập vững ở Vòng 1 và Vòng 2 trước.</p>
+                <div class="dharma-verse-box">“Nguyện cho tất cả chúng sanh được an lạc, thoát khỏi oan trái, sân hận và khổ đau.” (<em>Kinh Từ Bi — Karaṇīya Metta Sutta</em>)</div>
+              </div>
+            </details>
+
+            <details class="dharma-accordion" data-phap-group="thien-quan">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19h16" />
+                    <path d="M8 15c1.5-2.5 2.5-5 4-5s2.5 2.5 4 5" />
+                    <circle cx="12" cy="6" r="2" fill="rgba(228,186,88,0.24)" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>4. Thiền Hành (Đi Kinh Hành Chánh Niệm)</h3>
+                  <p>Thực hành định tâm trong từng bước chân — hợp người lớn tuổi &amp; đau gối</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Thiền không chỉ là ngồi yên mà còn thực hành ngay trong chuyển động. Theo <em>Kinh Tăng Chi Bộ (Chương Năm Pháp)</em>, đi kinh hành mang lại năm lợi ích: bền sức đi xa, tăng trưởng tinh tấn, ít bệnh tật, tiêu hóa tốt và định lực đạt được khi kinh hành được duy trì bền vững. Đây cũng là pháp tu rất lành cho người lớn tuổi đau gối hoặc người ngồi lâu dễ buồn ngủ.</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>Bước 1 — Chọn đoạn đường:</strong> Chọn lối đi phẳng, yên tĩnh dài khoảng 5–15 bước chân ngay trong phòng, hành lang hoặc sân nhà. Giữ thân thẳng tự nhiên, hai tay buông nhẹ hoặc chắp trước bụng/sau lưng, mắt nhìn xuống phía trước khoảng 1,5–2 mét.</li>
+                  <li><strong>Bước 2 — Biết rõ từng bước chân:</strong> Đi chậm hơn bình thường một chút nhưng vững chãi, tự nhiên. Đặt trọn sự hay biết nơi lòng bàn chân: <em>dở lên – bước tới – đặt xuống</em> chạm đất (có thể kết hợp hơi thở hoặc niệm thầm danh hiệu <em>A Di Đà Phật</em> theo từng bước).</li>
+                  <li><strong>Bước 3 — Quay đầu trong tỉnh giác:</strong> Đi hết đoạn đường, dừng lại một nhịp ngắn, biết rõ “đang đứng yên”, rồi chậm rãi xoay người lại, biết rõ “đang xoay” trước khi tiếp tục bước.</li>
+                </ul>
+                <p><strong>Lưu ý tránh sai lệch:</strong> Không cố bước quá chậm đến mức mất thăng bằng hay căng cứng cơ chân; nếu tâm chạy đi suy nghĩ, chỉ cần biết rồi quay lại cảm giác bàn chân chạm đất.</p>
+              </div>
+            </details>
+
+            <details class="dharma-accordion" data-phap-group="thien-quan">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 3.5 19h17L12 3Z" fill="rgba(228,186,88,0.14)" />
+                    <path d="M12 9.5v4.2M12 16.5h.01" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>5. Nguyên Tắc An Toàn Khi Tự Tu Thiền Tại Nhà</h3>
+                  <p>6 điều cần nắm vững để tu đúng Chánh pháp, không rơi vào sai lệch</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p>Tự hành thiền tại gia rất quý, nhưng để thân tâm ngày càng thanh thản, vững vàng và tuyệt đối tránh tu sai cách, hành giả cần giữ vững 6 nguyên tắc cốt lõi:</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>1. Không ép hơi thở, không tự ý “vận khí”:</strong> Luôn để hơi thở diễn ra tự nhiên theo nhu cầu cơ thể; không nín thở kéo dài hay tự tập dẫn khí theo lời truyền miệng vì dễ gây tức ngực, nặng đầu, rối loạn nhịp thở.</li>
+                  <li><strong>2. Không mong cầu cảnh giới lạ hay thần thông:</strong> Nếu lúc ngồi xuất hiện cảm giác nhẹ bẫng, ánh sáng, hình ảnh, âm thanh hay cảm xúc dâng trào — tất cả đều chỉ là <em>hiện tượng tạm thời do thân tâm định lắng sinh ra</em>. Chỉ biết rồi buông qua, quay về hơi thở, tuyệt đối không chấp thật, không sợ hãi cũng không khoe khoang.</li>
+                  <li><strong>3. Tôn trọng thể trạng &amp; thời lượng vừa sức:</strong> Không ngồi thiền ngay sau khi ăn quá no (nên cách 45–60 phút) hoặc lúc quá mệt mỏi, thiếu ngủ. Người mới và người lớn tuổi nên bắt đầu từ 5–15 phút mỗi lần rồi tăng dần, ưu tiên ngồi ghế thẳng lưng nếu đau khớp gối.</li>
+                  <li><strong>4. Thận trọng khi đang gặp bất ổn tâm lý nặng:</strong> Nếu đang trong giai đoạn trầm cảm nặng, hoang tưởng hay sang chấn tâm lý cấp tính, <strong>không nên tự ép ngồi nhắm mắt kéo dài một mình</strong>; hãy ưu tiên <em>Thiền Hành</em> mở mắt, nghe niệm Phật êm dịu và tham vấn bác sĩ chuyên khoa cùng thiện tri thức.</li>
+                  <li><strong>5. Thước đo tu đúng Chánh pháp:</strong> Kết quả tu tập không đo bằng số giờ ngồi hay cảnh giới lạ, mà đo bằng việc <strong>hằng ngày ta bớt tham lam, bớt nóng giận, bớt cố chấp, biết lắng nghe và sống tử tế hơn với gia đình</strong>.</li>
+                  <li><strong>6. Luôn xả thiền từ tốn &amp; học hỏi từ nguồn chính thống:</strong> Nếu thấy căng đầu, tức ngực thì mở mắt thở đều, xả thiền ngay. Khi muốn hành trì chuyên sâu, nên thỉnh giáo quý chư Tăng Ni và các thiền viện uy tín.</li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- ==================== NHÓM 2: CÁC GIÁO PHÁP CĂN BẢN (6 BÀI) ==================== -->
+            <details class="dharma-accordion hidden" data-phap-group="giao-phap">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="7.5" r="3.5" fill="rgba(228,186,88,0.18)" />
+                    <circle cx="7.5" cy="15.5" r="3.5" />
+                    <circle cx="16.5" cy="15.5" r="3.5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>1. Tam Pháp Ấn (Vô Thường · Khổ · Vô Ngã)</h3>
+                  <p>Thước đo nhận diện Chánh pháp &amp; cách ứng dụng buông chấp</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Theo <em>Kinh Pháp Cú (Kệ 277–279)</em>, <em>Kinh Tạp A-hàm</em> và <em>Phật Học Phổ Thông</em>, <strong>Tam Pháp Ấn</strong> là ba dấu ấn chân lý làm thước đo phân biệt Chánh pháp với các học thuyết sai lệch (kinh Đại Thừa thường nêu: <em>Chư hành vô thường · Chư pháp vô ngã · Niết-bàn tịch tịnh</em>):</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>Vô Thường (Anicca):</strong> Mọi sự vật hiện tượng do nhân duyên hòa hợp đều biến đổi từng sát-na theo chu trình <em>Sanh – Trụ – Dị – Diệt</em>, không gì đứng yên bất biến. Nhờ thấy vô thường mà ta biết trân quý người thân trong hiện tại và bớt suy sụp khi gặp đổi thay.</li>
+                  <li><strong>Khổ (Dukkha):</strong> Vì mọi pháp hữu vi đều vô thường, bất toàn nên nếu bám chặt, mong nó đừng thay đổi thì khổ đau sanh khởi. Thấy rõ tính bất toàn giúp ta tỉnh thức, không chạy đuổi mù quáng theo dục lạc tạm bợ.</li>
+                  <li><strong>Vô Ngã (Anattā):</strong> Không có một “cái tôi” đơn độc, thường hằng, tự chủ tuyệt đối nào đứng riêng biệt ngoài năm uẩn và nhân duyên. Hiểu vô ngã giúp giảm bớt tự cao, cố chấp và mở rộng lòng cảm thông.</li>
+                </ul>
+                <p><strong>Lưu ý tránh sai lệch:</strong> Vô thường và Vô ngã không phải bi quan hay buông xuôi — trái lại, chính vì mọi thứ luôn chuyển biến theo nhân duyên nên người biết tu tập <strong>luôn có cơ hội chuyển hóa nghiệp xấu thành đời sống thiện lành</strong>.</p>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="giao-phap">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18M5 8h14" />
+                    <path d="M5 8l-2.5 5.5a3 3 0 0 0 5 0L5 8Z" />
+                    <path d="M19 8l-2.5 5.5a3 3 0 0 0 5 0L19 8Z" />
+                    <path d="M8 21h8" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>2. Luật Nhân Quả &amp; Nghiệp Báo</h3>
+                  <p>Nhân · Duyên · Quả — Ba tính chất &amp; Tam thế báo ứng</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p>Theo <strong>Phật Học Phổ Thông (HT. Thích Thiện Hoa)</strong> và Kinh Tạng, <strong>Nhân Quả</strong> (nói đủ là <strong>Nhân – Duyên – Quả</strong>) là định luật vận hành phổ quát của vũ trụ và nhân sinh: <strong>Nhân</strong> là nguyên nhân chính (như hạt giống); <strong>Duyên</strong> là các điều kiện phụ trợ (như đất, nước, ánh sáng, công chăm sóc); <strong>Quả</strong> là kết quả thành tựu khi nhân hội đủ duyên. Một nhân đơn lẻ không tự sanh quả nếu thiếu duyên.</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>Nhân nào quả nấy &amp; tự làm tự chịu:</strong> Gieo nhân thiện chiêu cảm quả an vui, gieo nhân bất thiện chiêu cảm quả khổ đau; nghiệp do thân – khẩu – ý có tác ý (<em>Cetanā</em>) tạo nên, không ai có thể ban phước, giáng họa hay chịu thay cho ai.</li>
+                  <li><strong>Nhân quả tương tục:</strong> Trong nhân đã hàm chứa quả và quả lại làm nhân cho đời sau nối tiếp không dứt. Nghiệp chia thành <em>Biệt nghiệp</em> (nghiệp riêng từng cá nhân) và <em>Cộng nghiệp</em> (nghiệp chung của gia đình, cộng đồng).</li>
+                  <li><strong>Thông suốt ba đời (Tam thế báo ứng):</strong> Gồm <strong>Hiện báo</strong> (tạo nhân đời này, trả quả ngay đời này), <strong>Sanh báo</strong> (tạo nhân đời này, trả quả ở đời kế tiếp) và <strong>Hậu báo</strong> (tạo nhân đời này, trải qua nhiều đời sau mới đủ duyên trổ quả).</li>
+                  <li><strong>Chuyển hóa nghiệp báo bằng Chánh pháp:</strong> Đạo Phật không chủ trương định mệnh cố định (túc mệnh luận). Nghiệp bất thiện đã gieo không tự mất, nhưng người biết sám hối, giữ giới, đoạn ác tu thiện sẽ tạo thêm thiện duyên và thiện nghiệp mạnh mẽ để làm quả xấu giảm nhẹ hoặc khó đủ duyên trổ quả (như nắm muối bỏ vào sông lớn vị mặn tự tan loãng — <em>Kinh Hạt Muối, Tăng Chi Bộ</em>).</li>
+                </ul>
+                <div class="dharma-verse-box">“Nghiệp đã tạo không mất, khi nhân duyên hội đủ, quả báo tự mình lãnh thọ.” (<em>Kinh Đại Bảo Tích</em>)<br/>“Bồ-tát sợ nhân, chúng sanh sợ quả.”</div>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="giao-phap">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4 7v5c0 5 3.5 8.5 8 9.5 4.5-1 8-4.5 8-9.5V7l-8-4Z" fill="rgba(228,186,88,0.14)" />
+                    <path d="M9 12h6M12 9v6" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>3. Thập Thiện Nghiệp (3 Thân · 4 Khẩu · 3 Ý)</h3>
+                  <p>Mười hạnh lành tịnh hóa trọn vẹn thân – khẩu – ý hằng ngày</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Theo <em>Kinh Thập Thiện Nghiệp Đạo</em> và <em>Phật Học Phổ Thông (Khóa II)</em>, <strong>Thập Thiện</strong> mở rộng từ Ngũ Giới để thanh lọc trọn vẹn cả hành động, lời nói và ý nghĩ của người tu tại gia:</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>3 Thân nghiệp thiện:</strong> (1) <em>Không sát sanh</em> — tôn trọng mạng sống, nuôi lòng từ; (2) <em>Không trộm cắp</em> — sống liêm chính, biết sẻ chia; (3) <em>Không tà hạnh</em> — giữ gìn hạnh phúc và thủy chung gia đình.</li>
+                  <li><strong>4 Khẩu nghiệp thiện:</strong> (4) <em>Không nói dối</em> (chân thật); (5) <em>Không nói hai chiều gây chia rẽ</em> (hòa giải); (6) <em>Không nói lời thô ác chửi rủa</em> (dịu hòa); (7) <em>Không nói lời thêu dệt vô ích</em> (nói điều có lợi ích, đúng lúc).</li>
+                  <li><strong>3 Ý nghiệp thiện:</strong> (8) <em>Không tham lam</em> — tập sống thiểu dục tri túc (ít muốn biết đủ); (9) <em>Không sân hận</em> — thực hành nhẫn nhịn và từ bi; (10) <em>Không si mê tà kiến</em> — tin sâu nhân quả, học hỏi Chánh pháp, tránh mê tín.</li>
+                </ul>
+                <p><strong>Thực hành tại nhà:</strong> Trong sinh hoạt gia đình và khi dùng mạng xã hội, <strong>4 nghiệp miệng</strong> là dễ sơ suất nhất. Chỉ cần dừng lại một nhịp thở trước khi nói hoặc bình luận để tự hỏi “lời này có chân thật, tử tế và lợi ích không?” là đã hành trì Thập Thiện thiết thực.</p>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="giao-phap">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" fill="rgba(228,186,88,0.14)" />
+                    <circle cx="12" cy="12" r="2.2" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>4. Lục Độ Ba-la-mật (Sáu Hạnh Tu Giữa Đời Thường)</h3>
+                  <p>Bố thí · Trì giới · Nhẫn nhục · Tinh tấn · Thiền định · Trí tuệ</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Theo <em>Phật Học Phổ Thông (Khóa V — Bồ Tát Thừa)</em>, <strong>Lục Độ Ba-la-mật</strong> là sáu pháp thực hành giúp người tại gia chuyển hóa phiền não ngay giữa công việc và đời sống hằng ngày:</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>1. Bố thí (chữa tâm tham):</strong> Sẻ chia vật chất (<em>Tài thí</em>), truyền trao lời lành – kinh sách đúng pháp (<em>Pháp thí</em>) và đem lại sự an tâm, không sợ hãi cho người khác (<em>Vô úy thí</em>).</li>
+                  <li><strong>2. Trì giới (chữa sự phóng dật):</strong> Giữ gìn Ngũ Giới, Thập Thiện làm hàng rào bảo vệ sự bình an cho mình và người.</li>
+                  <li><strong>3. Nhẫn nhục (chữa tâm sân):</strong> Vững chãi trước nghịch cảnh, lời trách móc hay khó khăn bằng hiểu biết và bao dung, không trả đũa oán thù.</li>
+                  <li><strong>4. Tinh tấn (chữa sự giải đãi):</strong> Bền bỉ giữ nếp sống thiện lành và thời khóa tu học đều đặn mỗi ngày.</li>
+                  <li><strong>5. Thiền định (chữa tâm tán loạn):</strong> Giữ nội tâm điềm tĩnh, chú tâm trọn vẹn vào việc đang làm, không hoảng loạn trước biến cố.</li>
+                  <li><strong>6. Trí tuệ (chữa tâm si mê):</strong> Thấu suốt nhân duyên, vô thường, vô ngã — là ngọn đèn dẫn đường cho năm hạnh trên (làm việc thiện với tâm trong sáng, không chấp công hay kể lể mới trọn nghĩa <em>Ba-la-mật</em>).</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="giao-phap">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="9" r="3" fill="rgba(228,186,88,0.18)" />
+                    <circle cx="16" cy="10" r="2.5" />
+                    <path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" />
+                    <path d="M14.5 15c2 .2 3.8 1.5 4.5 4" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>5. Tứ Nhiếp Pháp (Bốn Phép Sống Hòa Hợp)</h3>
+                  <p>Bố thí · Ái ngữ · Lợi hành · Đồng sự — Giữ gìn hòa khí gia đình</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa cốt lõi:</strong> Trong <em>Kinh Tăng Chi Bộ (A.ii.32)</em>, Đức Phật dạy bốn phép <strong>Tứ Nhiếp Pháp</strong> là phương tiện xây dựng tình thương bền chặt và cảm hóa người xung quanh <em>“như trục nâng bánh xe”</em>:</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>1. Bố thí:</strong> Rộng lòng chia sẻ sự quan tâm, thời gian và vật chất đúng lúc người thân cần — không keo kiệt, so đo.</li>
+                  <li><strong>2. Ái ngữ:</strong> Dùng lời nói chân thành, dịu dàng, khích lệ và biết lắng nghe nhau; tránh lời chì chiết, mỉa mai làm rạn nứt tình cảm gia đình.</li>
+                  <li><strong>3. Lợi hành:</strong> Làm những việc thiết thực đem lại lợi ích chân chính cho gia đình và cộng đồng bằng thân, khẩu, ý trong sáng.</li>
+                  <li><strong>4. Đồng sự:</strong> Đặt mình vào hoàn cảnh của người thân để thấu hiểu, cùng gánh vác công việc và chia sẻ vui buồn thay vì đứng trên cao dạy bảo.</li>
+                </ul>
+                <div class="dharma-verse-box">“Bố thí và ái ngữ, lợi hành cùng đồng sự — bốn phép nhiếp hóa ấy nâng đỡ thế gian như trục nâng bánh xe.” (<em>Kinh Tăng Chi Bộ</em>)</div>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="giao-phap">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="m9.5 12.5 2 2 4-4.5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>6. Sám Hối Đúng Pháp &amp; Tứ Chánh Cần</h3>
+                  <p>Nhận lỗi để chuyển hóa thói quen cũ — 4 nỗ lực chân chánh</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>Ý nghĩa chân chánh của Sám Hối:</strong> Theo <em>Phật Học Phổ Thông</em>, <strong>Sám</strong> là thành thật nhìn nhận lỗi lầm đã tạo; <strong>Hối</strong> là phát nguyện chân thành không tái phạm. Đạo Phật không chủ trương lễ lạy cầu xin hay đốt vàng mã để “xóa tội”, mà chuyển hóa nghiệp bất thiện bằng sự tỉnh giác sửa đổi ngay nơi thân – khẩu – ý.</p>
+                <p><strong>Kết hợp thực hành Tứ Chánh Cần (4 nỗ lực đúng pháp):</strong></p>
+                <ul class="dharma-list-clean">
+                  <li><strong>1. Ngăn ác chưa sanh:</strong> Phòng hộ sáu căn, tránh xa hoàn cảnh và thói quen dễ dẫn đến điều bất thiện.</li>
+                  <li><strong>2. Đoạn ác đã sanh:</strong> Khi tâm tham, giận, ghen ghét hay tật xấu vừa khởi, kịp thời nhận diện và chuyển hóa ngay.</li>
+                  <li><strong>3. Phát khởi thiện chưa sanh:</strong> Chủ động gieo thêm hạt giống tốt: học một câu kinh, làm một việc tử tế, nói một lời hòa nhã.</li>
+                  <li><strong>4. Nuôi lớn thiện đã sanh:</strong> Bền bỉ gìn giữ nếp công phu, ăn chay kỳ, chánh niệm và lòng hiếu thảo mỗi ngày.</li>
+                </ul>
+                <p><strong>Thực hành 5 phút mỗi tối:</strong> Trước khi ngủ, lắng lòng nhìn lại một ngày vừa qua: việc nào thiện thì hoan hỷ duy trì; lời nói hay việc làm nào lỡ sơ suất gây phiền lòng thì thành tâm nhận lỗi, rút kinh nghiệm để ngày mai sống tốt đẹp hơn.</p>
+              </div>
+            </details>
+
+            <!-- ==================== NHÓM 3: NGHI THỨC & HÀNH TRÌ TẠI GIA (4 BÀI) ==================== -->
+            <details class="dharma-accordion hidden" data-phap-group="nghi-thuc">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3C10.2 5.5 10.2 7.8 12 9.5C13.8 7.8 13.8 5.5 12 3Z" fill="rgba(228,186,88,0.28)" />
+                    <path d="M6 13h12l-1.5 5h-9L6 13Z" />
+                    <path d="M8 21h8" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>1. Nghi Thức Công Phu Sáng / Tối Tại Gia</h3>
+                  <p>Trình tự 6 bước chuẩn mực kèm các bài kệ tụng</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p><strong>1. Tịnh tâm &amp; Nguyện hương:</strong> Rửa tay sạch sẽ, chỉnh y phục trang nghiêm, chắp tay niệm:</p>
+                <div class="dharma-verse-box">Nguyện đem lòng thành kính, gởi theo đám mây hương, phưởng phất khắp mười phương, cúng dường ngôi Tam Bảo.</div>
+                <p><strong>2. Đảnh lễ Tam Bảo (3 lạy):</strong> <em>Nhất tâm đảnh lễ Nam Mô Thường Trụ Thập Phương Phật / Pháp / Tăng.</em></p>
+                <p><strong>3. Kệ Khai Kinh:</strong></p>
+                <div class="dharma-verse-box">Phật pháp rộng sâu rất nhiệm mầu, trăm ngàn muôn kiếp khó tìm cầu. Con nay thấy nghe chuyên trì niệm, nguyện tỏ Như Lai nghĩa nhiệm mầu.</div>
+                <p><strong>4. Tụng kinh / Niệm Phật / Trì chú:</strong> Chọn một bộ kinh trong mục <em>Kinh</em> (như Bát Nhã Tâm Kinh, Phẩm Phổ Môn, Kinh A Di Đà) hoặc niệm Phật / trì chú kết hợp lần chuỗi 108 hạt.</p>
+                <p><strong>5. Tam Tự Quy Y:</strong> Tự quy y Phật, xin nguyện chúng sanh, thể theo đạo cả, phát lòng vô thượng. (Tự quy y Pháp · Tự quy y Tăng).</p>
+                <p><strong>6. Kệ Hồi Hướng:</strong></p>
+                <div class="dharma-verse-box">Nguyện đem công đức này, hướng về khắp tất cả, đệ tử và chúng sanh, đều trọn thành Phật đạo.</div>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="nghi-thuc">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(228,186,88,0.12)" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>2. Ngũ Giới — Năm Giới Căn Bản Của Phật Tử Tại Gia</h3>
+                  <p>Nền tảng đạo đức phòng hộ thân khẩu và vun bồi phước đức</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p>Theo <em>Phật Học Phổ Thông (Khóa I — Nhân Thừa Phật Giáo)</em>, <strong>Ngũ Giới</strong> là năm nguyên tắc đạo đức nền tảng giúp người tại gia giữ gìn nhân phẩm, tránh tạo ác nghiệp và tăng trưởng tâm từ bi:</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>1. Không sát sanh:</strong> Không giết hại hay xúi giục giết hại chúng sanh; tôn trọng sự sống và nuôi dưỡng lòng từ bi.</li>
+                  <li><strong>2. Không trộm cắp:</strong> Không lấy của không cho; tôn trọng tài sản hợp pháp của người khác và thực hành hạnh bố thí.</li>
+                  <li><strong>3. Không tà dâm:</strong> Giữ gìn tiết hạnh, chung thủy trong đời sống gia đình, không xâm phạm hạnh phúc người khác.</li>
+                  <li><strong>4. Không nói dối:</strong> Giữ gìn lời nói chân thật, ngay thẳng, hòa nhã; tránh vọng ngữ, chia rẽ, ác khẩu và thêu dệt.</li>
+                  <li><strong>5. Không uống rượu và chất say nghiện:</strong> Tránh rượu bia và các chất làm mờ lý trí, bảo vệ sự tỉnh táo và bốn giới trên.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="nghi-thuc">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4C9.5 8.5 9.5 13 12 18C14.5 13 14.5 8.5 12 4Z" fill="rgba(228,186,88,0.2)" />
+                    <path d="M12 18C7.5 15 5 11 5.5 7C8.5 8.5 10.5 12 12 18Z" />
+                    <path d="M12 18C16.5 15 19 11 18.5 7C15.5 8.5 13.5 12 12 18Z" />
+                    <path d="M6 20.5h12" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>3. Pháp Môn Tịnh Độ (Tín · Nguyện · Hạnh)</h3>
+                  <p>Chánh hạnh niệm Phật nhiếp tâm theo Kinh A Di Đà</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p>Pháp môn Tịnh Độ lấy <strong>Tín – Nguyện – Hạnh</strong> làm ba tư lương căn bản (theo <em>Kinh Phật Thuyết A Di Đà</em> và chư Tổ Tịnh Độ tông):</p>
+                <ul class="dharma-list-clean">
+                  <li><strong>Tín:</strong> Tin sâu lý nhân quả, tin tự tánh thanh tịnh sẵn có nơi mình và tin vào bốn mươi tám đại nguyện tiếp dẫn của Đức Phật A Di Đà.</li>
+                  <li><strong>Nguyện:</strong> Phát tâm nhàm lìa khổ đau luân hồi, chí thành hồi hướng công đức cầu sanh Tây Phương Cực Lạc để thành tựu Phật đạo, trở lại độ chúng sanh.</li>
+                  <li><strong>Hạnh:</strong> Chuyên tâm trì niệm danh hiệu <strong>Nam Mô A Di Đà Phật</strong> đến chỗ nhất tâm bất loạn, kết hợp giữ giới và làm các hạnh lành.</li>
+                </ul>
+                <p><strong>Phương pháp nhiếp tâm:</strong> Thực hành <em>“Miệng niệm rõ ràng, tai nghe rành rẽ, tâm ghi nhớ từng câu”</em>; có thể mở điệu niệm tại mục <strong>Niệm Kinh</strong> kết hợp lần hạt tại mục <strong>Tràng Hạt 108</strong>.</p>
+              </div>
+            </details>
+
+            <details class="dharma-accordion hidden" data-phap-group="nghi-thuc">
+              <summary>
+                <span class="dharma-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="17" rx="2.5" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>4. Lịch Ăn Chay &amp; Các Kỳ Trai Giới</h3>
+                  <p>Tra cứu Nhị trai · Tứ trai · Lục trai · Thập trai theo Âm lịch</p>
+                </div>
+              </summary>
+              <div class="dharma-detail">
+                <p>Ăn chay kỳ là phương tiện nuôi dưỡng lòng từ bi (trưởng dưỡng từ tâm) và hỗ trợ giữ gìn giới không sát sanh. Theo truyền thống Phật giáo Việt Nam (<em>Phật Học Phổ Thông — Bài Ăn Chay</em>), các kỳ ăn chay Âm lịch gồm:</p>
+                <div class="fasting-grid">
+                  <div class="fasting-row"><strong>Nhị trai (2 ngày/tháng):</strong> Mùng 1 và Rằm (15).</div>
+                  <div class="fasting-row"><strong>Tứ trai (4 ngày/tháng):</strong> Mùng 1, 14, 15 và 30 (tháng thiếu đổi sang 29).</div>
+                  <div class="fasting-row"><strong>Lục trai (6 ngày/tháng):</strong> Mùng 8, 14, 15, 23, 29 và 30 (tháng thiếu: 28, 29).</div>
+                  <div class="fasting-row"><strong>Thập trai (10 ngày/tháng):</strong> Mùng 1, 8, 14, 15, 18, 23, 24, 28, 29 và 30 (tháng thiếu: 27, 28, 29).</div>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
 
-        <p class="dharma-source-note">Nguồn giáo lý chuẩn hóa theo bộ <em>Phật Học Phổ Thông</em> (HT. Thích Thiện Hoa), Kinh Tạng Nikāya / A-hàm (HT. Thích Minh Châu dịch) và tư liệu Phật học chính thống. Các câu kệ Pháp Cú &amp; Kinh Nguyên Thủy trích dẫn theo bản dịch HT. Thích Minh Châu.</p>
+
+        <p class="dharma-source-note">Nguồn giáo lý &amp; hướng dẫn thiền quán chuẩn hóa theo bộ <em>Phật Học Phổ Thông</em> (HT. Thích Thiện Hoa), Kinh Tạng Nikāya / A-hàm (<em>Kinh Quán Niệm Hơi Thở</em>, <em>Kinh Tứ Niệm Xứ</em>, <em>Kinh Từ Bi</em>, <em>Kinh Pháp Cú</em> — HT. Thích Minh Châu dịch), <em>Kinh Thập Thiện Nghiệp Đạo</em> và tư liệu Phật học chính thống.</p>
         <div class="gratitude-card" id="gratitude-card">
           <span class="gratitude-eyebrow">Tri ân &amp; Nguồn tư liệu</span>
           <p>Ứng dụng <strong>Tịnh Âm</strong> hoàn toàn miễn phí, không quảng cáo và phi thương mại — phát tâm thực hiện để hỗ trợ Phật tử tu tập tại gia.</p>
@@ -1304,7 +1595,7 @@
   <!-- KIẾN TRÚC TẢI RỜI TỪNG QUYỂN & MP3 OFFLINE 100% -->
   <script src="sutras_catalog.js"></script>
   <script src="audio_catalog.js"></script>
-  <script src="app.js?v=1.7"></script>
+  <script src="app.js?v=1.8"></script>
   <script>
     (function () {
       const btnFs = document.getElementById('btn-fullscreen');

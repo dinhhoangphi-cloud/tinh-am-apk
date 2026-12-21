@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.8 Đạo Vị Lịch Âm, Tri Ân Nguồn Tư Liệu, Mẹo iOS & Màn Hình Chào 3.5s)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v3.9 Tab Pháp 3 Nhóm, Đồng Hồ Ngồi Thiền Có Chuông & Giao Diện Tịnh Âm v1.8)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -3429,5 +3429,251 @@ html[data-theme="light"] .dw-item.is-selected {
   text-justify: inter-word;
 }
 .ios-sound-tip strong {
+  color: var(--gold-primary);
+}
+
+/* ==================== v3.9: TAB PHÁP 3 NHÓM & ĐỒNG HỒ NGỒI THIỀN KÈM CHUÔNG ==================== */
+.phap-hub-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phap-cat-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+.phap-cat-btn {
+  padding: 8px 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.phap-cat-btn.active {
+  background: var(--gold-dim);
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+  box-shadow: var(--shadow-gold);
+}
+
+html[data-theme="light"] .phap-cat-btn.active {
+  color: var(--gold-bright);
+}
+
+.phap-cat-btn:active {
+  transform: scale(0.95);
+}
+
+/* Khung Đồng Hồ Ngồi Thiền Mini */
+.med-timer-card {
+  padding: 16px 15px 15px;
+  border-radius: 20px;
+  background: linear-gradient(148deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.med-timer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.med-timer-heading {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 5px;
+  line-height: 1.2;
+}
+
+.med-status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.med-status-pill.is-running {
+  color: var(--gold-bright);
+  background: var(--gold-dim);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 10px var(--gold-dim);
+}
+
+.med-status-pill.is-done {
+  color: #1c1309;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+  border-color: var(--gold-bright);
+}
+
+.med-clock-display {
+  text-align: center;
+  padding: 6px 4px 2px;
+}
+
+.med-clock-time {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.05;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 18px rgba(228, 186, 88, 0.2);
+}
+
+html[data-theme="light"] .med-clock-time {
+  color: #7c5107;
+  text-shadow: none;
+}
+
+.med-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.med-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber-brown), var(--gold-primary), var(--gold-bright));
+  transition: width 0.25s linear;
+}
+
+.med-guide-line {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  text-align: center;
+}
+
+.med-preset-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.med-chip {
+  padding: 7px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-solid);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.med-chip.active {
+  background: var(--gold-dim);
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+
+.med-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.med-chip:not(:disabled):active {
+  transform: scale(0.93);
+}
+
+.med-interval-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.med-interval-lbl {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.med-int-btn {
+  padding: 4.5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-solid);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.med-int-btn.active {
+  background: var(--gold-dim);
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+.med-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.med-btn-main {
+  flex: 1;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+}
+
+.med-btn-reset {
+  padding: 10px 14px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.med-ios-note {
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--gold-dim);
+  border: 1px dashed var(--border-glass);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.med-ios-note strong {
   color: var(--gold-primary);
 }

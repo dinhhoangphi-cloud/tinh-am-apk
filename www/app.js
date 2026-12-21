@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.8 Tịnh Âm v1.7: Trang Chào 3.5s Mượt Mà, Chuẩn Đạo Vị Lịch Âm & Nguồn Kinh Chuẩn)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.9 Tịnh Âm v1.8: Thiền Quán Tại Nhà, Đồng Hồ Ngồi Thiền Có Chuông & 15 Bài Giáo Pháp Chuẩn)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -1161,7 +1161,7 @@
     if (targetId !== 'tab-kinh') {
       stopAutoScroll();
       stopReaderMokugyo();
-      releaseWakeLock();
+      if (typeof medState === 'undefined' || medState.status !== 'running') releaseWakeLock();
     }
     if (appMain) appMain.scrollTop = 0;
   }
@@ -3402,6 +3402,7 @@
       playBeadClick();
       triggerHaptic(14);
       buildActiveDharmaDiagram();
+  initPhapPracticeHub();
     });
   });
 
@@ -5011,6 +5012,272 @@
         dismissIntroSplash(true);
       }
     });
+  }
+
+
+  // ==================== PHẦN 3B (v1.8): PHÂN NHÓM TAB PHÁP & ĐỒNG HỒ NGỒI THIỀN KÈM CHUÔNG ====================
+  const medState = {
+    activeCat: 'thien-quan',
+    durationMin: 15,
+    intervalMin: 0,
+    status: 'idle', // 'idle' | 'running' | 'paused' | 'done'
+    remainingMs: 15 * 60 * 1000,
+    endAt: 0,
+    lastChimeMin: 0,
+    tickTimer: null,
+    endBellTimers: []
+  };
+
+  function clearMedEndBells() {
+    if (medState.endBellTimers.length) {
+      medState.endBellTimers.forEach(tid => clearTimeout(tid));
+      medState.endBellTimers = [];
+    }
+  }
+
+  function clearMedTick() {
+    if (medState.tickTimer) {
+      clearInterval(medState.tickTimer);
+      medState.tickTimer = null;
+    }
+  }
+
+  function formatMedMmSs(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function updateMedTimerUI() {
+    const timeEl = document.getElementById('med-clock-time');
+    const fillEl = document.getElementById('med-progress-fill');
+    const pillEl = document.getElementById('med-status-pill');
+    const guideEl = document.getElementById('med-guide-line');
+    const btnMain = document.getElementById('btn-med-start');
+    const totalMs = Math.max(1, medState.durationMin * 60 * 1000);
+    const curMs = medState.status === 'running'
+      ? Math.max(0, medState.endAt - Date.now())
+      : medState.remainingMs;
+
+    if (timeEl) timeEl.textContent = formatMedMmSs(curMs);
+    if (fillEl) {
+      const pct = medState.status === 'idle'
+        ? 0
+        : medState.status === 'done'
+          ? 100
+          : Math.min(100, Math.max(0, ((totalMs - curMs) / totalMs) * 100));
+      fillEl.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    if (pillEl) {
+      pillEl.classList.toggle('is-running', medState.status === 'running');
+      pillEl.classList.toggle('is-done', medState.status === 'done');
+      if (medState.status === 'running') pillEl.textContent = 'Đang tọa thiền';
+      else if (medState.status === 'paused') pillEl.textContent = 'Tạm dừng';
+      else if (medState.status === 'done') pillEl.textContent = 'Hoàn mãn';
+      else pillEl.textContent = 'Sẵn sàng';
+    }
+
+    if (guideEl) {
+      if (medState.status === 'running') {
+        guideEl.textContent = 'Thở vào biết rõ thở vào · Thở ra biết rõ thở ra · Không gượng ép';
+      } else if (medState.status === 'paused') {
+        guideEl.textContent = 'Đang tạm dừng — chạm Tiếp tục để quay lại thời tọa thiền';
+      } else if (medState.status === 'done') {
+        guideEl.textContent = 'Thời tọa thiền hoàn mãn · Xoa ấm mặt, vai, gối rồi từ từ xả thiền';
+      } else {
+        const intText = medState.intervalMin > 0
+          ? ` · Chuông nhắc mỗi ${medState.intervalMin}p`
+          : '';
+        guideEl.textContent = `1 tiếng chuông khai tọa · 3 tiếng chuông xả thiền${intText}`;
+      }
+    }
+
+    if (btnMain) {
+      if (medState.status === 'running') btnMain.textContent = 'Tạm dừng';
+      else if (medState.status === 'paused') btnMain.textContent = 'Tiếp tục';
+      else if (medState.status === 'done') btnMain.textContent = 'Ngồi thời mới';
+      else btnMain.textContent = 'Bắt đầu ngồi thiền';
+    }
+
+    document.querySelectorAll('#med-preset-row .med-chip').forEach(btn => {
+      const m = parseInt(btn.getAttribute('data-med-min') || '0', 10);
+      btn.classList.toggle('active', m === medState.durationMin);
+      btn.disabled = medState.status === 'running' || medState.status === 'paused';
+    });
+
+    document.querySelectorAll('#med-interval-row .med-int-btn').forEach(btn => {
+      const iv = parseInt(btn.getAttribute('data-med-int') || '0', 10);
+      btn.classList.toggle('active', iv === medState.intervalMin);
+    });
+  }
+
+  function finishMeditationSession() {
+    clearMedTick();
+    clearMedEndBells();
+    medState.status = 'done';
+    medState.remainingMs = 0;
+    updateMedTimerUI();
+    triggerHaptic(35);
+    // 3 tiếng Chuông Gia Trì khoan thai báo xả thiền (cách nhau 2.8 giây)
+    playBellSound();
+    medState.endBellTimers.push(setTimeout(() => {
+      if (medState.status === 'done') playBellSound();
+    }, 2800));
+    medState.endBellTimers.push(setTimeout(() => {
+      if (medState.status === 'done') {
+        playBellSound();
+        if (readerView?.classList.contains('hidden')) releaseWakeLock();
+      }
+    }, 5600));
+  }
+
+  function tickMeditationTimer() {
+    if (medState.status !== 'running') return;
+    const rem = medState.endAt - Date.now();
+    if (rem <= 0) {
+      finishMeditationSession();
+      return;
+    }
+    medState.remainingMs = rem;
+    if (medState.intervalMin > 0) {
+      const totalMs = medState.durationMin * 60 * 1000;
+      const elapsedMin = Math.floor((totalMs - rem) / 60000);
+      if (
+        elapsedMin > medState.lastChimeMin &&
+        elapsedMin < medState.durationMin &&
+        elapsedMin % medState.intervalMin === 0
+      ) {
+        medState.lastChimeMin = elapsedMin;
+        playBellSound();
+        triggerHaptic(18);
+      }
+    }
+    updateMedTimerUI();
+  }
+
+  function startOrToggleMeditation() {
+    if (medState.status === 'running') {
+      medState.remainingMs = Math.max(0, medState.endAt - Date.now());
+      medState.status = 'paused';
+      clearMedTick();
+      if (readerView?.classList.contains('hidden')) releaseWakeLock();
+      triggerHaptic(16);
+      updateMedTimerUI();
+      return;
+    }
+
+    clearMedEndBells();
+    const isFreshStart = medState.status === 'idle' || medState.status === 'done' || medState.remainingMs <= 0;
+    if (isFreshStart) {
+      medState.remainingMs = medState.durationMin * 60 * 1000;
+      medState.lastChimeMin = 0;
+      playBellSound();
+      triggerHaptic(26);
+    } else {
+      triggerHaptic(16);
+    }
+
+    medState.status = 'running';
+    medState.endAt = Date.now() + medState.remainingMs;
+    requestWakeLock();
+    clearMedTick();
+    medState.tickTimer = setInterval(tickMeditationTimer, 250);
+    updateMedTimerUI();
+  }
+
+  function resetMeditationTimer() {
+    clearMedTick();
+    clearMedEndBells();
+    medState.status = 'idle';
+    medState.remainingMs = medState.durationMin * 60 * 1000;
+    medState.endAt = 0;
+    medState.lastChimeMin = 0;
+    if (readerView?.classList.contains('hidden')) releaseWakeLock();
+    triggerHaptic(14);
+    updateMedTimerUI();
+  }
+
+  function switchPhapCategory(cat, silent = false) {
+    if (!cat) return;
+    medState.activeCat = cat;
+    if (!silent) {
+      playBeadClick();
+      triggerHaptic(14);
+    }
+    document.querySelectorAll('#phap-cat-tabs .phap-cat-btn').forEach(btn => {
+      const isAct = btn.getAttribute('data-phap-cat') === cat;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+
+    const medCard = document.getElementById('med-timer-card');
+    if (medCard) {
+      medCard.classList.toggle('hidden', cat !== 'thien-quan');
+    }
+
+    const cards = Array.from(document.querySelectorAll('#dharma-list .dharma-accordion[data-phap-group]'));
+    const visibleCards = [];
+    cards.forEach(card => {
+      const match = card.getAttribute('data-phap-group') === cat;
+      card.classList.toggle('hidden', !match);
+      if (match) visibleCards.push(card);
+    });
+    if (visibleCards.length && !visibleCards.some(c => c.open)) {
+      visibleCards[0].open = true;
+    }
+  }
+
+  function initPhapPracticeHub() {
+    document.querySelectorAll('#phap-cat-tabs .phap-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-phap-cat');
+        if (cat) switchPhapCategory(cat, false);
+      });
+    });
+
+    document.querySelectorAll('#med-preset-row .med-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (medState.status === 'running' || medState.status === 'paused') return;
+        const m = parseInt(btn.getAttribute('data-med-min') || '15', 10);
+        if (!m) return;
+        clearMedEndBells();
+        medState.durationMin = m;
+        medState.status = 'idle';
+        medState.remainingMs = m * 60 * 1000;
+        medState.lastChimeMin = 0;
+        playBeadClick();
+        triggerHaptic(12);
+        updateMedTimerUI();
+      });
+    });
+
+    document.querySelectorAll('#med-interval-row .med-int-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const iv = parseInt(btn.getAttribute('data-med-int') || '0', 10);
+        medState.intervalMin = iv;
+        playBeadClick();
+        triggerHaptic(10);
+        updateMedTimerUI();
+      });
+    });
+
+    document.getElementById('btn-med-start')?.addEventListener('click', startOrToggleMeditation);
+    document.getElementById('btn-med-reset')?.addEventListener('click', resetMeditationTimer);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && medState.status === 'running') {
+        tickMeditationTimer();
+      }
+    });
+
+    if (isNativeCapacitor()) {
+      document.getElementById('med-ios-note')?.classList.add('hidden');
+    }
+
+    switchPhapCategory('thien-quan', true);
+    updateMedTimerUI();
   }
 
   // ==================== KHỞI TẠO ====================
