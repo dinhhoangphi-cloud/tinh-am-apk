@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.9.1 Tịnh Âm v1.8.1: Vá Chuyển 3 Nhóm Tab Pháp, Đồng Hồ Ngồi Thiền Có Chuông & 15 Bài Giáo Pháp Chuẩn)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v5.0 Tịnh Âm v1.9: Tab Niệm Kinh Trực Quan Cho Người Lớn Tuổi & 365 Lời Phật Dạy Trọn Năm)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -25,7 +25,7 @@
     'nghi-thuc': 'Nghi Thức'
   };
 
-  const DAILY_QUOTES = [
+  const FALLBACK_DAILY_QUOTES = [
     { text: '“Ý dẫn đầu các pháp, ý làm chủ, ý tạo. Nếu với ý thanh tịnh, nói lên hay hành động, an lạc bước theo sau, như bóng không rời hình.”', source: '— Kinh Pháp Cú, Phẩm Song Yếu (Kệ 2 · HT. Thích Minh Châu dịch)' },
     { text: '“Với hận diệt hận thù, đời này không có được. Không hận diệt hận thù, là định luật ngàn thu.”', source: '— Kinh Pháp Cú, Phẩm Song Yếu (Kệ 5)' },
     { text: '“Không làm mọi điều ác, thành tựu các hạnh lành, tâm ý giữ trong sạch, chính lời chư Phật dạy.”', source: '— Kinh Pháp Cú, Phẩm Phật Đà (Kệ 183)' },
@@ -87,6 +87,7 @@
     { text: '“Khéo thay bố thí Pháp, thắng mọi thứ bố thí; vị Pháp thắng mọi vị; niềm vui trong Chánh pháp thắng mọi niềm vui.”', source: '— Kinh Pháp Cú, Phẩm Tham Ái (Kệ 354)' },
     { text: '“Nguyện cho tất cả chúng sanh không oan trái, không sân hận, không khổ thân, không khổ tâm, luôn giữ gìn mình được an vui.”', source: '— Kinh Từ Bi (Karaṇīya Metta Sutta)' }
   ];
+  const DAILY_QUOTES = (Array.isArray(window.DAILY_QUOTES_365) && window.DAILY_QUOTES_365.length) ? window.DAILY_QUOTES_365 : FALLBACK_DAILY_QUOTES;
 
 
   // 45 Bài Thơ Thiền & Lời Khai Thị Của Chư Vị Tổ Sư, Thiền Sư Phật Giáo
@@ -2100,8 +2101,7 @@
               if (downloadingState[matchTrack.id].pct !== pct) {
                 downloadingState[matchTrack.id].pct = pct;
                 updateDownloadCardForCurrent();
-                const btnEl = trackListEl?.querySelector(`.track-dl-btn[data-dl-id="${matchTrack.id}"]`);
-                if (btnEl) btnEl.textContent = `${pct}%`;
+                document.querySelectorAll(`.track-dl-btn[data-dl-id="${matchTrack.id}"]`).forEach(el => { el.textContent = `${pct}%`; });
               }
             }
           });
@@ -2335,6 +2335,7 @@
   }
 
   function renderTrackDrawer() {
+    if (typeof renderInlineTrackDirectory === 'function') renderInlineTrackDirectory();
     const filtered = TRACKS.map((t, idx) => ({ ...t, _idx: idx }))
       .filter(t => {
         if (state.trackCatFilter === 'all') return true;
@@ -2903,11 +2904,14 @@
 
   // ==================== PHẦN 3: LỜI PHẬT DẠY, LỊCH ÂM & 4 SƠ ĐỒ GIÁO LÝ ====================
   function renderDailyQuote() {
-    const q = DAILY_QUOTES[state.quoteIdx % DAILY_QUOTES.length];
+    const idx = ((state.quoteIdx % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length;
+    const q = DAILY_QUOTES[idx];
     const txtEl = document.getElementById('daily-quote-text');
     const srcEl = document.getElementById('daily-quote-source');
+    const badgeEl = document.getElementById('daily-quote-badge');
     if (txtEl) txtEl.textContent = q.text;
     if (srcEl) srcEl.textContent = q.source;
+    if (badgeEl) badgeEl.textContent = `Lời Phật Dạy · ${idx + 1}/${DAILY_QUOTES.length}`;
   }
 
   document.getElementById('btn-next-quote')?.addEventListener('click', () => {
@@ -5282,6 +5286,243 @@
     updateMedTimerUI();
   }
 
+
+  // ==================== PHẦN 2B (v1.9): MỤC LỤC NIỆM KINH TRỰC TIẾP & PHÓNG TO TÔN TƯỢNG ====================
+  let v19PlayerInitialized = false;
+  const v19PlayerState = {
+    viewMode: localStorage.getItem('tinh_am_inline_view') === 'grid' ? 'grid' : 'list',
+    artExpanded: false
+  };
+
+  function syncTrackFilterPillsUI() {
+    document.querySelectorAll('#track-cat-filters .pill-btn, #inline-track-cat-filters .pill-btn').forEach(btn => {
+      btn.classList.toggle('active', (btn.getAttribute('data-tcat') || 'all') === state.trackCatFilter);
+    });
+    const showLang = state.trackCatFilter === 'chu';
+    chuLangFiltersEl?.classList.toggle('hidden', !showLang);
+    document.getElementById('inline-chu-lang-filters')?.classList.toggle('hidden', !showLang);
+    document.querySelectorAll('#chu-lang-filters .pill-btn, #inline-chu-lang-filters .pill-btn').forEach(btn => {
+      btn.classList.toggle('active', (btn.getAttribute('data-lang') || 'all') === state.chuLangFilter);
+    });
+  }
+
+  function applyInlineViewMode(mode, save = true) {
+    v19PlayerState.viewMode = mode === 'grid' ? 'grid' : 'list';
+    if (save) localStorage.setItem('tinh_am_inline_view', v19PlayerState.viewMode);
+    document.querySelectorAll('#inline-view-switch .iv-btn').forEach(btn => {
+      const isAct = btn.getAttribute('data-iview') === v19PlayerState.viewMode;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+    document.getElementById('inline-track-list')?.classList.toggle('hidden', v19PlayerState.viewMode !== 'list');
+    document.getElementById('inline-keypad-grid')?.classList.toggle('hidden', v19PlayerState.viewMode !== 'grid');
+  }
+
+  function togglePlayerArtExpand(forceState = null) {
+    v19PlayerState.artExpanded = (typeof forceState === 'boolean') ? forceState : !v19PlayerState.artExpanded;
+    const shell = document.getElementById('sanctuary-player');
+    const lbl = document.getElementById('expand-art-label');
+    const btn = document.getElementById('btn-toggle-art-expand');
+    shell?.classList.toggle('is-expanded', v19PlayerState.artExpanded);
+    btn?.classList.toggle('active', v19PlayerState.artExpanded);
+    if (lbl) lbl.textContent = v19PlayerState.artExpanded ? 'Thu gọn' : 'Tôn tượng lớn';
+  }
+
+  function renderInlineTrackDirectory() {
+    const listEl = document.getElementById('inline-track-list');
+    const gridEl = document.getElementById('inline-keypad-grid');
+    const summaryEl = document.getElementById('inline-track-summary');
+    if (!listEl && !gridEl) return;
+
+    syncTrackFilterPillsUI();
+
+    const filtered = TRACKS.map((t, idx) => ({ ...t, _idx: idx }))
+      .filter(t => {
+        if (state.trackCatFilter === 'all') return true;
+        if (state.trackCatFilter === 'chu') {
+          if (t.cat !== 'chu-phan' && t.cat !== 'chu') return false;
+          if (state.chuLangFilter === 'all') return true;
+          return resolveTrackLang(t) === state.chuLangFilter;
+        }
+        return t.cat === state.trackCatFilter;
+      });
+
+    if (summaryEl) {
+      summaryEl.textContent = `${filtered.length} bài · Chạm vào số để phát ngay`;
+    }
+
+    if (listEl) {
+      listEl.innerHTML = filtered.map(t => {
+        const isCurrent = t._idx === state.currentTrackIdx;
+        const isNowPlaying = isCurrent && state.isPlaying;
+        const bundled = isTrackBundled(t);
+        const avail = isTrackLocallyAvailable(t);
+        const dlInfo = downloadingState[t.id];
+        const langTag = (t.cat === 'chu-phan' || t.cat === 'chu') && resolveTrackLang(t)
+          ? `<span class="track-lang-badge">${escapeHtml(resolveTrackLang(t))}</span>`
+          : '';
+        const modeTag = avail
+          ? (isWebStreamMode() ? '<span class="track-mp3-badge">Nghe ngay</span>' : '<span class="track-mp3-badge">Offline</span>')
+          : (!bundled ? '<span class="track-lang-badge">Tải trong App</span>' : '');
+
+        let rightHtml = `<span class="itr-dur">${formatTime(t.duration)}</span>`;
+        if (!bundled && !avail) {
+          if (dlInfo) {
+            rightHtml = `<button type="button" class="track-dl-btn downloading" data-dl-id="${escapeHtml(t.id)}" disabled>${dlInfo.pct}%</button>`;
+          } else {
+            const szTxt = t.sizeMb ? `${t.sizeMb} MB` : 'Tải về';
+            rightHtml = `<button type="button" class="track-dl-btn" data-dl-id="${escapeHtml(t.id)}" title="Tải về lưu Offline trên máy">↓ ${szTxt}</button>`;
+          }
+        } else if (isNowPlaying) {
+          rightHtml = `<span class="itr-eq-bars" aria-label="Đang phát"><i></i><i></i><i></i></span>`;
+        } else if (isCurrent) {
+          rightHtml = `<span class="itr-play-pill" aria-label="Đang chọn">▶</span>`;
+        } else if (!bundled && avail) {
+          rightHtml = `<div class="track-row-right"><span class="itr-dur">${formatTime(t.duration)}</span><button type="button" class="track-del-btn" data-del-track-id="${escapeHtml(t.id)}" title="Xóa bản tải để giải phóng bộ nhớ">✕</button></div>`;
+        }
+
+        return `
+          <div class="inline-track-row ${isCurrent ? 'active' : ''} ${isNowPlaying ? 'is-playing' : ''}" data-index="${t._idx}" role="button" tabindex="0">
+            <span class="itr-num-box">${escapeHtml(t.num)}</span>
+            <div class="itr-info">
+              <h4 class="itr-title">${escapeHtml(t.title)}</h4>
+              <div class="itr-meta">
+                <span>${escapeHtml(t.catLabel || t.cat)}</span>
+                ${langTag}
+                ${modeTag}
+              </div>
+            </div>
+            <div class="itr-right">${rightHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.track-dl-btn[data-dl-id]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const tid = btn.getAttribute('data-dl-id');
+          const tr = TRACKS.find(item => item.id === tid);
+          if (tr) downloadTrackOffline(tr, false);
+        });
+      });
+
+      listEl.querySelectorAll('.track-del-btn[data-del-track-id]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const tid = btn.getAttribute('data-del-track-id');
+          const tr = TRACKS.find(item => item.id === tid);
+          if (tr) deleteDownloadedTrack(tr);
+        });
+      });
+
+      listEl.querySelectorAll('.inline-track-row').forEach(row => {
+        const handleSelect = e => {
+          if (e.target && (e.target.closest('.track-dl-btn') || e.target.closest('.track-del-btn'))) return;
+          const idx = parseInt(row.getAttribute('data-index'), 10);
+          const tr = TRACKS[idx];
+          if (!tr) return;
+          if (idx === state.currentTrackIdx) {
+            triggerHaptic(18);
+            if (state.isPlaying) stopPlayback();
+            else startPlayback();
+            return;
+          }
+          selectTrack(idx, isTrackLocallyAvailable(tr));
+        };
+        row.addEventListener('click', handleSelect);
+        row.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleSelect(e);
+          }
+        });
+      });
+    }
+
+    if (gridEl) {
+      gridEl.innerHTML = filtered.map(t => {
+        const isCurrent = t._idx === state.currentTrackIdx;
+        const avail = isTrackLocallyAvailable(t);
+        return `
+          <button type="button" class="inline-key-tile ${isCurrent ? 'active' : ''} ${avail ? 'mp3-ready' : 'needs-download'}" data-index="${t._idx}">
+            <strong class="ikt-num">${escapeHtml(t.num)}</strong>
+            <span class="ikt-name">${escapeHtml(t.short || t.title)}</span>
+          </button>
+        `;
+      }).join('');
+
+      gridEl.querySelectorAll('.inline-key-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-index'), 10);
+          const tr = TRACKS[idx];
+          if (!tr) return;
+          if (idx === state.currentTrackIdx) {
+            triggerHaptic(18);
+            if (state.isPlaying) stopPlayback();
+            else startPlayback();
+            return;
+          }
+          selectTrack(idx, isTrackLocallyAvailable(tr));
+        });
+      });
+    }
+  }
+
+  function initInlineTrackDirectory() {
+    if (v19PlayerInitialized) return;
+    v19PlayerInitialized = true;
+
+    document.querySelectorAll('#inline-track-cat-filters .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-tcat') || 'all';
+        state.trackCatFilter = cat;
+        if (cat !== 'chu') state.chuLangFilter = 'all';
+        playBeadClick();
+        triggerHaptic(12);
+        renderTrackDrawer();
+      });
+    });
+
+    document.querySelectorAll('#inline-chu-lang-filters .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chuLangFilter = btn.getAttribute('data-lang') || 'all';
+        playBeadClick();
+        triggerHaptic(10);
+        renderTrackDrawer();
+      });
+    });
+
+    document.querySelectorAll('#inline-view-switch .iv-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-iview') || 'list';
+        playBeadClick();
+        triggerHaptic(12);
+        applyInlineViewMode(mode, true);
+      });
+    });
+
+    document.getElementById('btn-toggle-art-expand')?.addEventListener('click', () => {
+      playBeadClick();
+      triggerHaptic(14);
+      togglePlayerArtExpand();
+    });
+
+    lotusStageEl?.addEventListener('click', () => {
+      playBeadClick();
+      triggerHaptic(12);
+      togglePlayerArtExpand();
+    });
+    lotusStageEl?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePlayerArtExpand();
+      }
+    });
+
+    applyInlineViewMode(v19PlayerState.viewMode, false);
+    renderInlineTrackDirectory();
+  }
+
   // ==================== KHỞI TẠO ====================
   applyTheme(state.theme);
   applyAppFontSize(state.uiFontPx, false);
@@ -5291,6 +5532,7 @@
   renderLichSelectedDetail(state.lichSelectedSolar.day, state.lichSelectedSolar.month, state.lichSelectedSolar.year);
   renderSutraList();
   updateResumeCard();
+  initInlineTrackDirectory();
   updatePlayerUI();
   updateSleepDisplay();
   refreshDailyLunarIfNeeded(true);
