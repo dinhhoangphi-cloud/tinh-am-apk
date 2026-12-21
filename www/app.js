@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v5.0 Tịnh Âm v1.9: Tab Niệm Kinh Trực Quan Cho Người Lớn Tuổi & 365 Lời Phật Dạy Trọn Năm)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v5.0.1 Tịnh Âm v1.9.1: Giao Diện Niệm Kinh Thanh Thoát, Tôn Tượng Lớn & 365 Lời Phật Dạy)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -2473,9 +2473,9 @@
       } else if (downloadedMap[t.id]) {
         audioSourceLabelEl.textContent = 'Đã tải Offline · 128kbps';
       } else if (isWebStreamMode()) {
-        audioSourceLabelEl.textContent = (state.usingRealAudio || t.ready) ? 'MP3 · iPhone / iPad / Web' : 'Đang nạp âm thanh...';
+        audioSourceLabelEl.textContent = (state.usingRealAudio || t.ready) ? 'Nghe trực tuyến · 43 bài' : 'Đang nạp âm thanh...';
       } else {
-        audioSourceLabelEl.textContent = (state.usingRealAudio || t.ready) ? 'MP3 128kbps · Offline' : 'Chuông thiền · Chờ MP3';
+        audioSourceLabelEl.textContent = (state.usingRealAudio || t.ready) ? 'Offline 24/24' : 'Chuông thiền · Chờ MP3';
       }
     }
     updateDownloadCardForCurrent();
@@ -2719,7 +2719,7 @@
   function updateSleepDisplay() {
     if (state.sleepMode === 'off') {
       if (sleepDisplayEl) {
-        sleepDisplayEl.textContent = 'Hẹn giờ: Tắt';
+        sleepDisplayEl.textContent = '';
         sleepDisplayEl.classList.remove('active');
       }
       if (sleepBtnLabel) sleepBtnLabel.textContent = 'Hẹn giờ';
@@ -5287,21 +5287,20 @@
   }
 
 
-  // ==================== PHẦN 2B (v1.9): MỤC LỤC NIỆM KINH TRỰC TIẾP & PHÓNG TO TÔN TƯỢNG ====================
+  // ==================== PHẦN 2B (v1.9.1): MỤC LỤC NIỆM KINH TRỰC TIẾP THANH THOÁT ====================
   let v19PlayerInitialized = false;
   const v19PlayerState = {
-    viewMode: localStorage.getItem('tinh_am_inline_view') === 'grid' ? 'grid' : 'list',
-    artExpanded: false
+    viewMode: localStorage.getItem('tinh_am_inline_view') === 'grid' ? 'grid' : 'list'
   };
 
   function syncTrackFilterPillsUI() {
-    document.querySelectorAll('#track-cat-filters .pill-btn, #inline-track-cat-filters .pill-btn').forEach(btn => {
+    document.querySelectorAll('#track-cat-filters .pill-btn, #inline-track-cat-filters .cat-tab-btn').forEach(btn => {
       btn.classList.toggle('active', (btn.getAttribute('data-tcat') || 'all') === state.trackCatFilter);
     });
     const showLang = state.trackCatFilter === 'chu';
     chuLangFiltersEl?.classList.toggle('hidden', !showLang);
     document.getElementById('inline-chu-lang-filters')?.classList.toggle('hidden', !showLang);
-    document.querySelectorAll('#chu-lang-filters .pill-btn, #inline-chu-lang-filters .pill-btn').forEach(btn => {
+    document.querySelectorAll('#chu-lang-filters .pill-btn, #inline-chu-lang-filters .lang-link-btn').forEach(btn => {
       btn.classList.toggle('active', (btn.getAttribute('data-lang') || 'all') === state.chuLangFilter);
     });
   }
@@ -5316,16 +5315,6 @@
     });
     document.getElementById('inline-track-list')?.classList.toggle('hidden', v19PlayerState.viewMode !== 'list');
     document.getElementById('inline-keypad-grid')?.classList.toggle('hidden', v19PlayerState.viewMode !== 'grid');
-  }
-
-  function togglePlayerArtExpand(forceState = null) {
-    v19PlayerState.artExpanded = (typeof forceState === 'boolean') ? forceState : !v19PlayerState.artExpanded;
-    const shell = document.getElementById('sanctuary-player');
-    const lbl = document.getElementById('expand-art-label');
-    const btn = document.getElementById('btn-toggle-art-expand');
-    shell?.classList.toggle('is-expanded', v19PlayerState.artExpanded);
-    btn?.classList.toggle('active', v19PlayerState.artExpanded);
-    if (lbl) lbl.textContent = v19PlayerState.artExpanded ? 'Thu gọn' : 'Tôn tượng lớn';
   }
 
   function renderInlineTrackDirectory() {
@@ -5348,7 +5337,7 @@
       });
 
     if (summaryEl) {
-      summaryEl.textContent = `${filtered.length} bài · Chạm vào số để phát ngay`;
+      summaryEl.textContent = `Mục Lục · ${filtered.length} bài`;
     }
 
     if (listEl) {
@@ -5358,12 +5347,7 @@
         const bundled = isTrackBundled(t);
         const avail = isTrackLocallyAvailable(t);
         const dlInfo = downloadingState[t.id];
-        const langTag = (t.cat === 'chu-phan' || t.cat === 'chu') && resolveTrackLang(t)
-          ? `<span class="track-lang-badge">${escapeHtml(resolveTrackLang(t))}</span>`
-          : '';
-        const modeTag = avail
-          ? (isWebStreamMode() ? '<span class="track-mp3-badge">Nghe ngay</span>' : '<span class="track-mp3-badge">Offline</span>')
-          : (!bundled ? '<span class="track-lang-badge">Tải trong App</span>' : '');
+        const subText = t.catLabel || t.cat || '';
 
         let rightHtml = `<span class="itr-dur">${formatTime(t.duration)}</span>`;
         if (!bundled && !avail) {
@@ -5376,21 +5360,17 @@
         } else if (isNowPlaying) {
           rightHtml = `<span class="itr-eq-bars" aria-label="Đang phát"><i></i><i></i><i></i></span>`;
         } else if (isCurrent) {
-          rightHtml = `<span class="itr-play-pill" aria-label="Đang chọn">▶</span>`;
+          rightHtml = `<span class="itr-play-icon" aria-label="Đang chọn">▶</span>`;
         } else if (!bundled && avail) {
           rightHtml = `<div class="track-row-right"><span class="itr-dur">${formatTime(t.duration)}</span><button type="button" class="track-del-btn" data-del-track-id="${escapeHtml(t.id)}" title="Xóa bản tải để giải phóng bộ nhớ">✕</button></div>`;
         }
 
         return `
           <div class="inline-track-row ${isCurrent ? 'active' : ''} ${isNowPlaying ? 'is-playing' : ''}" data-index="${t._idx}" role="button" tabindex="0">
-            <span class="itr-num-box">${escapeHtml(t.num)}</span>
+            <span class="itr-num-text">${escapeHtml(t.num)}</span>
             <div class="itr-info">
               <h4 class="itr-title">${escapeHtml(t.title)}</h4>
-              <div class="itr-meta">
-                <span>${escapeHtml(t.catLabel || t.cat)}</span>
-                ${langTag}
-                ${modeTag}
-              </div>
+              <p class="itr-sub">${escapeHtml(subText)}</p>
             </div>
             <div class="itr-right">${rightHtml}</div>
           </div>
@@ -5472,7 +5452,7 @@
     if (v19PlayerInitialized) return;
     v19PlayerInitialized = true;
 
-    document.querySelectorAll('#inline-track-cat-filters .pill-btn').forEach(btn => {
+    document.querySelectorAll('#inline-track-cat-filters .cat-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-tcat') || 'all';
         state.trackCatFilter = cat;
@@ -5483,7 +5463,7 @@
       });
     });
 
-    document.querySelectorAll('#inline-chu-lang-filters .pill-btn').forEach(btn => {
+    document.querySelectorAll('#inline-chu-lang-filters .lang-link-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.chuLangFilter = btn.getAttribute('data-lang') || 'all';
         playBeadClick();
@@ -5499,24 +5479,6 @@
         triggerHaptic(12);
         applyInlineViewMode(mode, true);
       });
-    });
-
-    document.getElementById('btn-toggle-art-expand')?.addEventListener('click', () => {
-      playBeadClick();
-      triggerHaptic(14);
-      togglePlayerArtExpand();
-    });
-
-    lotusStageEl?.addEventListener('click', () => {
-      playBeadClick();
-      triggerHaptic(12);
-      togglePlayerArtExpand();
-    });
-    lotusStageEl?.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        togglePlayerArtExpand();
-      }
     });
 
     applyInlineViewMode(v19PlayerState.viewMode, false);
