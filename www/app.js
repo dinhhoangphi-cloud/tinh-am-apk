@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.9 Tịnh Âm v1.8: Thiền Quán Tại Nhà, Đồng Hồ Ngồi Thiền Có Chuông & 15 Bài Giáo Pháp Chuẩn)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (app.js · v4.9.1 Tịnh Âm v1.8.1: Vá Chuyển 3 Nhóm Tab Pháp, Đồng Hồ Ngồi Thiền Có Chuông & 15 Bài Giáo Pháp Chuẩn)
    - Kiến trúc tải rời từng quyển (Lazy Load) từ sutras/<id>.js (Offline 100%)
    - Bộ lọc bảo vệ hiển thị tinh khiết (chặn hộp mục lục, chuẩn lỗi font Kỷ Tỵ & chữ Đ)
    - Tràng Hạt 108 hỗ trợ nhiều vị Phật, Bồ Tát, Thần Chú & tự nhập câu niệm riêng
@@ -3402,7 +3402,6 @@
       playBeadClick();
       triggerHaptic(14);
       buildActiveDharmaDiagram();
-  initPhapPracticeHub();
     });
   });
 
@@ -5016,6 +5015,7 @@
 
 
   // ==================== PHẦN 3B (v1.8): PHÂN NHÓM TAB PHÁP & ĐỒNG HỒ NGỒI THIỀN KÈM CHUÔNG ====================
+  let phapHubInitialized = false;
   const medState = {
     activeCat: 'thien-quan',
     durationMin: 15,
@@ -5230,6 +5230,8 @@
   }
 
   function initPhapPracticeHub() {
+    if (phapHubInitialized) return;
+    phapHubInitialized = true;
     document.querySelectorAll('#phap-cat-tabs .phap-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-phap-cat');
@@ -5293,6 +5295,7 @@
   updateSleepDisplay();
   refreshDailyLunarIfNeeded(true);
   buildActiveDharmaDiagram();
+  initPhapPracticeHub();
   buildMala108Beads();
   updateMalaUI();
   updateReaderBpmUI(false);
