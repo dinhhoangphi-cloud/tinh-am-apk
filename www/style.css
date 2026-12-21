@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v4.0 Máy Phát Kinh Sang Trọng + Mục Lục Trực Tiếp Cho Người Lớn Tuổi & Tịnh Âm v1.9)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v4.1 Giao Diện Niệm Kinh Thanh Thoát, Tôn Tượng Lớn & Tịnh Âm v1.9.1)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -3678,249 +3678,194 @@ html[data-theme="light"] .med-clock-time {
   color: var(--gold-primary);
 }
 
-/* ==================== v4.0 (TỊNH ÂM v1.9): MÁY PHÁT KINH SANG TRỌNG + MỤC LỤC TRỰC TIẾP CHO NGƯỜI LỚN TUỔI ==================== */
-#tab-niem-kinh .sanctuary-player {
+/* ==================== v4.1 (TỊNH ÂM v1.9.1): TAB NIỆM KINH THANH THOÁT · TÔN TƯỢNG LỚN · MỤC LỤC RÕ SỐ ==================== */
+#tab-niem-kinh .sanctuary-player.zen-player-v191 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 14px;
-  padding-top: 0;
+  gap: 0;
+  padding-top: 2px;
 }
 
-/* 1. Khối Máy Phát Trang Nghiêm (Gọn Sang · Hào Quang Vàng Cổ) */
-#tab-niem-kinh .player-console-card {
-  position: relative;
-  width: 100%;
-  padding: 13px 14px 13px;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 16% 24%, var(--gold-dim) 0%, transparent 56%),
-    linear-gradient(156deg, var(--bg-elevated), var(--bg-surface));
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--shadow-soft);
+/* 1. Khối Tôn Tượng Lớn Trang Nghiêm (không đóng hộp, thoáng mắt, hào quang rộng) */
+#tab-niem-kinh .zen-hero-stage {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-#tab-niem-kinh .player-top-meta {
+  align-items: center;
+  text-align: center;
   width: 100%;
-  display: flex;
+  padding: 2px 2px 6px;
+}
+
+#tab-niem-kinh .zen-source-line {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 6px;
-  margin-bottom: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
 }
 
-#tab-niem-kinh .player-top-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-#tab-niem-kinh .status-pill {
-  font-size: clamp(10.5px, 0.72rem, 12.5px);
-  padding: 4px 9px;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-#tab-niem-kinh .expand-art-btn {
-  cursor: pointer;
-  color: var(--text-secondary);
-  background: var(--bg-surface-solid);
-  border-color: var(--border-subtle);
-  transition: all 0.18s ease;
-}
-
-#tab-niem-kinh .expand-art-btn.active {
-  color: var(--gold-bright);
-  background: var(--gold-dim);
-  border-color: var(--gold-primary);
-}
-
-#tab-niem-kinh .expand-art-btn:active,
-#tab-niem-kinh .keypad-trigger-btn:active {
-  transform: scale(0.94);
-}
-
-/* Hàng Hero mặc định: Huy hiệu Tôn tượng bên trái + Tên bài lớn bên phải */
-#tab-niem-kinh .player-hero-row {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 2px 0;
-}
-
-#tab-niem-kinh .lotus-art-stage {
+#tab-niem-kinh .zen-hero-stage .lotus-art-stage {
   position: relative;
-  width: 86px;
-  height: 86px;
-  margin: 0;
+  width: 214px;
+  height: 214px;
+  margin: 0 auto 14px;
   flex-shrink: 0;
-  cursor: pointer;
-  transition: width 0.28s ease, height 0.28s ease;
 }
 
-#tab-niem-kinh .aura-outer {
+#tab-niem-kinh .zen-hero-stage .aura-outer {
   inset: 0;
 }
 
-#tab-niem-kinh .aura-inner {
-  inset: 5px;
+#tab-niem-kinh .zen-hero-stage .aura-inner {
+  inset: 13px;
 }
 
-#tab-niem-kinh .lotus-medallion {
-  width: 74px;
-  height: 74px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 0 16px var(--gold-dim);
-  transition: width 0.28s ease, height 0.28s ease, border-color 0.25s ease;
+#tab-niem-kinh .zen-hero-stage .lotus-medallion {
+  width: 184px;
+  height: 184px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46), inset 0 0 24px var(--gold-dim);
 }
 
-#tab-niem-kinh .lotus-artwork {
+#tab-niem-kinh .zen-hero-stage .medallion-number {
+  bottom: -9px;
+  font-size: 0.96rem;
+  padding: 1px 13px;
+  letter-spacing: 0.8px;
+}
+
+#tab-niem-kinh .zen-hero-stage .sanctuary-track-info {
   width: 100%;
-  height: 100%;
+  text-align: center;
+  padding: 0 6px;
+  margin-bottom: 14px;
 }
 
-#tab-niem-kinh .medallion-number {
-  bottom: -6px;
-  font-size: 0.78rem;
-  padding: 0.5px 9px;
-  letter-spacing: 0.6px;
-}
-
-#tab-niem-kinh .sanctuary-track-info {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-  padding: 0;
-  margin-bottom: 0;
-}
-
-#tab-niem-kinh .track-category {
+#tab-niem-kinh .zen-hero-stage .track-category {
   display: block;
   font-size: 0.7rem;
-  letter-spacing: 0.9px;
+  letter-spacing: 1.1px;
+  opacity: 0.88;
 }
 
-#tab-niem-kinh .track-name {
-  font-size: 1.18rem;
-  line-height: 1.24;
-  margin: 2px 0 3px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+#tab-niem-kinh .zen-hero-stage .track-name {
+  font-size: 1.32rem;
+  line-height: 1.28;
+  margin: 3px 0 4px;
 }
 
-#tab-niem-kinh .track-sub {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+#tab-niem-kinh .zen-hero-stage .track-sub {
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--text-muted);
 }
 
-/* Chế độ Phóng to Tôn Tượng (khi chạm hình Phật hoặc bấm nút "Tôn tượng lớn") */
-#tab-niem-kinh .sanctuary-player.is-expanded .player-hero-row {
-  flex-direction: column;
-  text-align: center;
-  gap: 14px;
-  padding: 8px 0 4px;
-}
-
-#tab-niem-kinh .sanctuary-player.is-expanded .lotus-art-stage {
-  width: 212px;
-  height: 212px;
-}
-
-#tab-niem-kinh .sanctuary-player.is-expanded .aura-inner {
-  inset: 14px;
-}
-
-#tab-niem-kinh .sanctuary-player.is-expanded .lotus-medallion {
-  width: 182px;
-  height: 182px;
-}
-
-#tab-niem-kinh .sanctuary-player.is-expanded .medallion-number {
-  bottom: -9px;
-  font-size: 1rem;
-  padding: 1px 13px;
-}
-
-#tab-niem-kinh .sanctuary-player.is-expanded .sanctuary-track-info {
-  text-align: center;
+#tab-niem-kinh .zen-hero-stage .player-download-card {
   width: 100%;
+  margin: 0 0 12px;
+  padding: 11px 13px;
 }
 
-#tab-niem-kinh .sanctuary-player.is-expanded .track-name {
-  font-size: 1.34rem;
-  -webkit-line-clamp: 3;
+#tab-niem-kinh .zen-hero-stage .progress-wrap {
+  width: 100%;
+  margin-bottom: 12px;
 }
 
-#tab-niem-kinh .sanctuary-player.is-expanded .track-sub {
-  -webkit-line-clamp: 2;
-}
-
-/* Thanh tiến trình & Nút điều khiển chính cân đối, to rõ dễ bấm */
-#tab-niem-kinh .player-download-card {
-  margin: 2px 0 0;
-  padding: 10px 12px;
-}
-
-#tab-niem-kinh .progress-wrap {
-  margin-bottom: 0;
-}
-
-#tab-niem-kinh .time-row {
+#tab-niem-kinh .zen-hero-stage .time-row {
   font-size: 0.75rem;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
-#tab-niem-kinh .main-controls {
-  gap: 24px;
-  margin: 0;
+#tab-niem-kinh .zen-hero-stage #sleep-timer-display {
+  color: var(--gold-primary);
+  font-weight: 600;
 }
 
-#tab-niem-kinh .ctrl-round {
-  width: 46px;
-  height: 46px;
+#tab-niem-kinh .zen-hero-stage #sleep-timer-display:empty {
+  display: none;
 }
 
-#tab-niem-kinh .ctrl-play {
-  width: 58px;
-  height: 58px;
-  box-shadow: 0 8px 22px var(--gold-glow);
+#tab-niem-kinh .zen-hero-stage .main-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin: 2px 0 14px;
 }
 
-/* Thanh 4 nút tiện ích 1 hàng sang trọng, tuyệt đối không rớt chữ dù tăng Aa lớn */
-#tab-niem-kinh .utility-controls-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+#tab-niem-kinh .zen-hero-stage .ctrl-round {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border-color: var(--border-subtle);
+}
+
+#tab-niem-kinh .zen-hero-stage .ctrl-play {
+  width: 62px;
+  height: 62px;
+  box-shadow: 0 10px 26px var(--gold-glow);
+}
+
+/* Dải 3 nút tiện ích tối giản KHÔNG đóng hộp vuông */
+.zen-utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 0 2px;
+}
+
+.zen-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
-  margin-top: 2px;
-}
-
-#tab-niem-kinh .utility-controls-4 .util-btn {
-  flex-direction: column;
-  gap: 3px;
-  padding: 7px 3px;
-  border-radius: 14px;
-  font-size: clamp(10.5px, 0.7rem, 12.2px);
-  line-height: 1.15;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: clamp(12px, 0.8rem, 14px);
+  font-weight: 500;
+  cursor: pointer;
   white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
 }
 
-#tab-niem-kinh .utility-controls-4 .util-btn svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
+.zen-util-btn:active {
+  transform: scale(0.94);
+  background: var(--gold-dim);
 }
 
-/* 2. MỤC LỤC BÀI NIỆM KINH TRỰC TIẾP (HIỆN THẲNG SỐ 01..43 & TÊN BÀI) */
+.zen-util-btn.active {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+html[data-theme="light"] .zen-util-btn.active {
+  color: #7c5107;
+}
+
+.zen-util-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-subtle);
+  opacity: 0.7;
+}
+
+/* Đường kẻ phân cách mảnh tinh tế giữa Tôn tượng & Mục lục */
+.zen-divider {
+  width: 100%;
+  height: 1px;
+  margin: 14px 0 16px;
+  background: linear-gradient(90deg, transparent 0%, var(--border-glass) 22%, var(--border-glass) 78%, transparent 100%);
+}
+
+/* 2. MỤC LỤC BÀI NIỆM KINH TRỰC TIẾP (GỌN SẠCH · KHÔNG RỐI VIỀN · SỐ VÀNG LỚN) */
 .inline-playlist-section {
   display: flex;
   flex-direction: column;
@@ -3931,7 +3876,7 @@ html[data-theme="light"] .med-clock-time {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   padding: 0 2px;
 }
 
@@ -3945,34 +3890,27 @@ html[data-theme="light"] .med-clock-time {
   font-size: 1.24rem;
   font-weight: 700;
   color: var(--gold-primary);
-  line-height: 1.18;
-}
-
-.inline-pl-count {
-  display: block;
-  font-size: 0.74rem;
-  color: var(--text-secondary);
-  margin-top: 1px;
+  line-height: 1.2;
 }
 
 .inline-view-switch {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px;
+  gap: 2px;
+  padding: 2.5px;
   border-radius: 999px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
 
 .iv-btn {
-  padding: 4.5px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   border: none;
   background: transparent;
-  color: var(--text-secondary);
-  font-size: clamp(11px, 0.72rem, 13px);
+  color: var(--text-muted);
+  font-size: clamp(11px, 0.74rem, 13px);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -3982,106 +3920,149 @@ html[data-theme="light"] .med-clock-time {
 .iv-btn.active {
   background: var(--gold-dim);
   color: var(--gold-bright);
-  box-shadow: inset 0 0 0 1px var(--gold-primary);
 }
 
 html[data-theme="light"] .iv-btn.active {
   color: #6b4506;
 }
 
-.inline-cat-pills {
+/* 4 tab lọc dạng gạch chân thanh thoát (thay thế hoàn toàn 4 hộp pill rối mắt) */
+.inline-cat-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2px;
 }
 
-.inline-cat-pills .pill-btn {
-  padding: 7px 4px;
-  font-size: clamp(11.5px, 0.76rem, 13.5px);
+.cat-tab-btn {
+  position: relative;
+  padding: 8px 2px 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: clamp(12px, 0.82rem, 14px);
+  font-weight: 600;
+  cursor: pointer;
   text-align: center;
-  background: var(--bg-surface);
+  white-space: nowrap;
+  transition: color 0.18s ease;
 }
 
-.inline-cat-pills .pill-btn.active {
-  background: var(--gold-dim);
-  border-color: var(--gold-primary);
+.cat-tab-btn.active {
   color: var(--gold-bright);
-  box-shadow: var(--shadow-gold);
 }
 
-html[data-theme="light"] .inline-cat-pills .pill-btn.active {
-  color: #6b4506;
+html[data-theme="light"] .cat-tab-btn.active {
+  color: #7c5107;
+}
+
+.cat-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--gold-primary);
 }
 
 .inline-lang-pills {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: -2px;
-}
-
-.inline-lang-pills .pill-btn {
-  padding: 4.5px 11px;
-  font-size: 0.74rem;
-  background: var(--bg-surface);
-}
-
-/* Dòng bài niệm kinh lớn, số vàng nổi bật, chạm phát ngay */
-.inline-track-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.inline-track-row {
-  display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 62px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  gap: 14px;
+  padding: 2px 4px 4px;
+}
+
+.lang-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 0;
   cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  transition: color 0.16s ease;
 }
 
-.inline-track-row:active {
-  transform: scale(0.985);
-}
-
-.inline-track-row.active {
-  background: linear-gradient(135deg, var(--gold-dim), var(--bg-elevated));
-  border-color: var(--gold-primary);
-  box-shadow: var(--shadow-gold);
-}
-
-.itr-num-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--gold-dim);
-  border: 1px solid var(--border-glass);
+.lang-link-btn.active {
   color: var(--gold-bright);
-  font-family: var(--font-display);
-  font-size: 1.24rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  letter-spacing: 0.4px;
-  transition: all 0.2s ease;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-html[data-theme="light"] .itr-num-box {
+html[data-theme="light"] .lang-link-btn.active {
   color: #7c5107;
 }
 
-.inline-track-row.active .itr-num-box {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
-  border-color: var(--gold-bright);
-  color: #1c1309;
-  box-shadow: 0 4px 14px var(--gold-glow);
+/* Danh sách bài tối giản — bỏ hộp viền nặng, số vàng lớn thoáng mắt */
+.inline-track-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.inline-track-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 11px 10px;
+  border-radius: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.inline-track-row:last-child {
+  border-bottom: none;
+}
+
+.inline-track-row:active {
+  transform: scale(0.99);
+  background: var(--bg-surface);
+}
+
+.inline-track-row.active {
+  background: linear-gradient(90deg, var(--gold-dim) 0%, rgba(228, 186, 88, 0.03) 100%);
+  border-bottom-color: transparent;
+}
+
+.inline-track-row.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 99px;
+  background: var(--gold-primary);
+}
+
+.itr-num-text {
+  width: 34px;
+  font-family: var(--font-display);
+  font-size: 1.44rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  text-align: center;
+  flex-shrink: 0;
+  line-height: 1;
+  letter-spacing: 0.4px;
+}
+
+.inline-track-row.active .itr-num-text {
+  color: var(--gold-bright);
+}
+
+html[data-theme="light"] .itr-num-text {
+  color: #8c5c0c;
+}
+
+html[data-theme="light"] .inline-track-row.active .itr-num-text {
+  color: #6b4506;
 }
 
 .itr-info {
@@ -4091,7 +4072,7 @@ html[data-theme="light"] .itr-num-box {
 
 .itr-title {
   font-family: var(--font-display);
-  font-size: 1.07rem;
+  font-size: 1.09rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.28;
@@ -4109,14 +4090,13 @@ html[data-theme="light"] .inline-track-row.active .itr-title {
   color: #6b4506;
 }
 
-.itr-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 3px;
+.itr-sub {
+  margin-top: 2px;
   font-size: 0.74rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .itr-right {
@@ -4124,29 +4104,22 @@ html[data-theme="light"] .inline-track-row.active .itr-title {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  padding-left: 4px;
 }
 
 .itr-dur {
-  font-size: 0.77rem;
-  font-weight: 600;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
-.itr-play-pill {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--gold-dim);
-  border: 1px solid var(--gold-primary);
+.itr-play-icon {
   color: var(--gold-bright);
-  font-size: 0.74rem;
-  display: grid;
-  place-items: center;
-  padding-left: 2px;
+  font-size: 0.82rem;
+  padding: 0 4px;
 }
 
-html[data-theme="light"] .itr-play-pill {
-  color: #6b4506;
+html[data-theme="light"] .itr-play-icon {
+  color: #7c5107;
 }
 
 /* Sóng nhạc vàng 3 cột chuyển động êm ái khi bài đang phát */
@@ -4155,34 +4128,35 @@ html[data-theme="light"] .itr-play-pill {
   align-items: flex-end;
   justify-content: center;
   gap: 3px;
-  width: 28px;
-  height: 22px;
+  width: 24px;
+  height: 20px;
   padding-bottom: 2px;
 }
 
 .itr-eq-bars i {
   display: block;
-  width: 3.5px;
+  width: 3px;
   height: 8px;
   border-radius: 99px;
   background: var(--gold-primary);
   animation: eqPulse 0.9s ease-in-out infinite;
 }
 
-.itr-eq-bars i:nth-child(1) { animation-delay: 0s; height: 10px; }
-.itr-eq-bars i:nth-child(2) { animation-delay: 0.22s; height: 17px; }
-.itr-eq-bars i:nth-child(3) { animation-delay: 0.44s; height: 12px; }
+.itr-eq-bars i:nth-child(1) { animation-delay: 0s; height: 9px; }
+.itr-eq-bars i:nth-child(2) { animation-delay: 0.22s; height: 16px; }
+.itr-eq-bars i:nth-child(3) { animation-delay: 0.44s; height: 11px; }
 
 @keyframes eqPulse {
-  0%, 100% { transform: scaleY(0.42); opacity: 0.72; }
+  0%, 100% { transform: scaleY(0.4); opacity: 0.7; }
   50% { transform: scaleY(1); opacity: 1; }
 }
 
-/* Lưới Ô Số Lớn trực tiếp (3 cột rõ ràng kiểu Máy Niệm Phật cổ điển) */
+/* Lưới Ô Số Lớn trực tiếp (3 cột thanh thoát, rõ số cho người lớn tuổi) */
 .inline-keypad-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  padding-top: 4px;
 }
 
 .inline-key-tile {
@@ -4195,31 +4169,30 @@ html[data-theme="light"] .itr-play-pill {
   padding: 10px 6px;
   border-radius: 16px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   cursor: pointer;
   text-align: center;
-  transition: transform 0.14s ease, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  transition: transform 0.14s ease, border-color 0.2s, background 0.2s;
 }
 
 .inline-key-tile:active {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
 .inline-key-tile.active {
-  background: linear-gradient(145deg, var(--gold-dim), var(--bg-elevated));
+  background: var(--gold-dim);
   border-color: var(--gold-primary);
-  box-shadow: var(--shadow-gold);
 }
 
 .inline-key-tile.needs-download {
   border-style: dashed;
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 .ikt-num {
   font-family: var(--font-display);
-  font-size: 1.46rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--gold-bright);
   line-height: 1.05;
@@ -4231,13 +4204,13 @@ html[data-theme="light"] .ikt-num {
 
 .inline-key-tile.needs-download .ikt-num::after {
   content: ' ↓';
-  font-size: 0.68em;
-  opacity: 0.85;
+  font-size: 0.65em;
+  opacity: 0.82;
 }
 
 .ikt-name {
   font-size: 0.74rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   line-height: 1.24;
   display: -webkit-box;
@@ -4248,4 +4221,5 @@ html[data-theme="light"] .ikt-num {
 
 .inline-key-tile.active .ikt-name {
   color: var(--text-primary);
+  font-weight: 600;
 }
