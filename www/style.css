@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v4.1 Giao Diện Niệm Kinh Thanh Thoát, Tôn Tượng Lớn & Tịnh Âm v1.9.1)
+   TỊNH ÂM — MÁY PHÁT KINH & TU TẬP PHẬT PHÁP (style.css · v4.2 Giao Diện Niệm Kinh Thanh Thoát, Tôn Tượng 214px & Tịnh Âm v1.9.2)
    Phông chữ cổ kính đồng bộ: EB Garamond (Tiêu đề) & Lora (Kinh văn)
    Chuẩn 4 lớp hiển thị kinh văn · Văn xuôi canh đều 2 bên (justify) trang nghiêm
    ========================================================================== */
@@ -3678,117 +3678,166 @@ html[data-theme="light"] .med-clock-time {
   color: var(--gold-primary);
 }
 
-/* ==================== v4.1 (TỊNH ÂM v1.9.1): TAB NIỆM KINH THANH THOÁT · TÔN TƯỢNG LỚN · MỤC LỤC RÕ SỐ ==================== */
-#tab-niem-kinh .sanctuary-player.zen-player-v191 {
+/* ==================== v4.2 (TỊNH ÂM v1.9.2): TAB NIỆM KINH THANH THOÁT · TÔN TƯỢNG 214px · CHỐNG GHI ĐÈ CACHE ==================== */
+:root {
+  --tinh-am-css-ver: 4.2;
+}
+
+#tab-niem-kinh .sanctuary-player.zen-player-v192 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  padding-top: 2px;
+  width: 100%;
+  padding: 2px 0 8px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-/* 1. Khối Tôn Tượng Lớn Trang Nghiêm (không đóng hộp, thoáng mắt, hào quang rộng) */
-#tab-niem-kinh .zen-hero-stage {
+/* 1. Khối Tôn Tượng Lớn Trang Nghiêm (214px — lớn hơn bản gốc 210px, thoáng mắt, không đóng hộp) */
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   width: 100%;
-  padding: 2px 2px 6px;
+  padding: 2px 0 4px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-#tab-niem-kinh .zen-source-line {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-source-line {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
   color: var(--text-muted);
-  letter-spacing: 0.4px;
-  margin-bottom: 10px;
+  letter-spacing: 0.35px;
+  margin-bottom: 12px;
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
-#tab-niem-kinh .zen-hero-stage .lotus-art-stage {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .lotus-art-stage {
   position: relative;
-  width: 214px;
-  height: 214px;
-  margin: 0 auto 14px;
+  width: 248px;
+  height: 248px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
   flex-shrink: 0;
 }
 
-#tab-niem-kinh .zen-hero-stage .aura-outer {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .aura-outer {
   inset: 0;
+  opacity: 0.42;
 }
 
-#tab-niem-kinh .zen-hero-stage .aura-inner {
-  inset: 13px;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .aura-inner {
+  inset: 14px;
+  opacity: 0.68;
 }
 
-#tab-niem-kinh .zen-hero-stage .lotus-medallion {
-  width: 184px;
-  height: 184px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46), inset 0 0 24px var(--gold-dim);
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .lotus-medallion {
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  border-width: 2px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 28px var(--gold-dim);
 }
 
-#tab-niem-kinh .zen-hero-stage .medallion-number {
-  bottom: -9px;
-  font-size: 0.96rem;
-  padding: 1px 13px;
-  letter-spacing: 0.8px;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .lotus-artwork {
+  width: 206px;
+  height: 206px;
+  max-width: 96%;
+  max-height: 96%;
 }
 
-#tab-niem-kinh .zen-hero-stage .sanctuary-track-info {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .medallion-number {
+  bottom: -11px;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  padding: 2px 15px;
+  letter-spacing: 0.9px;
+}
+
+@media (max-width: 340px) {
+  #tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .lotus-art-stage {
+    width: 216px;
+    height: 216px;
+  }
+  #tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .lotus-medallion {
+    width: 186px;
+    height: 186px;
+  }
+  #tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .lotus-artwork {
+    width: 178px;
+    height: 178px;
+  }
+}
+
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .sanctuary-track-info {
   width: 100%;
   text-align: center;
   padding: 0 6px;
   margin-bottom: 14px;
 }
 
-#tab-niem-kinh .zen-hero-stage .track-category {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .track-category {
   display: block;
-  font-size: 0.7rem;
-  letter-spacing: 1.1px;
-  opacity: 0.88;
+  font-size: 0.72rem;
+  letter-spacing: 1.15px;
+  opacity: 0.9;
 }
 
-#tab-niem-kinh .zen-hero-stage .track-name {
-  font-size: 1.32rem;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .track-name {
+  font-family: var(--font-display);
+  font-size: 1.36rem;
+  font-weight: 700;
   line-height: 1.28;
-  margin: 3px 0 4px;
+  margin: 4px 0 5px;
+  text-align: center;
 }
 
-#tab-niem-kinh .zen-hero-stage .track-sub {
-  font-size: 0.78rem;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .track-sub {
+  font-size: 0.8rem;
   line-height: 1.42;
   color: var(--text-muted);
+  text-align: center;
 }
 
-#tab-niem-kinh .zen-hero-stage .player-download-card {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .player-download-card {
   width: 100%;
   margin: 0 0 12px;
   padding: 11px 13px;
 }
 
-#tab-niem-kinh .zen-hero-stage .progress-wrap {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .progress-wrap {
   width: 100%;
   margin-bottom: 12px;
 }
 
-#tab-niem-kinh .zen-hero-stage .time-row {
-  font-size: 0.75rem;
-  margin-top: 4px;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .time-row {
+  font-size: 0.76rem;
+  margin-top: 5px;
 }
 
-#tab-niem-kinh .zen-hero-stage #sleep-timer-display {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage #sleep-timer-display {
   color: var(--gold-primary);
   font-weight: 600;
 }
 
-#tab-niem-kinh .zen-hero-stage #sleep-timer-display:empty {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage #sleep-timer-display:empty {
   display: none;
 }
 
-#tab-niem-kinh .zen-hero-stage .main-controls {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .main-controls {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3796,83 +3845,96 @@ html[data-theme="light"] .med-clock-time {
   margin: 2px 0 14px;
 }
 
-#tab-niem-kinh .zen-hero-stage .ctrl-round {
-  width: 48px;
-  height: 48px;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .ctrl-round {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
   background: transparent;
-  border-color: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
 }
 
-#tab-niem-kinh .zen-hero-stage .ctrl-play {
-  width: 62px;
-  height: 62px;
-  box-shadow: 0 10px 26px var(--gold-glow);
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-hero-stage .ctrl-play {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  box-shadow: 0 10px 28px var(--gold-glow);
 }
 
-/* Dải 3 nút tiện ích tối giản KHÔNG đóng hộp vuông */
-.zen-utility-bar {
+/* Dải 3 tiện ích tối giản KHÔNG đóng hộp vuông — vùng chạm chuẩn 44px cho người lớn tuổi */
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-utility-bar {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   width: 100%;
-  padding: 4px 0 2px;
+  padding: 2px 0;
+  background: transparent;
+  border: none;
 }
 
-.zen-util-btn {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-util-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 8px 13px;
   border: none;
   border-radius: 999px;
   background: transparent;
+  box-shadow: none;
   color: var(--text-secondary);
-  font-size: clamp(12px, 0.8rem, 14px);
+  font-family: var(--font-body);
+  font-size: clamp(12.5px, 0.82rem, 14.5px);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
 }
 
-.zen-util-btn:active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-util-btn:active {
   transform: scale(0.94);
   background: var(--gold-dim);
 }
 
-.zen-util-btn.active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-util-btn.active {
   color: var(--gold-bright);
   font-weight: 600;
 }
 
-html[data-theme="light"] .zen-util-btn.active {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-util-btn.active {
   color: #7c5107;
 }
 
-.zen-util-sep {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-util-sep {
   width: 1px;
-  height: 14px;
+  height: 15px;
   background: var(--border-subtle);
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 /* Đường kẻ phân cách mảnh tinh tế giữa Tôn tượng & Mục lục */
-.zen-divider {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .zen-divider {
   width: 100%;
   height: 1px;
   margin: 14px 0 16px;
   background: linear-gradient(90deg, transparent 0%, var(--border-glass) 22%, var(--border-glass) 78%, transparent 100%);
 }
 
-/* 2. MỤC LỤC BÀI NIỆM KINH TRỰC TIẾP (GỌN SẠCH · KHÔNG RỐI VIỀN · SỐ VÀNG LỚN) */
-.inline-playlist-section {
+/* 2. MỤC LỤC BÀI NIỆM KINH TRỰC TIẾP (SẠCH HỘP VIỀN · SỐ VÀNG LỚN · KHÔNG LẶP CHỮ) */
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-playlist-section {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
-.inline-pl-header {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-pl-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3880,68 +3942,83 @@ html[data-theme="light"] .zen-util-btn.active {
   padding: 0 2px;
 }
 
-.inline-pl-title-wrap {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-pl-title-wrap {
   min-width: 0;
   flex: 1;
 }
 
-.inline-pl-heading {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-pl-heading {
   font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--gold-primary);
   line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.inline-view-switch {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-pl-count {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-view-switch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2.5px;
+  padding: 3px;
   border-radius: 999px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
 
-.iv-btn {
-  padding: 4px 11px;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .iv-btn {
+  padding: 5px 11px;
   border-radius: 999px;
   border: none;
   background: transparent;
+  box-shadow: none;
   color: var(--text-muted);
-  font-size: clamp(11px, 0.74rem, 13px);
+  font-family: var(--font-body);
+  font-size: clamp(11.5px, 0.75rem, 13.5px);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.18s ease;
 }
 
-.iv-btn.active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .iv-btn.active {
   background: var(--gold-dim);
   color: var(--gold-bright);
 }
 
-html[data-theme="light"] .iv-btn.active {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .iv-btn.active {
   color: #6b4506;
 }
 
-/* 4 tab lọc dạng gạch chân thanh thoát (thay thế hoàn toàn 4 hộp pill rối mắt) */
-.inline-cat-tabs {
+/* 4 tab lọc dạng gạch chân thanh thoát (đồng bộ font kinh sách --font-body) */
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-cat-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 2px;
 }
 
-.cat-tab-btn {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .cat-tab-btn {
   position: relative;
+  min-height: 42px;
   padding: 8px 2px 9px;
   border: none;
+  border-radius: 0;
   background: transparent;
+  box-shadow: none;
   color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: clamp(12px, 0.82rem, 14px);
+  font-family: var(--font-body);
+  font-size: clamp(12.5px, 0.82rem, 14px);
   font-weight: 600;
   cursor: pointer;
   text-align: center;
@@ -3949,15 +4026,15 @@ html[data-theme="light"] .iv-btn.active {
   transition: color 0.18s ease;
 }
 
-.cat-tab-btn.active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .cat-tab-btn.active {
   color: var(--gold-bright);
 }
 
-html[data-theme="light"] .cat-tab-btn.active {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .cat-tab-btn.active {
   color: #7c5107;
 }
 
-.cat-tab-btn.active::after {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .cat-tab-btn.active::after {
   content: '';
   position: absolute;
   left: 16%;
@@ -3968,111 +4045,122 @@ html[data-theme="light"] .cat-tab-btn.active {
   background: var(--gold-primary);
 }
 
-.inline-lang-pills {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-lang-pills {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
-  padding: 2px 4px 4px;
+  padding: 4px 4px 4px;
 }
 
-.lang-link-btn {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .lang-link-btn {
   border: none;
   background: transparent;
+  box-shadow: none;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 2px 0;
+  padding: 3px 0;
   cursor: pointer;
   transition: color 0.16s ease;
 }
 
-.lang-link-btn.active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .lang-link-btn.active {
   color: var(--gold-bright);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-html[data-theme="light"] .lang-link-btn.active {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .lang-link-btn.active {
   color: #7c5107;
 }
 
-/* Danh sách bài tối giản — bỏ hộp viền nặng, số vàng lớn thoáng mắt */
-.inline-track-list {
+/* Danh sách bài tối giản — reset sạch border/background/shadow của CSS v4.0 cũ */
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-list {
   display: flex;
   flex-direction: column;
+  gap: 0;
 }
 
-.inline-track-row {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row {
   position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 60px;
-  padding: 11px 10px;
-  border-radius: 14px;
+  min-height: 64px;
+  padding: 12px 10px;
+  margin: 0;
+  border: none;
+  border-radius: 12px;
   border-bottom: 1px solid var(--border-subtle);
   background: transparent;
+  box-shadow: none;
   cursor: pointer;
   transition: background 0.18s ease, transform 0.12s ease;
 }
 
-.inline-track-row:last-child {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row:last-child {
   border-bottom: none;
 }
 
-.inline-track-row:active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row:active {
   transform: scale(0.99);
   background: var(--bg-surface);
 }
 
-.inline-track-row.active {
-  background: linear-gradient(90deg, var(--gold-dim) 0%, rgba(228, 186, 88, 0.03) 100%);
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row.active {
+  background: linear-gradient(90deg, var(--gold-dim) 0%, rgba(228, 186, 88, 0.02) 100%);
+  border: none;
   border-bottom-color: transparent;
+  box-shadow: none;
 }
 
-.inline-track-row.active::before {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row.active::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 10px;
-  bottom: 10px;
+  top: 11px;
+  bottom: 11px;
   width: 3px;
   border-radius: 99px;
   background: var(--gold-primary);
 }
 
-.itr-num-text {
-  width: 34px;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-num-text {
+  width: 38px;
   font-family: var(--font-display);
-  font-size: 1.44rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--gold-primary);
   text-align: center;
   flex-shrink: 0;
   line-height: 1;
   letter-spacing: 0.4px;
+  background: transparent;
+  border: none;
 }
 
-.inline-track-row.active .itr-num-text {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row.active .itr-num-text {
   color: var(--gold-bright);
 }
 
-html[data-theme="light"] .itr-num-text {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-num-text {
   color: #8c5c0c;
 }
 
-html[data-theme="light"] .inline-track-row.active .itr-num-text {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row.active .itr-num-text {
   color: #6b4506;
 }
 
-.itr-info {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-info {
   flex: 1;
   min-width: 0;
 }
 
-.itr-title {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-title {
   font-family: var(--font-display);
-  font-size: 1.09rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.28;
@@ -4082,48 +4170,48 @@ html[data-theme="light"] .inline-track-row.active .itr-num-text {
   overflow: hidden;
 }
 
-.inline-track-row.active .itr-title {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row.active .itr-title {
   color: var(--gold-bright);
 }
 
-html[data-theme="light"] .inline-track-row.active .itr-title {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-track-row.active .itr-title {
   color: #6b4506;
 }
 
-.itr-sub {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-sub {
   margin-top: 2px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.itr-right {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-right {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-left: 4px;
+  padding-left: 6px;
 }
 
-.itr-dur {
-  font-size: 0.76rem;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-dur {
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
-.itr-play-icon {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-play-icon {
   color: var(--gold-bright);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   padding: 0 4px;
 }
 
-html[data-theme="light"] .itr-play-icon {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-play-icon {
   color: #7c5107;
 }
 
 /* Sóng nhạc vàng 3 cột chuyển động êm ái khi bài đang phát */
-.itr-eq-bars {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-eq-bars {
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
@@ -4133,7 +4221,7 @@ html[data-theme="light"] .itr-play-icon {
   padding-bottom: 2px;
 }
 
-.itr-eq-bars i {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-eq-bars i {
   display: block;
   width: 3px;
   height: 8px;
@@ -4142,74 +4230,75 @@ html[data-theme="light"] .itr-play-icon {
   animation: eqPulse 0.9s ease-in-out infinite;
 }
 
-.itr-eq-bars i:nth-child(1) { animation-delay: 0s; height: 9px; }
-.itr-eq-bars i:nth-child(2) { animation-delay: 0.22s; height: 16px; }
-.itr-eq-bars i:nth-child(3) { animation-delay: 0.44s; height: 11px; }
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-eq-bars i:nth-child(1) { animation-delay: 0s; height: 9px; }
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-eq-bars i:nth-child(2) { animation-delay: 0.22s; height: 16px; }
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .itr-eq-bars i:nth-child(3) { animation-delay: 0.44s; height: 11px; }
 
 @keyframes eqPulse {
   0%, 100% { transform: scaleY(0.4); opacity: 0.7; }
   50% { transform: scaleY(1); opacity: 1; }
 }
 
-/* Lưới Ô Số Lớn trực tiếp (3 cột thanh thoát, rõ số cho người lớn tuổi) */
-.inline-keypad-grid {
+/* Lưới Ô Số Lớn trực tiếp (3 cột thanh thoát, số vàng lớn rất dễ bấm cho người lớn tuổi) */
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-keypad-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding-top: 4px;
+  gap: 9px;
+  padding-top: 6px;
 }
 
-.inline-key-tile {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-key-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 76px;
-  padding: 10px 6px;
+  min-height: 84px;
+  padding: 11px 6px;
   border-radius: 16px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  box-shadow: none;
   color: var(--text-primary);
   cursor: pointer;
   text-align: center;
   transition: transform 0.14s ease, border-color 0.2s, background 0.2s;
 }
 
-.inline-key-tile:active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-key-tile:active {
   transform: scale(0.95);
 }
 
-.inline-key-tile.active {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-key-tile.active {
   background: var(--gold-dim);
   border-color: var(--gold-primary);
 }
 
-.inline-key-tile.needs-download {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-key-tile.needs-download {
   border-style: dashed;
   opacity: 0.88;
 }
 
-.ikt-num {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .ikt-num {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.58rem;
   font-weight: 700;
   color: var(--gold-bright);
   line-height: 1.05;
 }
 
-html[data-theme="light"] .ikt-num {
+html[data-theme="light"] #tab-niem-kinh .sanctuary-player.zen-player-v192 .ikt-num {
   color: #7c5107;
 }
 
-.inline-key-tile.needs-download .ikt-num::after {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-key-tile.needs-download .ikt-num::after {
   content: ' ↓';
   font-size: 0.65em;
   opacity: 0.82;
 }
 
-.ikt-name {
-  font-size: 0.74rem;
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .ikt-name {
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-secondary);
   line-height: 1.24;
@@ -4219,7 +4308,7 @@ html[data-theme="light"] .ikt-num {
   overflow: hidden;
 }
 
-.inline-key-tile.active .ikt-name {
+#tab-niem-kinh .sanctuary-player.zen-player-v192 .inline-key-tile.active .ikt-name {
   color: var(--text-primary);
   font-weight: 600;
 }

@@ -175,12 +175,12 @@ public class MainActivity extends BridgeActivity {
   console.log('-> Da nang cap MainActivity.java (Full Edge-to-Edge, SafeArea bridge & phat kinh nen)');
 }
 
-// 4. Cấu hình build.gradle: tăng versionCode/versionName lên v1.9.1 (cài đè giữ Tràng Hạt 108) & không nén lại MP3
+// 4. Cấu hình build.gradle: tăng versionCode/versionName lên v1.9.2 (cài đè giữ Tràng Hạt 108) & không nén lại MP3
 const gradlePath = path.join('android', 'app', 'build.gradle');
 if (fs.existsSync(gradlePath)) {
   let gradle = fs.readFileSync(gradlePath, 'utf8');
-  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 21');
-  gradle = gradle.replace(/versionName\s+"[^"]*"/, 'versionName "1.9.1"');
+  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 22');
+  gradle = gradle.replace(/versionName\s+"[^"]*"/, 'versionName "1.9.2"');
   if (!gradle.includes("noCompress 'mp3'")) {
     if (gradle.includes('aaptOptions {')) {
       gradle = gradle.replace('aaptOptions {', "aaptOptions {\n        noCompress 'mp3'");
@@ -189,7 +189,7 @@ if (fs.existsSync(gradlePath)) {
     }
   }
   fs.writeFileSync(gradlePath, gradle, 'utf8');
-  console.log('-> Da toi uu build.gradle (versionCode 21, versionName 1.9.1, noCompress mp3)');
+  console.log('-> Da toi uu build.gradle (versionCode 22, versionName 1.9.2, noCompress mp3)');
 }
 
 // 5. Vá toàn bộ styles.xml (cả AppTheme, NoActionBar & NoActionBarLaunch) sang trong suốt & không viền đen/trắng

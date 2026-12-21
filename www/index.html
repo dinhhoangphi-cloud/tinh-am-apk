@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#110d0b" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Tịnh Âm — Máy Phát Kinh &amp; Tu Tập Phật Pháp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="Tịnh Âm" />
   <link rel="apple-touch-icon" href="images/tinh_am_icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=1.9.1" />
+  <link rel="stylesheet" href="style.css?v=1.9.2" />
   <style>
     /* Tối ưu riêng cho Cốc Cốc & trình duyệt di động: tràn viền 100%, không khung viền desktop */
     html, body {
@@ -209,11 +212,11 @@
         </div>
       </section>
 
-      <!-- ==================== 2. PHẦN 2: NIỆM KINH (v1.9.1 · THANH THOÁT · TÔN TƯỢNG LỚN · DỄ DÙNG) ==================== -->
+      <!-- ==================== 2. PHẦN 2: NIỆM KINH (v1.9.2 · THANH THOÁT · TÔN TƯỢNG LỚN 214px · CHỐNG CACHE) ==================== -->
       <section class="tab-panel" id="tab-niem-kinh" aria-label="Máy phát kinh">
-        <div class="sanctuary-player zen-player-v191" id="sanctuary-player">
+        <div class="sanctuary-player zen-player-v192" id="sanctuary-player">
 
-          <!-- 1. KHỐI TÔN TƯỢNG PHẬT LỚN TRANG NGHIÊM & ĐIỀU KHIỂN THANH THOÁT -->
+          <!-- 1. KHỐI TÔN TƯỢNG PHẬT LỚN TRANG NGHIÊM (214px · KHÔNG ĐÓNG HỘP · KHÔNG NÚT THỪA) -->
           <div class="zen-hero-stage">
             <div class="zen-source-line" id="audio-source-badge">
               <span class="gold-dot"></span>
@@ -225,7 +228,7 @@
               <div class="aura-ring aura-inner"></div>
               <div class="lotus-medallion" id="lotus-medallion">
                 <div class="medallion-art-clip">
-                  <svg viewBox="0 0 220 220" width="194" height="194" class="lotus-artwork" id="lotus-artwork-svg" aria-hidden="true">
+                  <svg viewBox="0 0 220 220" width="206" height="206" class="lotus-artwork" id="lotus-artwork-svg" aria-hidden="true">
                     <defs>
                       <radialGradient id="lotusGlow" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stop-color="#f6d57e" stop-opacity="0.34" />
@@ -285,23 +288,23 @@
 
             <div class="main-controls">
               <button type="button" class="ctrl-round" id="btn-prev" title="Bài trước" aria-label="Bài trước">
-                <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                   <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
                 </svg>
               </button>
               <button type="button" class="ctrl-play" id="btn-play-pause" title="Phát / Tạm dừng" aria-label="Phát hoặc Tạm dừng">
-                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
                   <path d="M8 5.5v13l11-6.5z" />
                 </svg>
               </button>
               <button type="button" class="ctrl-round" id="btn-next" title="Bài tiếp theo" aria-label="Bài tiếp theo">
-                <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                   <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
                 </svg>
               </button>
             </div>
 
-            <!-- Thanh 3 tiện ích mảnh không đóng hộp — thoáng mắt nhưng vẫn rõ chữ cho người lớn tuổi -->
+            <!-- Thanh 3 tiện ích mảnh không đóng hộp — thoáng mắt nhưng chữ & vùng chạm lớn cho người lớn tuổi -->
             <div class="zen-utility-bar">
               <button type="button" class="zen-util-btn active" id="btn-loop-mode">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -334,7 +337,7 @@
           <div class="inline-playlist-section" id="inline-playlist-section">
             <div class="inline-pl-header">
               <div class="inline-pl-title-wrap">
-                <h3 class="inline-pl-heading" id="inline-track-summary">Mục Lục · 43 bài</h3>
+                <h3 class="inline-pl-heading">Mục Lục <span class="inline-pl-count" id="inline-track-summary">43 bài</span></h3>
               </div>
               <div class="inline-view-switch" id="inline-view-switch" role="tablist" aria-label="Kiểu hiển thị mục lục">
                 <button type="button" class="iv-btn active" data-iview="list" role="tab" aria-selected="true">Danh sách</button>
@@ -1618,10 +1621,10 @@
   </div>
 
   <!-- KIẾN TRÚC TẢI RỜI TỪNG QUYỂN & MP3 OFFLINE 100% -->
-  <script src="sutras_catalog.js"></script>
-  <script src="audio_catalog.js"></script>
-  <script src="daily_quotes.js?v=1.9.1"></script>
-  <script src="app.js?v=1.9.1"></script>
+  <script src="sutras_catalog.js?v=1.9.2"></script>
+  <script src="audio_catalog.js?v=1.9.2"></script>
+  <script src="daily_quotes.js?v=1.9.2"></script>
+  <script src="app.js?v=1.9.2"></script>
   <script>
     (function () {
       const btnFs = document.getElementById('btn-fullscreen');
